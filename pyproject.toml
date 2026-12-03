@@ -34,6 +34,7 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.ruff.per-file-target-version]
 "scripts/environment_check.py" = "py311"
 "scripts/check_notebooks.py" = "py311"
+"ml/notebooks/*.ipynb" = "py311"
 
 [tool.pyright]
 include = ["src", "tests", "scripts"]

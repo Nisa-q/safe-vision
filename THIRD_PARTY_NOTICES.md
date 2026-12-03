@@ -74,3 +74,7 @@ YOLOX, Ultralytics, Torchvision, LaMa, ProPainter, ONNX Runtime/OpenVINO ve DVC/
 adaydır; [model stratejisi](docs/06-MODEL-STRATEGY.md) ve
 [dataset audit](docs/datasets/README.md) gereklilikleri uygulanmadan indirilmez.
 Ultralytics AGPL ve araştırma amaçlı kısıtlı ağırlıklar ayrı hak değerlendirmesidir.
+
+## M0-WP03 inceleme kaydı
+
+Yeni üçüncü taraf runtime/training bağımlılığı eklenmedi. Preflight ve notebook validator stdlib kullanır. ML adaylarının version-specific metadata, upstream source ve lisans koşulları [uyumluluk matrisinde](docs/ENVIRONMENT-COMPATIBILITY.md) kayıtlıdır; bunlar kurulu/onaylı bağımlılık beyanı değildir. Colab’da zaten kurulu Torch varsa yalnız synthetic tensor smoke yapılır; ağırlık indirilmez.

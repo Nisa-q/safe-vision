@@ -75,3 +75,30 @@ Model state, optimizer, scheduler, epoch/global step, AMP scaler, RNG states (Py
 ```
 
 Metrics CSV/JSON portable mandatory, TensorBoard optional local, MLflow only if comparison complexity warrants; no tracking SaaS uploads without permission. Log sanitized errors only; public experiment report aggregate. Run summary: commit, dataset/source/weights IDs, times, hardware, seeds, batch/optimizer, metrics, early stop/resume, exported hash and limitation. Model promotion details [06](06-MODEL-STRATEGY.md). Dataset freeze and storage [05](05-DATA-STRATEGY.md).
+
+## M0-WP03 preflight — uygulanan sınır
+
+[00_environment_check.ipynb](../ml/notebooks/00_environment_check.ipynb) thin bootstrap,
+[environment_check.py](../scripts/environment_check.py) core inspection ve tiny synthetic
+CPU/CUDA smoke içerir. [Profile](../configs/training/preflight.json) inspection-only:
+ML package install, Drive mount ve model/data download yoktur. Notebook içindeki
+SOURCE_COMMIT full40hex ile stdlib scripti sabitler; root runtime paketi Colab’a pip
+install edilmez. [ADR-007](adr/ADR-007-RUNTIME-TRAINING-ENVIRONMENTS.md),
+[kaynaklı matris](ENVIRONMENT-COMPATIBILITY.md).
+
+Yerel kontrol: `uv run --locked python scripts/environment_check.py --json preflight-reports/local.json`.
+`--require-gpu` gerçek GPU computation PASS değilse exit2 döndürür; bu bir benchmark
+değildir. Missing Torch/CUDA NOT RUN; driver-supported CUDA maximum ile Torch CUDA build
+ayrı alanlardır. JSON schema1 yalnız allowlisted metadata içerir, özel path/hostname/envdump yok.
+
+Colab: committed notebook’un fullSHA GitHub linkini File → Open notebook → GitHub ile açın
+veya rapordaki pinned Colab linkini kullanın. Google oturumunu kullanıcı tamamlar. Runtime
+→ Change runtime type → ücretsiz GPU (uygunsa), sonra Run all. Kaynak commit baskısını,
+CPU/GPU smoke status/device ve exit code’u kontrol edin; final hücre sanitize JSON’u indirir.
+Drive bağlamayın, ücretli runtime seçmeyin. Kaynak notebook’a outputs/execution count kaydetmeyin.
+Actual Colab/GPU sonucu [WP03 raporunda](reports/M0-WP03.md); çalıştırılmadıysa hazır sayılmaz.
+
+Inspection profile bir training lockfile değildir. İleride model/data hakları ve task-stack
+seçiminden sonra exact Torch/Torchvision/build index/transitive ortam pinleri ve actual
+preflight kanıtı aynı training config ile saklanacak; bugünkü değişken Colab preinstalled
+ortamının yalnız sürümleri gözlenir. Kapsam dışı notebook/train komutları yukarıda plan kalır.
