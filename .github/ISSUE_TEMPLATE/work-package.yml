@@ -1,0 +1,28 @@
+name: Work package
+description: A meaningful milestone deliverable
+title: "M0-WP00: "
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective and requirements
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and out of scope
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and related documentation
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria and Definition of Done
+    validations:
+      required: true

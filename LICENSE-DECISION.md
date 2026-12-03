@@ -1,6 +1,6 @@
 # Lisans karar kaydı — açık
 
-**Public repository tercihi kullanıcı tarafından onaylandı.** Bu, otomatik olarak açık kaynak lisansı verilmesi anlamına gelmez. Apache-2.0 ilk adaydır; MIT ve gerekli ise AGPL-3.0 karşılaştırılacaktır. Kullanıcı/kurumun hak sahipliği, üçüncü taraf kod, model ağırlığı, veri ve dağıtım şartları doğrulanmadan lisans metni kesinleştirilmez. Bu yüzden ZIP'te gerçek `LICENSE` yoktur. Bu tasarım paketinin metni dışarıya yayımlanmadan önce kullanıcı tarafından gözden geçirilmelidir.
+**Public repository tercihi kullanıcı tarafından onaylandı.** Bu, otomatik olarak açık kaynak lisansı verilmesi anlamına gelmez. Apache-2.0 ilk adaydır; MIT ve gerekli ise AGPL-3.0 karşılaştırılacaktır. Kullanıcı/kurumun hak sahipliği, üçüncü taraf kod, model ağırlığı, veri ve dağıtım şartları doğrulanmadan lisans metni kesinleştirilmez. Bu yüzden repository'de gerçek `LICENSE` yoktur. Tasarım paketinin public yayını 2026-12-03 oturumunda kullanıcı tarafından denetim koşuluyla onaylandı.
 
 M0-WP01: lisans matrisi, hak sahipliği ve danışman/kurum gereklilikleri; kullanıcı onayından sonra standart tam LICENSE metni ve gerektiğinde NOTICE, SPDX ve package metadata eklenir. Lisans kararını otomatik vermeyin. Ultralytics AGPL ve ProPainter gibi araştırma amaçlı kısıtlı ağırlıklar, kod lisansından bağımsız olarak değerlendirilir. Kullanım izni yoksa alternatif seçilir veya sadece izinli özel deneyde tutulur. Kaynak kodu açık olmak, üçüncü taraf ağırlık ve veriyi dağıtma izni sağlamaz.
 

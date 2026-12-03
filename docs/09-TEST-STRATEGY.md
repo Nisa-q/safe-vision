@@ -1,0 +1,60 @@
+# 09 — Test stratejisi ve kalite kapıları
+
+Test pyramid: saf iş kuralları/unit çoğunluk, contract/integration kritik sınırlar, sınırlı E2E. CI deterministik, offline/synthetic fixtures; gerçek platform, GPU ve hassas veriye bağlı değerlendirme özel/manual. ML testleri yazılım doğruluğunun yerine geçmez; bilimsel değerlendirme ayrı. Gerçek CI yokken badge/başarı iddiası yok.
+
+| Katman | Örnekler | Ortam |
+|---|---|---|
+| Unit | bbox/letterbox, maske ROI, interval, policy precedence, config, buffer | every PR |
+| Contract | JSON schema, binary length, Python/TS golden, incompatible version, stale generation | every PR |
+| Architecture | core framework import etmiyor, adapter sınırı, ML runtime bağımlılığı yok | every PR |
+| Integration | FastAPI health/auth, fake model frame pipeline, model registry validation, timeout | every PR |
+| Data | synthetic labeled fixture, archive path traversal, duplicate/split/leakage, class map | data changes |
+| Model smoke | safe small fixture, fixed hash, finite output, export parity | model changes/manual |
+| E2E | local HTML5 video, MV3 Chromium persistent context, controlled output | E2E job |
+| Security / fault | origin/token, oversized decode, malformed input, disconnect, stale result, CPU worker failure | PR + M11 |
+| Regression | baseline behavior and accepted model outputs with tolerances | changes |
+| Benchmark | throughput, p95, memory, exposure, AV drift | manual target hardware |
+| Academic | frozen test, real online examples, ablation | M12 private/approved environment |
+
+## Safety test matrix (mandatory before protected playback claims)
+
+| Scenario | Expected |
+|---|---|
+| initial video visible before model ready | blocked until source concealment + valid coverage |
+| backend timeout/disconnect/process crash | neutral frame + mute; no raw fallback |
+| seek/video changed while inference running | increment generation, cancel/flush, stale outputs discarded |
+| no mask/empty/malformed or residual content | remove rejected, BLOCK or verified SKIP |
+| scene risky but localized object removed | scene risk overrides REMOVE |
+| unknown scene end/live stream | do not blind seek, block |
+| queue full/slow inference | bounded memory/backpressure, unchecked frame never shown |
+| audio when video blocked/skipped | mute/skip synced; resume only verified coverage |
+| fullscreen/DPR/resize/tabCapture recapture | crop correct; no original visibility or loop |
+| model hash incompatible / wrong taxonomy | not ready, fail closed |
+| invalid request / cross-origin / invalid token | reject, no data leak |
+| user explicitly exits protection | UI clearly unprotected; no silent auto-exit |
+
+Use synthetic labeled fixtures (colored objects, generated moving shapes, safe clips) and fake detector to assert UI frame identity and timing, audio mute, stale generations. Tests with real harmful media only if ethical and approved, never in public CI/logs. Use Playwright Chromium extension persistent context; Chrome permissions/user gesture tests may require manual local run. Test true controlled source/processed player, not only screenshots of overlay. Negative tests cover harmless lookalikes and contexts.
+
+## Test conventions
+
+Arrange-act-assert, deterministic seeded fixtures, fake clock for timing logic, no sleeping/flaky network. Test behavior not private implementation. `pytest` and Vitest, Python Ruff/type checker, TS ESLint/tsc. Coverage candidate general ≥80%, safety/policy ≥95% after baseline; don't enforce arbitrary early thresholds over unimplemented code, set no regressions and critical branches tested; ratchet at M3/M8. No disabling failures to merge. E2E and GPU checks may be not-run with explicit reason; required gate fails if required applicable job failed/cancelled. Document manual checks and environment. Tests and results accompany each WP.
+
+## Acceptance
+
+WP complete if deliverables present, criteria demonstrated, relevant CI green (or explicitly blocked not complete), docs updated, no known critical issue. Milestone requires all in-scope WPs done, risks reviewed, evidence attached, changelog/roadmap/current-state synchronized. [AGENTS report](../AGENTS.md) and [milestone template](milestones/CLOSURE-TEMPLATE.md). A research experiment can complete with negative result if protocol and evidence delivered; it does not mean capability passed.
+
+## M0 gerçek runtime privacy regresyonu
+
+`tests/test_health.py::test_real_runtime_exception_privacy_and_recovery` gerçek
+Uvicorn child sürecini production `main()` ve aynı logging config ile çalıştırır.
+Sadece test child’ına sentetik failure route eklenir; production API’da yoktur.
+UUID exception/query sentinelleri response/stdout/stderr’de aranır; 200 → güvenli
+500 → tekrar 200, ERROR olayları, lifecycle logu ve child cleanup doğrulanır.
+TestClient testi yalnız response/application log kontrolüdür, server log kanıtı değildir.
+
+Startup monotonic 10 s deadline, HTTP timeout ve terminate/wait/kill sınırları
+vardır. stdout/stderr geçici dosyalara yakalanır; PIPE dolma deadlock’u yoktur;
+raw log kalıcı artifact yapılmaz. Port 8765 doluysa test başka süreci öldürmeden
+hata verir. Mevcut pytest CI adımı Windows/Linux matrix’inde regresyonu çalıştırır;
+yeni workflow ve tarayıcı otomasyon framework’ü eklenmedi.
+[Kanıt raporu](reports/M0-WP02-REVIEW-REMEDIATION.md).

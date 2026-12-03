@@ -1,0 +1,27 @@
+# Changelog
+
+Keep a Changelog ve SemVer esas alınır; anlamlı değişiklikler burada, her commit değil. Henüz yazılım release'i yoktur.
+
+## [Unreleased]
+
+### Added
+- M0-WP01/02: SafeVision kimliği, GitHub governance şablonları ve kilitli Python/TypeScript araç zinciri.
+- Loopback FastAPI health servisi, sabit hata kodu ve AI filtreleme içermeyen izinsiz MV3 popup.
+- Backend/extension testleri, production build, yerel Markdown kontrolü, SHA pinli CI ve fail-closed ci-gate.
+- Gerçek ortam, test ve dış sistem durumu için [uygulama raporu](docs/reports/M0-WP01-WP02.md).
+- 3 Aralık 2026 tarihli planlama paketi: gereksinimler, mimari taslak, veri denetimi, Colab/MLOps, CI/CD, test ve güvenlik, akademik deney protokolü, M0–M13 iş paketleri.
+- Ajan çalışma/raporlama sözleşmesi ve dokümantasyon şablonları.
+
+### Changed
+- Comprehensive English repository introduction with explicitly planned architecture, capability states, research context and verified startup commands.
+- Project manager acceptance of M0-WP01/WP02 and privacy remediation recorded separately from pending foundation merge and M0 closure.
+
+### Fixed
+- M0-WP02 review P1: sanitized 500 yanıtına karşın Uvicorn exception traceback’inin stderr’e hassas ayrıntı yazması; default runtime log sink sanitization ve gerçek süreç privacy/recovery regresyonu.
+- Paket uygulaması, proje yöneticisi kabulü ve merge durumlarının ayrılması; #2 remediation review için yeniden open. [Odaklı rapor](docs/reports/M0-WP02-REVIEW-REMEDIATION.md).
+
+### Known limitations
+- Model, veri ve korumalı video oynatımı uygulanmadı. Foundation bir release değildir.
+- Kaynak kod lisansı, kategori ve model seçimi açıktır. M0-WP03 başlatılmadı; M0 kapanmadı.
+
+Yazılım ilk kez paketlenip doğrulanınca `[0.1.0] - YYYY-MM-DD` başlığı eklenir. Yeni değişiklikler Unreleased altında Added / Changed / Deprecated / Removed / Fixed / Security sınıflarına yazılır. Kaynak: https://keepachangelog.com/en/1.1.0/ ve https://semver.org/.

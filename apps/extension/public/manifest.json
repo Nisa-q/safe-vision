@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "SafeVision",
+  "version": "0.0.1",
+  "description": "Research prototype foundation. AI video filtering is not implemented.",
+  "action": {
+    "default_title": "SafeVision status",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  }
+}

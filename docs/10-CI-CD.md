@@ -1,0 +1,49 @@
+# 10 — CI/CD ve DevSecOps
+
+## Uygulanan M0 CI
+
+[ci.yml](../.github/workflows/ci.yml) PR, main push ve manuel dispatch ile çalışır.
+Backend Ubuntu 24.04/Windows: `uv sync --locked --group dev`, Ruff lint/format, strict
+Pyright ve pytest. Extension Linux: `npm ci`, ESLint, Prettier check, tsc, Vitest,
+production build, manifest/asset/sürüm doğrulaması. Docs: gerekli belgeler ve yerel
+Markdown dosya/fragment bağlantıları, ağ istemeden denetlenir.
+
+`ci-gate` always çalışır, backend/extension/docs sonuçlarının hepsini `success`
+ister. Eksik, cancelled, skipped ve failure başarısızdır. Matrix backend herhangi
+bir platformda hata verirse gate geçmez. Script ve pozitif/negatif unit testleri
+mevcuttur. Gerçek kasıtlı hata ve düzeltilmiş PR CI kanıtları
+[raporda](reports/M0-WP01-WP02.md) tutulur; yerel test uzak CI yerine geçmez.
+
+Python 3.14.2, Node 24.15.0, uv 0.13.12. Ubuntu 26.04 için bu Python paketinin bulunmadığı ilk run ile görüldüğünden Linux runner ubuntu-24.04 olarak pinlendi. Upstream tag API’si ile kontrol edilen
+Action commit’leri tam SHA ile pinlidir; Dependabot updates bunları güncelleyebilir.
+`contents: read`, checkout persist-credentials false; fork secrets, Drive/GPU,
+self-hosted runner veya pull_request_target yok. Job timeout ve PR/ref concurrency
+cancellation vardır. uv/npm download cache kullanılır, build veya medya artifacts
+yüklenmez. [Dependabot](../.github/dependabot.yml): uv/npm/GitHub Actions weekly.
+
+## Governance
+
+Hedef: GitHub Flow, squash-only, lineer main, PR + required ci-gate, force-push ve
+silme koruması, conversation resolution, merge sonrası branch temizliği. Gerçek
+CI check oluştuktan sonra kurallar uygulanır. Tek geliştirici için ikinci kişinin
+zorunlu onayı yoktur. İlk uygulama PR’ı proje yöneticisi incelemeden merge edilmez.
+Gerçek settings/ruleset ve security state raporda API kanıtıyla tutulur.
+
+Repository public, standart GitHub-hosted CPU runner kullanır; ücretli runner veya
+özellik açılmaz. [GitHub billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+koşulları genel referanstır; sınırsız kota iddiası yoktur. Release/tag, CodeQL ve
+ayrı güvenlik/benchmark/dataset/model/E2E workflow’ları bu teslimde oluşturulmaz.
+
+## İleri aşamalar — uygulanmadı
+
+M2 kontrollü/gerçek capture E2E; M1 dataset validation; M4 model parity;
+M3/M10 target CPU benchmark; M13 yetkili release. Colab eğitiminde yalnız test edilmiş
+onaylı commit, özel izinli Drive ve hash/provenance kullanılır. Public CI bu verilere
+bağlanmaz. [Release süreci](13-RELEASE-PROCESS.md) gelecek tasarımdır.
+
+## Foundation review remediation
+
+Mevcut backend pytest adımı gerçek Uvicorn stdout/stderr privacy ve recovery
+regresyonunu da çalıştırır; matrix/gate/permissions/Action pinleri değişmedi.
+Önceki deliberate failure deneyi tekrar edilmez. Son review/CI kanıtı
+[remediation raporunda](reports/M0-WP02-REVIEW-REMEDIATION.md); ilk rapor tarihsel kayıttır.

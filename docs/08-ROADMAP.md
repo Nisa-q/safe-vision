@@ -1,0 +1,51 @@
+# 08 — Master roadmap
+
+Baseline 3 Aralık 2026; Haziran 2027 teslim varsayımı, resmi tarih doğrulanacak. Milestone detayları [work packages](milestones/README.md). M0-WP01 COMPLETE/ACCEPTED; M0-WP02 COMPLETE/ACCEPTED (foundation merge bekliyor); M0 IN_PROGRESS/açık, M0-WP03 NOT STARTED. Diğer paketler PLANNED; yalnız gerçek kanıtla ilerlet. M1 ve M2 paralel araştırma; ağır eğitim M2 uygunluk kararı sonrası. Güvenlik, CI ve docs her milestone boyunca. Takvim kesin vaat değil, tek geliştirici + Colab kaynakları + akademik teslim esnekliği.
+
+| ID | Milestone | Hedef dönem | Bağımlılık | Çıkış / release hedefi |
+|---|---|---|---|---|
+| M0 | Project Foundation | 3–12 Ara | — | Repo/temel CI/ortam/docs; planlı foundation snapshot |
+| M1 | Data Engineering | Ara–Oca başı | M0 | Hak denetimi, veri ve sınıf kararı, Drive/Colab staging |
+| M2 | Video Feasibility | Ara–Oca başı | M0 | Kontrollü ve gerçek platform capture testi, güvenli kısıtlar; v0.1.0 |
+| M3 | Baseline Pipeline | Oca | M1/M2 | Hazır modelle güvenli uçtan uca nötr nesne, v0.2.0 |
+| M4 | Object Detection Training | Oca–Şub | M1/M2/M3 | Colab fine-tune, doğrulanmış aday ve export, v0.3.0 |
+| M5 | Segmentation & Tracking | Şub | M3/M4 | Maske/takip deneyleri |
+| M6 | Inpainting | Şub–Mar | M3/M5 | En az iki yöntem, video tutarlılık, v0.4.0 |
+| M7 | Scene Intelligence | Şub–Mar | M1/M2/M3 | Temporal tespit, güvenli atlama deneyleri, v0.5.0 hedefi M8 ile |
+| M8 | Adaptive Policy | Mar–Nis | M6/M7 | PASS/REMOVE/SKIP/BLOCK + fail-closed |
+| M9 | Browser Integration | Mar–Nis | M2/M8 | Gerçek platform prototip, v0.6.0 |
+| M10 | Optimization | Nis–May | M9 | Profiling ve hız/kalite Pareto, v0.9.0 adayı |
+| M11 | Security & Reliability | Nis–May | M9/M10 | Kritik test/denetim, release candidate |
+| M12 | Academic Evaluation | May–Haz | M10/M11 | Dondurulmuş bağımsız deney, tez ölçümleri |
+| M13 | Graduation Release | Haz | M12 | Temiz kurulum ve tez/demo, v1.0.0 akademik teslim hedefi |
+
+Release numarası hedef; her milestone otomatik release değildir. v1.0.0 akademik prototip sürümü, üretim güvenlik garantisi değil. M2 gerçek capture başarısızsa M3 kontrollü araştırma için ilerleyebilir ama online iddia BLOCKED; yöntem ve danışman kapsamı yeniden değerlendir. M1 uygun dataset bulamazsa nötr baseline devam, kategori seçimi açık. M7 maliyet/erişim nedeniyle yetişmezse sahne engelleme ve sınırlılık raporu; kullanıcı/danışman kapsam onayı. Mayıs–Haziran deney/tez için korunur; P2/P3 ertelenir. Önce en küçük bir nesne + bir sahne kategorisi, sonra kanıtla genişlet.
+
+```mermaid
+flowchart LR
+ M0 --> M1 & M2
+ M1 --> M3
+ M2 --> M3
+ M3 --> M4 --> M5 --> M6
+ M1 --> M7
+ M3 --> M7
+ M6 --> M8
+ M7 --> M8
+ M8 --> M9 --> M10 --> M11 --> M12 --> M13
+```
+
+## İlk çalışma döngüsü
+
+İlk prompt M0-WP01/02 kapsamını birlikte yetkilendirdi. [Uygulama raporu](reports/M0-WP01-WP02.md) ve [GitHub issue eşlemesi](ISSUE-MAP.md) gerçek ilerlemeyi gösterir. Ajan raporu → proje yöneticisi review → açık eksikler için düzeltme paketi veya sonraki WP promptu. 1–3 gün gibi süre garantisi yok; görevler anlamlı teslim odaklı. Kullanıcı her adımın komutunu tek tek yürütmek zorunda kalmamalı; ajan mümkün olan tüm yetkili işlemleri tamamlar ve yalnız blocker/insan onayı gerektiren noktaları açık bırakır. Issue/PR sayısı proje ihtiyacına göre. Milestone kapanış raporu şablonu ayrı; roadmap gerçek durum ve tarih ile güncellenir.
+
+## Gerçek paket durumu — 2026-12-03
+
+| Paket | Durum | Kanıt |
+|---|---|---|
+| M0-WP01 | COMPLETE / ACCEPTED | Proje yöneticisi fd801c0 incelemesi; #1 closed, PR #35 unmerged |
+| M0-WP02 | COMPLETE / ACCEPTED; merge pending | P1 runtime privacy remediation: [rapor](reports/M0-WP02-REVIEW-REMEDIATION.md); #2 open, PR #35 unmerged |
+| M0-WP03 | NOT STARTED | Bu teslim kapsamı dışında; M0 kapanmadı |
+
+M0-WP03 ayrıca Python/ML uyumluluk matrisi, Colab/runtime ortam kararı ve sanitize source notebook tracking/ignore sınırını doğrulayacak. Bu takip gereksinimlerini kaydetmek M0-WP03 implementasyonunu başlatmaz.
+
+2026-12-03 yeni karar: 9421c49 foundation/remediation ACCEPTED. README/envanter tamamlanıp PR #35 merge ve main CI doğrulanınca M0-WP03 ayrı branch/PR ile yetkilendirildi. M0 resmen kapanmadı.

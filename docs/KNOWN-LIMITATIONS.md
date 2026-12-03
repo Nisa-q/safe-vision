@@ -1,0 +1,30 @@
+# Known limitations
+
+3 Aralık 2026 — health-only runtime ve durum popup’ı var; AI model veya filtreleme yok.
+
+- Browser access to third-party/DRM content, raw source concealment and future frame availability unverified. Not all sites supported; live skip impossible without future data.
+- CPU performance, 30 FPS, latency and AV sync unmeasured; buffering cannot solve throughput deficit. Colab GPU limits variable, Drive IO and disk quota constraints.
+- All dataset candidates pending file-level audit and rights. Sensitive categories may be deferred for ethics/consent. Clip labels may not provide precise intervals; boxes not masks. No approved training dataset or model.
+- Model false negatives, FP and context ambiguity remain; inpainting may leave residual or produce artifacts, validator imperfect. Fail-closed applies unavailable/uncertain analysis, not proof of detection correctness. No guarantee of child protection/psychological benefit.
+- Not audio semantic filtering in core scope; audio mute/seek and sync are playback safety. Age profile and category taxonomy not finalized.
+- Public repository Nisa-q/safe-vision ve SafeVision adı doğrulandı; source license/model redistribution açık. Store/release yok. CI sonuçları [raporda](reports/M0-WP01-WP02.md); başarı varsayılmaz.
+- Literature research not exhaustive; product claims not independently tested, some sources inaccessible. No first-in-world claim.
+- Initial scope one object plus one scene candidate; additional categories conditional on evidence and resources. All targets provisional until baseline and validation.
+
+Update after each discovery with scope, impact, workaround, issue/ADR and evidence; remove only when actually resolved and documented.
+
+## Foundation review sonrası açık sınırlar
+
+- M0-WP01 ACCEPTED; M0-WP02 ve remediation 9421c49 incelemesinde ACCEPTED; #2 doğrulanmış merge sonrası kapatılacak;
+  PR #35 merge edilmedi, M0 açık. İlk rapor tarihsel kabul öncesi kayıttır.
+- Runtime privacy yalnız production başlatıcısının default log config’i ve kilitli
+  sürümlerle test edilir. Özel logger/config, doğrudan Uvicorn CLI ve gelecekte
+  düz mesaj olarak yazılan hassas bilgiler için genel redaction garantisi yoktur.
+- Python 3.14.2’nin gelecek ML bağımlılıklarıyla uyumu açık risktir; matris ve
+  Colab/runtime ortam kararı M0-WP03’e atanmıştır, burada ML kurulmadı.
+- `*.ipynb` şu anda global ignored; onaylı source notebook tracking ve output/
+  credential/private path dışlama kontrolleri M0-WP03 gereksinimidir, uygulanmadı.
+- Chrome envanterde görünmediğinden gerçek Chrome extension smoke NOT RUN;
+  otomatik DOM/manifest/build kontrolleri manuel browser kanıtı değildir.
+
+Bulguların ayrıntısı [remediation raporunda](reports/M0-WP02-REVIEW-REMEDIATION.md).
