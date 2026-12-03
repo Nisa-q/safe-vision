@@ -4,7 +4,7 @@ Date: 2026-12-03. Scope: M0-WP02 review remediation, REQ-14/17.
 
 ## Overall Status
 
-IN_PROGRESS — düzeltme ve yerel testler tamam; son PR head CI doğrulaması bekleniyor.
+COMPLETE — remediation uygulandı ve gerçek Linux/Windows CI’da doğrulandı; final proje yöneticisi incelemesine hazır.
 M0-WP01 ACCEPTED; M0-WP02 paket durumu PARTIAL / final review pending;
 M0-WP03 NOT STARTED; M0 IN_PROGRESS. İlk PR merge edilmedi.
 
@@ -111,7 +111,22 @@ lockfile’lar, main ruleset ve fail-closed ci-gate korundu. Yeni workflow yok.
 Yeni pytest regresyonu her backend matrix job’ında çalışır.
 
 Son review baseline head: fd801c0624edc440e10b7b4637c1ba30c6de073c.
-Yeni remediation head/run/job kanıtı: PENDING. [PR #35 checks](https://github.com/Nisa-q/safe-vision/pull/35/checks).
+Doğrulanmış remediation commit’i `1d1f0599e895c27bf2054aaa582d8caf9088bf46`.
+[CI run 47107862885](https://github.com/Nisa-q/safe-vision/actions/runs/47107862885)
+SUCCESS; job sonuçları:
+
+| Job | Sonuç | Job ID |
+|---|---|---|
+| backend (ubuntu-24.04) | PASS; 27 tests + real smoke | 144258364369 |
+| backend (windows-latest) | PASS; 27 tests + real smoke | 144258364784 |
+| extension | PASS | 144258364274 |
+| docs | PASS | 144258364051 |
+| ci-gate | PASS | 144259252152 |
+
+İki backend job’unun loglarında `27 passed` ve gerçek health/cleanup PASS satırları
+ayrıca okundu. Bu kanıtı kaydeden sonraki dokümantasyon commit’i aynı PR’dadır;
+güncel final head/checks: [PR #35 checks](https://github.com/Nisa-q/safe-vision/pull/35/checks).
+Son commit’e ait run URL/head SHA final teslim mesajında ayrıca verilir.
 
 ## Architecture and Dependencies
 
@@ -147,7 +162,9 @@ Final diff/secret taraması: PASS; 102 metin dosyası, credential/private path/D
 ## Git Status
 
 Existing branch: feat/m0-engineering-foundation. PR #35 korunur; merge yapılmaz.
-Final commit/remote equality ve clean tree doğrulaması: PENDING.
+Uygulama commit’i `1d1f0599e895c27bf2054aaa582d8caf9088bf46` push edildi ve CI’da
+doğrulandı. Sonraki kanıt/dokümantasyon commit’i için `git rev-parse HEAD`; final
+local/upstream eşitliği ve temiz ağaç teslim kontrolünde yeniden doğrulanır.
 
 ## M0-WP03 Follow-up
 
@@ -165,24 +182,24 @@ Colab, ML install, eğitim veya notebook altyapısı burada uygulanmadı.
 | Gerçek runtime davranışını tekrar üretme | PASS; önce stderr exception sentinel true |
 | Default response/stdout/stderr privacy | PASS; sonra tüm sentinel kontrolleri false |
 | Operasyonel loglar ve recovery | PASS; ERROR safe events + lifecycle + tekrar health 200 |
-| Regresyon local / CI | Local PASS; CI PENDING |
+| Regresyon local / CI | PASS; local 27 test, CI 47107862885 Linux/Windows 27 test |
 | Mevcut işlevler | PASS; health/host/500/extension contract korunuyor |
 | Manual Chrome kanıtı veya dürüst sınır | NOT RUN; erişilebilir Chrome yok, sınırlama kayıtlı |
 | Python/ML ve notebook risklerini M0-WP03’e atama | PASS; R22/R23 + M00; implementasyon yapılmadı |
 | Belgeler ve tarihsel rapor | PASS; eski rapor değişmedi, yeni review durumları ayrıldı |
-| Latest PR head başarılı CI | PENDING |
+| Remediation head başarılı CI | PASS; 1d1f059 / run 47107862885; final docs head PR checks üzerinden doğrulanır |
 | Gereksiz dependency/abstraction/feature yok | PASS; standart logging Filter/config ve test harness |
 | PR open/unmerged, M0 open, M0-WP03 NOT STARTED | PASS; final remote tekrar okunacak |
 
 ## Work package report — M0-WP02 review remediation
 
-- Status: IN_PROGRESS; local remediation ready, final CI pending.
+- Status: COMPLETE; remediation ready for review. M0-WP02 package remains PARTIAL / acceptance pending.
 - Scope / requirements: P1 runtime log privacy ve review consistency; REQ-14/17.
-- Branch / commit / PR / CI: mevcut feature branch / PR #35; yeni head CI pending.
+- Branch / commit / PR / CI: feat/m0-engineering-foundation / 1d1f059 / PR #35 / CI 47107862885 success.
 - Implemented outputs: safe runtime exception sink; actual process privacy/recovery regression.
 - Changed files: yukarıdaki Implemented Changes / Documentation bölümleri.
 - Commands and test results: 27 backend + 2 extension PASS; komut tablosu yukarıda.
-- Acceptance criteria: local PASS, latest CI pending; browser NOT RUN açık.
+- Acceptance criteria: local ve remediation CI PASS; browser NOT RUN açık; final acceptance manager’da.
 - Data/model/benchmark versions and artifact paths: N/A; veri/model/ML kurulmadı.
 - Documentation updates: bu rapor, mevcut state/roadmap/M00/security/test/risk belgeleri.
 - Decisions and deviations / ADR: mimari/dependency/Python değişmedi; yeni ADR gerekmedi.

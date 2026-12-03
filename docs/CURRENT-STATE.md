@@ -5,7 +5,7 @@ M0 **IN_PROGRESS**; PR #35 OPEN ve merge edilmedi. M0-WP03 **NOT STARTED**.
 | Paket | Uygulama / düzeltme | Proje yöneticisi kabulü | GitHub |
 |---|---|---|---|
 | M0-WP01 | COMPLETE | ACCEPTED (fd801c0 incelemesi) | #1 closed; PR merge edilmedi |
-| M0-WP02 | Remediation uygulandı; son CI doğrulaması sürüyor | CHANGES REQUIRED kararı sonrası final review bekliyor; paket PARTIAL | #2 yeniden open |
+| M0-WP02 | Remediation COMPLETE / READY FOR REVIEW; CI PASS | CHANGES REQUIRED kararı sonrası final review bekliyor; paket PARTIAL | #2 yeniden open |
 | M0-WP03 | NOT STARTED | Henüz değerlendirilmedi | #3 open; M0 açık |
 
 Repository https://github.com/Nisa-q/safe-vision, origin aynı deponun HTTPS .git
@@ -13,7 +13,11 @@ adresi. CLI Nisa-q; mevcut branch `feat/m0-engineering-foundation`.
 İncelenen başlangıç commit’i `fd801c0624edc440e10b7b4637c1ba30c6de073c` ve
 [önceki yeşil CI](https://github.com/Nisa-q/safe-vision/actions/runs/47104588628)
 korundu. Güncel PR head/CI: [PR #35 checks](https://github.com/Nisa-q/safe-vision/pull/35/checks).
-Yeni kanıt [remediation raporunda](reports/M0-WP02-REVIEW-REMEDIATION.md).
+Remediation commit `1d1f0599e895c27bf2054aaa582d8caf9088bf46`;
+[CI 47107862885](https://github.com/Nisa-q/safe-vision/actions/runs/47107862885)
+Linux/Windows backend (27 test), extension, docs ve ci-gate success.
+Sonraki kanıt/dokümantasyon commit’i aynı PR’da; güncel HEAD `git rev-parse HEAD`.
+Ayrıntı [remediation raporunda](reports/M0-WP02-REVIEW-REMEDIATION.md).
 
 P1 log gizliliği bulgusu gerçek Uvicorn 0.55.0 / Starlette 1.10.0 sürecinde
 tekrar üretildi: temiz 500 yanıtına karşın exception sentinel stderr’e çıkıyordu.
