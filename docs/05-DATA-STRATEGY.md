@@ -7,7 +7,7 @@ Hiçbir dataset henüz indirilmiş, denetlenmiş veya onaylanmış değildir. [A
 ## Storage ve versioning
 
 ```text
-Google Drive (private)/SafeVision-AI/
+Google Drive (private)/SafeVision/
   00-datasets/{quarantine,raw,canonical,processed,splits,reports}/
   01-pretrained/{detection,segmentation,scene-analysis,inpainting}/
   02-training-runs/{detection,segmentation,scene-analysis}/

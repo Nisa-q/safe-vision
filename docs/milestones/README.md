@@ -1,6 +1,6 @@
 # Milestone ve iş paketi kataloğu
 
-Her WP anlamlı bir iş çıktısıdır; küçük komutlara bölünmüş kullanıcı promptları değildir. Proje yöneticisi bir veya ilişkili birkaç WP'yi tek prompt olarak verebilir. Bu sayfalar plan, yürütme yetkisi değil. Başlangıç promptu daha sonra hazırlanacaktır. [Roadmap](../08-ROADMAP.md) sıra ve tarih, [AGENTS](../../AGENTS.md) çalışma kuralları. M0-WP01/02 IN_PROGRESS; M0-WP03 NOT STARTED; M1–M13 PLANNED. [Issue eşlemesi](../ISSUE-MAP.md). Her WP için kapsam, bağımlılık, teslim ve kabul kriteri aşağıdaki dosyalarda. Kapanışta [template](CLOSURE-TEMPLATE.md) kullanılır. Zorunlu harici erişim yoksa PARTIAL/BLOCKED; araştırma negatif sonucu başarılı bir araştırma teslimi olabilir ancak capability başarısı değildir.
+Her WP anlamlı bir iş çıktısıdır; küçük komutlara bölünmüş kullanıcı promptları değildir. Proje yöneticisi bir veya ilişkili birkaç WP'yi tek prompt olarak verebilir. Bu sayfalar plan, yürütme yetkisi değil. Başlangıç promptu daha sonra hazırlanacaktır. [Roadmap](../08-ROADMAP.md) sıra ve tarih, [AGENTS](../../AGENTS.md) çalışma kuralları. M0-WP01/02 COMPLETE; M0 IN_PROGRESS; M0-WP03 NOT STARTED; M1–M13 PLANNED. [Issue eşlemesi](../ISSUE-MAP.md). Her WP için kapsam, bağımlılık, teslim ve kabul kriteri aşağıdaki dosyalarda. Kapanışta [template](CLOSURE-TEMPLATE.md) kullanılır. Zorunlu harici erişim yoksa PARTIAL/BLOCKED; araştırma negatif sonucu başarılı bir araştırma teslimi olabilir ancak capability başarısı değildir.
 
 | Milestone | Ayrıntılı iş paketleri |
 |---|---|

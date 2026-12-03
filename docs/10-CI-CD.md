@@ -3,7 +3,7 @@
 ## Uygulanan M0 CI
 
 [ci.yml](../.github/workflows/ci.yml) PR, main push ve manuel dispatch ile çalışır.
-Backend Linux/Windows: `uv sync --locked --group dev`, Ruff lint/format, strict
+Backend Ubuntu 24.04/Windows: `uv sync --locked --group dev`, Ruff lint/format, strict
 Pyright ve pytest. Extension Linux: `npm ci`, ESLint, Prettier check, tsc, Vitest,
 production build, manifest/asset/sürüm doğrulaması. Docs: gerekli belgeler ve yerel
 Markdown dosya/fragment bağlantıları, ağ istemeden denetlenir.
@@ -14,7 +14,7 @@ bir platformda hata verirse gate geçmez. Script ve pozitif/negatif unit testler
 mevcuttur. Gerçek kasıtlı hata ve düzeltilmiş PR CI kanıtları
 [raporda](reports/M0-WP01-WP02.md) tutulur; yerel test uzak CI yerine geçmez.
 
-Python 3.14.2, Node 24.15.0, uv 0.13.12. Upstream tag API’si ile kontrol edilen
+Python 3.14.2, Node 24.15.0, uv 0.13.12. Ubuntu 26.04 için bu Python paketinin bulunmadığı ilk run ile görüldüğünden Linux runner ubuntu-24.04 olarak pinlendi. Upstream tag API’si ile kontrol edilen
 Action commit’leri tam SHA ile pinlidir; Dependabot updates bunları güncelleyebilir.
 `contents: read`, checkout persist-credentials false; fork secrets, Drive/GPU,
 self-hosted runner veya pull_request_target yok. Job timeout ve PR/ref concurrency

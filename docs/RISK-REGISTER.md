@@ -30,3 +30,5 @@ For each new risk add trigger, mitigation, residual risk, evidence date and stat
 ## M0 foundation bulguları — 2026-12-03
 
 R11: ignore ve yayın denetimi uygulanıyor, secret scanning/push protection uzakta enabled olarak okundu; son kanıt raporda. R15: ad ve owner kesin, kaynak lisansı/kurum hakları açık. Python 3.11 executable Windows tarafından engellendi; mevcut Python 3.14 ile test edildi, eğitim uyumluluğu henüz bilinmiyor. GitHub Projects ek OAuth scope istiyor; kapsam genişletilmedi. Bu bulgular video güvenliği risklerini kapatmaz.
+
+Son doğrulama: restore CI 47103912395 success, kasıtlı hata 47103480423 gate failure. Main ruleset 28654954 active; kritik foundation blocker kalmadı. R01–R10 ve video/ML güvenlik riskleri bu teslimde çözülmüş sayılmaz.

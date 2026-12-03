@@ -36,3 +36,5 @@ Geri dönüş: araç sürümleri lockfile ve bu ADR ile birlikte değiştirilir;
 sürüm değişikliğinde temiz kurulum ve tüm kontroller tekrar gerekir. M0 kapanmaz;
 M0-WP03 kapsam dışıdır. Gerçek dış durum [CURRENT-STATE](../CURRENT-STATE.md) ve
 [uygulama raporunda](../reports/M0-WP01-WP02.md) tutulur.
+
+CI ilk deneyi: ubuntu-latest 26.04 üzerinde Python 3.14.2 setup paketi yoktu. Resmî actions/python-versions manifesti 24.04 x64 paketini doğruladığı için Linux runner ubuntu-24.04 olarak pinlendi; Python yükseltilmedi.
