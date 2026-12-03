@@ -75,7 +75,8 @@ is planned; its boxes do not indicate existing implementations.
 ```mermaid
 flowchart LR
   subgraph Browser[Browser extension — planned video workflow]
-    Capture[Video capture] --> Playback[Protected playback]
+    Capture[Video capture]
+    Playback[Protected playback]
   end
   subgraph Local[Local inference runtime — planned analysis pipeline]
     Detect[Object detection] --> Segment[Segmentation]
