@@ -35,3 +35,5 @@
 Bir bilgi tek yerde normatif tutulur: gereksinim burada, görev roadmap'te, gerçek durum CURRENT-STATE'te, gerekçe ADR'de, sonuç deney raporunda. Link ile referans ver. Önemli PR'da etkilenen belgeler aynı PR'da güncellenir; basit typo düzeltmesi için bütün belgeleri değiştirme. Milestone kapanışında ROADMAP + CURRENT-STATE + gerekiyorsa CHANGELOG + kapanış raporu + ilgili kanıt; plan değişirse risk/ADR. Tarih ISO 8601. Statüler `PLANNED`, `IN_PROGRESS`, `PARTIAL`, `BLOCKED`, `COMPLETE`; kararlar `ACCEPTED`, `PROPOSED`, `SUPERSEDED` (kabul edilmiş plan, uygulanmış kod demek değildir). Kamuya açık dokümanlarda hassas veri, kişisel bilgiler ve yayımlanmamış başvuru metni yok.
 
 [Başlangıç uygulama raporu](reports/M0-WP01-WP02.md) — M0-WP01/02 gerçek kanıtı. [GitHub iş paketi eşlemesi](ISSUE-MAP.md).
+
+[Foundation review remediation](reports/M0-WP02-REVIEW-REMEDIATION.md) — ilk uygulama raporundan sonraki düzeltme ve kabul durumu.

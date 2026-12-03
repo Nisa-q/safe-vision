@@ -31,4 +31,15 @@ For each new risk add trigger, mitigation, residual risk, evidence date and stat
 
 R11: ignore ve yayın denetimi uygulanıyor, secret scanning/push protection uzakta enabled olarak okundu; son kanıt raporda. R15: ad ve owner kesin, kaynak lisansı/kurum hakları açık. Python 3.11 executable Windows tarafından engellendi; mevcut Python 3.14 ile test edildi, eğitim uyumluluğu henüz bilinmiyor. GitHub Projects ek OAuth scope istiyor; kapsam genişletilmedi. Bu bulgular video güvenliği risklerini kapatmaz.
 
-Son doğrulama: restore CI 47103912395 success, kasıtlı hata 47103480423 gate failure. Main ruleset 28654954 active; kritik foundation blocker kalmadı. R01–R10 ve video/ML güvenlik riskleri bu teslimde çözülmüş sayılmaz.
+Son doğrulama: restore CI 47103912395 success, kasıtlı hata 47103480423 gate failure. Main ruleset 28654954 active; o ilk uygulama raporunda kritik blocker kalmadığı kaydedilmişti; sonraki review P1 log sızıntısı buldu. R01–R10 ve video/ML güvenlik riskleri bu teslimde çözülmüş sayılmaz.
+
+## Review remediation riskleri — 2026-12-03
+
+| ID | Bulgu / durum | Önlem ve kalan sınır | Atanan paket |
+|---|---|---|---|
+| R21 | P1: sanitized 500 sonrası Uvicorn traceback’inde exception verisi; REPRODUCED → FIX IMPLEMENTED / REVIEW PENDING | Default log sink exception alanlarını sanitize eder; gerçek süreç regression. Özel logger/config kapsam dışı | M0-WP02 remediation, #2 |
+| R22 | Python 3.14 runtime ile PyTorch/OpenCV/ONNX Runtime/OpenVINO ve aday modellerin uyumu UNKNOWN | Uyumluluk matrisi ve Colab/runtime karar kanıtı; Windows Application Control aşılmaz, burada sürüm/ML değişmez | M0-WP03, #3; NOT STARTED |
+| R23 | Global *.ipynb ignore planlanan source notebook tracking’i engelliyor | Sonraki pakette onaylı ml/notebooks kaynaklarını track et; checkpoint/output/credential/private path/sensitive data hariç tutma testleri | M0-WP03, #3; NOT STARTED |
+
+[Remediation kanıtı](reports/M0-WP02-REVIEW-REMEDIATION.md); M0-WP02 final kabul
+bekler. Video/ML güvenlik riskleri bu düzeltmeyle kapanmış sayılmaz.

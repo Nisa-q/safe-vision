@@ -40,3 +40,10 @@ M2 kontrollü/gerçek capture E2E; M1 dataset validation; M4 model parity;
 M3/M10 target CPU benchmark; M13 yetkili release. Colab eğitiminde yalnız test edilmiş
 onaylı commit, özel izinli Drive ve hash/provenance kullanılır. Public CI bu verilere
 bağlanmaz. [Release süreci](13-RELEASE-PROCESS.md) gelecek tasarımdır.
+
+## Foundation review remediation
+
+Mevcut backend pytest adımı gerçek Uvicorn stdout/stderr privacy ve recovery
+regresyonunu da çalıştırır; matrix/gate/permissions/Action pinleri değişmedi.
+Önceki deliberate failure deneyi tekrar edilmez. Son review/CI kanıtı
+[remediation raporunda](reports/M0-WP02-REVIEW-REMEDIATION.md); ilk rapor tarihsel kayıttır.

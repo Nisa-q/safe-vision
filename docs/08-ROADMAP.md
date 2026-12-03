@@ -1,6 +1,6 @@
 # 08 — Master roadmap
 
-Baseline 3 Aralık 2026; Haziran 2027 teslim varsayımı, resmi tarih doğrulanacak. Milestone detayları [work packages](milestones/README.md). M0-WP01/02 COMPLETE; M0 IN_PROGRESS/açık, M0-WP03 NOT STARTED. Diğer paketler PLANNED; yalnız gerçek kanıtla ilerlet. M1 ve M2 paralel araştırma; ağır eğitim M2 uygunluk kararı sonrası. Güvenlik, CI ve docs her milestone boyunca. Takvim kesin vaat değil, tek geliştirici + Colab kaynakları + akademik teslim esnekliği.
+Baseline 3 Aralık 2026; Haziran 2027 teslim varsayımı, resmi tarih doğrulanacak. Milestone detayları [work packages](milestones/README.md). M0-WP01 COMPLETE/ACCEPTED; M0-WP02 PARTIAL (remediation sonrası final review bekliyor); M0 IN_PROGRESS/açık, M0-WP03 NOT STARTED. Diğer paketler PLANNED; yalnız gerçek kanıtla ilerlet. M1 ve M2 paralel araştırma; ağır eğitim M2 uygunluk kararı sonrası. Güvenlik, CI ve docs her milestone boyunca. Takvim kesin vaat değil, tek geliştirici + Colab kaynakları + akademik teslim esnekliği.
 
 | ID | Milestone | Hedef dönem | Bağımlılık | Çıkış / release hedefi |
 |---|---|---|---|---|
@@ -42,6 +42,8 @@ flowchart LR
 
 | Paket | Durum | Kanıt |
 |---|---|---|
-| M0-WP01 | COMPLETE | [Rapor](reports/M0-WP01-WP02.md), issue #1 / PR #35 |
-| M0-WP02 | COMPLETE | Restore CI 47103912395 success; negatif gate 47103480423 failure |
+| M0-WP01 | COMPLETE / ACCEPTED | Proje yöneticisi fd801c0 incelemesi; #1 closed, PR #35 unmerged |
+| M0-WP02 | PARTIAL / final review bekliyor | P1 runtime privacy remediation: [rapor](reports/M0-WP02-REVIEW-REMEDIATION.md); #2 open, PR #35 unmerged |
 | M0-WP03 | NOT STARTED | Bu teslim kapsamı dışında; M0 kapanmadı |
+
+M0-WP03 ayrıca Python/ML uyumluluk matrisi, Colab/runtime ortam kararı ve sanitize source notebook tracking/ignore sınırını doğrulayacak. Bu takip gereksinimlerini kaydetmek M0-WP03 implementasyonunu başlatmaz.

@@ -27,6 +27,6 @@ async def health() -> Health:
 
 @app.exception_handler(Exception)
 async def unexpected_error(_request: Request, _error: Exception) -> JSONResponse:
-    """Return a stable error without logging input, exception text, or private paths."""
+    """Return a safe error; runtime logging separately sanitizes server tracebacks."""
     logger.error('{"event":"request_failed","code":"INTERNAL_ERROR"}')
     return JSONResponse(status_code=500, content={"error": {"code": "INTERNAL_ERROR"}})

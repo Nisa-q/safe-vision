@@ -1,37 +1,39 @@
 # CURRENT STATE — 2026-12-03
 
-M0-WP01 ve M0-WP02 **COMPLETE**; M0 **IN_PROGRESS**. M0-WP03 **NOT STARTED**.
-Proje yöneticisi incelemesi beklenir; sonraki pakete geçilmedi.
+M0 **IN_PROGRESS**; PR #35 OPEN ve merge edilmedi. M0-WP03 **NOT STARTED**.
 
-Repository: https://github.com/Nisa-q/safe-vision — public; CLI/connector Nisa-q,
-admin erişimi doğrulandı. Description ve 19 topic geri okundu. Origin doğru.
-Branch: `feat/m0-engineering-foundation`. [PR #35](https://github.com/Nisa-q/safe-vision/pull/35)
-OPEN, **merge edilmedi**. Main yalnız charter bootstrap commit’ini içerir
-`22d01ffe4c1cfd3f4d1087b1d8025d61e5710419`.
+| Paket | Uygulama / düzeltme | Proje yöneticisi kabulü | GitHub |
+|---|---|---|---|
+| M0-WP01 | COMPLETE | ACCEPTED (fd801c0 incelemesi) | #1 closed; PR merge edilmedi |
+| M0-WP02 | Remediation uygulandı; son CI doğrulaması sürüyor | CHANGES REQUIRED kararı sonrası final review bekliyor; paket PARTIAL | #2 yeniden open |
+| M0-WP03 | NOT STARTED | Henüz değerlendirilmedi | #3 open; M0 açık |
 
-Doğrulanmış uygulama commit’i `c5d756a35bb6505d72b4e3352fbd213a7a5082f6`;
-[restore CI 47103912395](https://github.com/Nisa-q/safe-vision/actions/runs/47103912395)
-tüm job’larda success. Sonraki dokümantasyon commit’i aynı PR’dadır; güncel HEAD
-`git rev-parse HEAD`, en yeni sonuçlar PR checks üzerinden görülebilir.
-[Kasıtlı hata CI 47103480423](https://github.com/Nisa-q/safe-vision/actions/runs/47103480423)
-gate failure ve PR BLOCKED üretti; geçici test kaldırıldı.
+Repository https://github.com/Nisa-q/safe-vision, origin aynı deponun HTTPS .git
+adresi. CLI Nisa-q; mevcut branch `feat/m0-engineering-foundation`.
+İncelenen başlangıç commit’i `fd801c0624edc440e10b7b4637c1ba30c6de073c` ve
+[önceki yeşil CI](https://github.com/Nisa-q/safe-vision/actions/runs/47104588628)
+korundu. Güncel PR head/CI: [PR #35 checks](https://github.com/Nisa-q/safe-vision/pull/35/checks).
+Yeni kanıt [remediation raporunda](reports/M0-WP02-REVIEW-REMEDIATION.md).
 
-Çalışan: loopback FastAPI health-only servis; sabit güvenli hata kodu; izinsiz TS
-MV3 durum popup’ı. Backend 24, extension 2 test PASS; lint/format/type/build,
-temiz checkout ve gerçek server health smoke PASS. Video/AI filtreleme yoktur.
+P1 log gizliliği bulgusu gerçek Uvicorn 0.55.0 / Starlette 1.10.0 sürecinde
+tekrar üretildi: temiz 500 yanıtına karşın exception sentinel stderr’e çıkıyordu.
+Default runtime log sink’ine exception sanitization eklendi; response/stdout/stderr
+ve hata sonrası health regresyonu artık pytest içinde, mevcut Linux/Windows CI’da.
+Loopback ve health sözleşmesi değişmedi. Yerel backend 27, extension 2 test geçti.
 
-Main ruleset 28654954 active: PR + strict ci-gate, lineer history, force-push/silme
-koruması, konuşma çözümü; gerekli approval 0, bypass yok. Squash-only ve branch
-cleanup açık. Dependabot alerts/updates, private vulnerability reporting,
-secret scanning ve push protection doğrulandı. 14 milestone, 34 WP issue mevcut.
-M0 milestone açık. [Issue eşlemesi](ISSUE-MAP.md).
+Runtime yalnız health-only; popup AI filtrelemenin bulunmadığını gösteriyor.
+Model/capture/inpainting/skip/training/Drive/Colab/release yok. Manuel Chrome smoke
+NOT RUN: otomasyona açık Chrome bulunmadı; kullanıcı kontrolü istenirse ayrıca
+kullanıcı bildirimi olarak raporlanır. DOM ve manifest/build testleri geçti.
 
-Plan belgelerinin denetim sonrası public yayımı kullanıcı tarafından onaylandı.
-Kaynak lisansı/kurum hakları açık; LICENSE eklenmedi. Projects ek OAuth scope
-gerektirdiği için oluşturulmadı. Manuel Chrome load/tıklama NOT RUN; DOM/build
-kontrolleri PASS. Donanım ve tüm kanıtlar [raporda](reports/M0-WP01-WP02.md).
-Python 3.14 sürüm gerekçesi [ADR-006](adr/ADR-006-FOUNDATION-TOOLCHAIN.md).
+Main ruleset 28654954 active olarak tekrar okundu; koruma, merge yöntemleri,
+workflow/SHA pinleri ve lockfile’lar değiştirilmedi. Önceki negatif gate deneyi
+47103480423 korundu, tekrar edilmedi. [Tarihsel ilk uygulama raporu](reports/M0-WP01-WP02.md)
+değiştirilmedi; oradaki COMPLETE/kabul öncesi beyanları bu review kaydı günceller.
 
-Veri/model/capture/inpainting/skip/Drive/Colab/benchmark/release oluşturulmadı.
-Sonraki öneri: proje yöneticisi bu PR’ı incelesin; uygun bulursa yeni prompt ile
-M0-WP03, eksik bulursa önce M0-WP01/02 düzeltme paketi. Başlatılmadı.
+M0-WP03’e atanan açık işler: Python 3.14 ile PyTorch/OpenCV/ONNX Runtime/OpenVINO
+ve aday modellerin uyumluluk matrisi, Colab/runtime ortam kararı; onaylı sanitize
+source notebook’ları track edebilmek için global *.ipynb ignore kuralını daraltma,
+checkpoint/output/credentials/özel Drive path/hassas veri hariç tutma kontrolleri.
+Bu işlerin implementasyonu başlatılmadı. Kaynak kod lisansı/kurum hakları açık;
+Project OAuth scope genişletilmedi. Sonraki adım: mevcut remediation için final review.

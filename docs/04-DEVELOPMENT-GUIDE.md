@@ -64,3 +64,11 @@ GitHub Flow: issue → feature branch → test/docs → PR → CI/inceleme → s
 İlk bootstrap boş remote istisnasıdır. İlk uygulama PR’ı otomatik merge edilmez.
 Kaynak lisansı kullanıcı kararı bekler. [Rapor](reports/M0-WP01-WP02.md),
 [AGENTS](../AGENTS.md), [CI](10-CI-CD.md), [güncel durum](CURRENT-STATE.md).
+
+## Runtime log privacy — review düzeltmesi
+
+Hata yanıtını sanitize etmek Uvicorn traceback loglarını tek başına durdurmaz.
+Desteklenen `safevision` / `python -m safevision` başlatıcısı lifecycle ve ERROR
+olaylarını koruyan exception log filtresini yükler. Doğrudan `uvicorn ...` veya
+özel logging config aynı privacy garantisiyle test edilmedi. Regresyon mevcut
+`uv run --locked pytest` komutuna dahildir; [kanıt](reports/M0-WP02-REVIEW-REMEDIATION.md).

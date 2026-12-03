@@ -31,3 +31,18 @@ No child sexual abuse data whatsoever. No collection of age-ambiguous intimate i
 ## Incident response and privacy UX
 
 User can stop protection explicitly; show unprotected state, not implicit raw fallback. Capture indicator/consent, local processing explanation and limitations. On crash/timeout block/mute, recover only verified readiness/coverage. Security issue private channel, stop distribution if critical, rotate leaked credentials, evaluate exposure and patch; release/rollback after validation. M11 threat review includes malicious page/fork/decoder/weights and browser fault injection. See root SECURITY and test strategy.
+
+## M0 runtime exception logging correction
+
+Sanitized HTTP error handler tek başına process log gizliliğini sağlamaz:
+Starlette error middleware exception’ı yeniden yükseltir, Uvicorn kendi error
+logger’ıyla traceback yazabilir. Kilitli sürümlerde bu sızıntı gerçek süreçle
+doğrulandı ve default runtime log sink’inde exception record mesajı/args/traceback
+alanları sabit runtime_exception / INTERNAL_ERROR olayına dönüştürüldü. Severity
+ve lifecycle logları korunur; exception akışı, cancellation veya system-level
+exception handling değiştirilmez. Ayrıntı ve kanıt [remediation raporunda](reports/M0-WP02-REVIEW-REMEDIATION.md).
+
+Desteklenen güvenli başlatıcı `uv run --locked safevision` veya `python -m safevision`.
+Doğrudan `uvicorn safevision.api:app`, özel logging config/handler veya ileride
+hassas veri içeren düz log mesajları bu regresyonun kapsamı değildir. Medya veya
+secret loglamak yasaktır; bu filtre genel amaçlı secret redactor değildir.

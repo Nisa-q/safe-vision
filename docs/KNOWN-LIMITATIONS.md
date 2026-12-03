@@ -12,3 +12,19 @@
 - Initial scope one object plus one scene candidate; additional categories conditional on evidence and resources. All targets provisional until baseline and validation.
 
 Update after each discovery with scope, impact, workaround, issue/ADR and evidence; remove only when actually resolved and documented.
+
+## Foundation review sonrası açık sınırlar
+
+- M0-WP01 ACCEPTED; M0-WP02 remediation için final review bekliyor, #2 open;
+  PR #35 merge edilmedi, M0 açık. İlk rapor tarihsel kabul öncesi kayıttır.
+- Runtime privacy yalnız production başlatıcısının default log config’i ve kilitli
+  sürümlerle test edilir. Özel logger/config, doğrudan Uvicorn CLI ve gelecekte
+  düz mesaj olarak yazılan hassas bilgiler için genel redaction garantisi yoktur.
+- Python 3.14.2’nin gelecek ML bağımlılıklarıyla uyumu açık risktir; matris ve
+  Colab/runtime ortam kararı M0-WP03’e atanmıştır, burada ML kurulmadı.
+- `*.ipynb` şu anda global ignored; onaylı source notebook tracking ve output/
+  credential/private path dışlama kontrolleri M0-WP03 gereksinimidir, uygulanmadı.
+- Chrome envanterde görünmediğinden gerçek Chrome extension smoke NOT RUN;
+  otomatik DOM/manifest/build kontrolleri manuel browser kanıtı değildir.
+
+Bulguların ayrıntısı [remediation raporunda](reports/M0-WP02-REVIEW-REMEDIATION.md).

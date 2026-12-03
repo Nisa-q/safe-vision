@@ -12,6 +12,10 @@ Keep a Changelog ve SemVer esas alınır; anlamlı değişiklikler burada, her c
 - 3 Aralık 2026 tarihli planlama paketi: gereksinimler, mimari taslak, veri denetimi, Colab/MLOps, CI/CD, test ve güvenlik, akademik deney protokolü, M0–M13 iş paketleri.
 - Ajan çalışma/raporlama sözleşmesi ve dokümantasyon şablonları.
 
+### Fixed
+- M0-WP02 review P1: sanitized 500 yanıtına karşın Uvicorn exception traceback’inin stderr’e hassas ayrıntı yazması; default runtime log sink sanitization ve gerçek süreç privacy/recovery regresyonu.
+- Paket uygulaması, proje yöneticisi kabulü ve merge durumlarının ayrılması; #2 remediation review için yeniden open. [Odaklı rapor](docs/reports/M0-WP02-REVIEW-REMEDIATION.md).
+
 ### Known limitations
 - Model, veri ve korumalı video oynatımı uygulanmadı. Foundation bir release değildir.
 - Kaynak kod lisansı, kategori ve model seçimi açıktır. M0-WP03 başlatılmadı; M0 kapanmadı.

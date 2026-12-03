@@ -42,3 +42,19 @@ Arrange-act-assert, deterministic seeded fixtures, fake clock for timing logic, 
 ## Acceptance
 
 WP complete if deliverables present, criteria demonstrated, relevant CI green (or explicitly blocked not complete), docs updated, no known critical issue. Milestone requires all in-scope WPs done, risks reviewed, evidence attached, changelog/roadmap/current-state synchronized. [AGENTS report](../AGENTS.md) and [milestone template](milestones/CLOSURE-TEMPLATE.md). A research experiment can complete with negative result if protocol and evidence delivered; it does not mean capability passed.
+
+## M0 gerçek runtime privacy regresyonu
+
+`tests/test_health.py::test_real_runtime_exception_privacy_and_recovery` gerçek
+Uvicorn child sürecini production `main()` ve aynı logging config ile çalıştırır.
+Sadece test child’ına sentetik failure route eklenir; production API’da yoktur.
+UUID exception/query sentinelleri response/stdout/stderr’de aranır; 200 → güvenli
+500 → tekrar 200, ERROR olayları, lifecycle logu ve child cleanup doğrulanır.
+TestClient testi yalnız response/application log kontrolüdür, server log kanıtı değildir.
+
+Startup monotonic 10 s deadline, HTTP timeout ve terminate/wait/kill sınırları
+vardır. stdout/stderr geçici dosyalara yakalanır; PIPE dolma deadlock’u yoktur;
+raw log kalıcı artifact yapılmaz. Port 8765 doluysa test başka süreci öldürmeden
+hata verir. Mevcut pytest CI adımı Windows/Linux matrix’inde regresyonu çalıştırır;
+yeni workflow ve tarayıcı otomasyon framework’ü eklenmedi.
+[Kanıt raporu](reports/M0-WP02-REVIEW-REMEDIATION.md).

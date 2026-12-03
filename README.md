@@ -6,7 +6,7 @@
 
 ## Başlangıç noktası
 
-Bu monorepo minimal yerel FastAPI health servisi, TypeScript Chrome MV3 durum popup’ı, testler ve CI yapılandırması içerir. Model, video yakalama/işleme, inpainting ve sahne atlama uygulanmadı. Repository açıklaması hedeflenen araştırma yeteneklerini anlatır; mevcut çalışan özelliklerin beyanı değildir. [Gerçek durum](docs/CURRENT-STATE.md) ve [kanıt raporu](docs/reports/M0-WP01-WP02.md) planla uygulamayı ayırır. M0-WP03 başlatılmadı; M0 kapanmadı.
+Bu monorepo minimal yerel FastAPI health servisi, TypeScript Chrome MV3 durum popup’ı, testler ve CI yapılandırması içerir. Model, video yakalama/işleme, inpainting ve sahne atlama uygulanmadı. Repository açıklaması hedeflenen araştırma yeteneklerini anlatır; mevcut çalışan özelliklerin beyanı değildir. [Gerçek durum](docs/CURRENT-STATE.md), [tarihsel ilk uygulama raporu](docs/reports/M0-WP01-WP02.md) ve [review düzeltmesi](docs/reports/M0-WP02-REVIEW-REMEDIATION.md) plan, uygulama ve kabul durumunu ayırır. M0-WP03 başlatılmadı; M0 kapanmadı.
 
 | Okuma sırası | Belge |
 |---|---|
