@@ -1,0 +1,32 @@
+# Risk register
+
+Open risks as of 3 Dec 2026. Probability/impact qualitative initial estimates; evidence updates each WP. Owner `developer` = user/authorized agent; `advisor` = academic approval; `manager` = planning/review. No risk declared closed without evidence.
+
+| ID | Risk | Likelihood / impact | Mitigation and fallback | Gate / owner |
+|---|---|---|---|---|
+| R01 | CORS/DRM limits real video capture | H/H | M2 early controlled/real/tabCapture tests; no bypass, mark unsupported | M2 developer |
+| R02 | raw video/audio leak or capture recursion | H/H | separate output, conceal/mute, generation gate, block; not safe if failed | M2/M9 developer |
+| R03 | no future frames for skip | H/H | known interval seek only; conceal+scan or pause; live no future seek | M7/M9 developer |
+| R04 | CPU below incoming throughput | H/H | profile, lightweight/ROI/ONNX, bounded buffer, block/pause, compare GPU | M10 developer |
+| R05 | dataset unavailable, weak/incorrect label | H/H | audit multiple alternatives, safe small pilot, restricted status | M1 developer |
+| R06 | license/ethics/age ambiguity | H/H | hard gate, no CSAM, approved source, advisor review, no cloud unless allowed | M1 advisor |
+| R07 | Colab quota/preemption/VRAM | H/M | local staging, checkpoint/resume, smaller models, user-approved alternative | M4 developer |
+| R08 | model FN / domain shift | H/H | class/temporal validation, negatives, uncertainty, limitations | M4/M7/M12 developer |
+| R09 | inpainting residual/flicker/artifact | H/H | mask/ROI checks, video method comparison, block fallback | M6 developer |
+| R10 | train/test leakage | M/H | group split, duplicates cross-dataset, frozen test | M1/M12 developer |
+| R11 | public repo secret/weights/data leak | M/H | ignore, scanning, private storage, review, rotate | M0/M11 developer |
+| R12 | malicious origin or model artifact | M/H | token/host/origin, SHA, decode limits, untrusted weights excluded | M2/M11 developer |
+| R13 | overengineering / scope creep | H/M | single distribution, P0/P1, no unneeded infrastructure, WP gates | all manager |
+| R14 | literature novelty overclaimed | M/H | verify related work, precise contribution, advisor review | M0/M12 advisor |
+| R15 | project name/owner/license ambiguity | M/M | temporary name, explicit owner and license decision before public code | M0 user |
+| R16 | AV synchronization drift | H/H | media timestamps, controlled player, mute/seek/reset tests | M9/M10 developer |
+| R17 | real platform changes | M/H | capability tests, adapters, limited supported list, no CI reliance | M2/M9 developer |
+| R18 | schedule and thesis delayed | H/H | M1/M2 early, one object+one scene, freeze features April, May/June experiments | manager |
+| R19 | model release incompatibility | M/H | compatibility manifest, hash, rollback/block | M4/M13 developer |
+| R20 | GPU/Drive private resource access unavailable to agent | M/M | user-run authorized notebooks/commands; report blocker, no invented results | M1/M4 user |
+
+For each new risk add trigger, mitigation, residual risk, evidence date and status. Critical risk blocks protected release. Negative research result is valuable but not a pass of an unmet capability.
+
+## M0 foundation bulguları — 2026-12-03
+
+R11: ignore ve yayın denetimi uygulanıyor, secret scanning/push protection uzakta enabled olarak okundu; son kanıt raporda. R15: ad ve owner kesin, kaynak lisansı/kurum hakları açık. Python 3.11 executable Windows tarafından engellendi; mevcut Python 3.14 ile test edildi, eğitim uyumluluğu henüz bilinmiyor. GitHub Projects ek OAuth scope istiyor; kapsam genişletilmedi. Bu bulgular video güvenliği risklerini kapatmaz.

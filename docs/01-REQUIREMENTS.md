@@ -1,0 +1,38 @@
+# 01 — Gereksinimler ve izlenebilirlik
+
+Durum: önerilen tasarım baseline'ı. Kaynak `T` = TÜBİTAK yöntem metni bölüm numarası, `U` = kullanıcının sonraki kararı, `E` = mühendislik önerisi. P0/P1 araştırma hedefleri; P2/P3 opsiyoneldir. Kabul kanıtı yoksa gereksinim tamamlanmadı.
+
+| ID | Gereksinim / kaynak | Öncelik | Doğrulama / milestone |
+|---|---|---|---|
+| REQ-01 | Yaş ve bağlama bağlı görsel içerik politikası; sigara/çıplaklık araştırma adayları, önceden kesin sınıf yok (T2.2,U) | P0 | Taksonomi, etik ve audit, M1 |
+| REQ-02 | Açık/izinli kaynak; lisans, etik, farklı koşullar, gerekirse etiket, leakage önleme (T2.2) | P0 | Registry, split raporu, M1 |
+| REQ-03 | Sınıflandırma, nesne tespiti, bölütleme ve konum çıktıları (T2.3) | P0 | Baseline ve ölçümler M3–5, M7 |
+| REQ-04 | Ön eğitimli ağırlık + uygun fine-tuning, kaynak kısıtı (T2.3,U) | P0 | Tekrarlanabilir Colab run M4 |
+| REQ-05 | Doğal görüntü tamamlama, en az iki yaklaşım karşılaştırması; bulanıklaştırma sadece baseline (T2.4,E) | P0 | Kontrollü ve gerçek örnek M6 |
+| REQ-06 | Video tamamlama ve zamansal tutarlılık (T2.4) | P1 | Karşılaştırmalı deney M5–6 |
+| REQ-07 | Kullanıcı dosya yüklemeden gerçek çevrim içi tarayıcı videosunda çalışabilen prototip (T2.5) | P0 | M2 feasibility, M9 e2e, M12 gerçek test |
+| REQ-08 | Ses-görüntü eşzamanı, tampon, çözünürlük ve sıklık denemeleri (T2.5) | P1 | M2/M9/M10 timing |
+| REQ-09 | Güvenilir kaldırılamayan içerik gösterilmez; hata/belirsizlikte BLOCK (T2.8,U,E) | P0 | Güvenlik testleri M3/M8/M11 |
+| REQ-10 | Sınırları doğrulanmış zararlı sahne atlama; geleceğe erişim yoksa engelle (U) | P1 | Temporal IoU, sınır hatası, M7–9 |
+| REQ-11 | CPU ve gerektiğinde GPU karşılaştırması, FPS, gecikme, bellek ve kalite (T2.6–7) | P0 | M2/M10/M12 |
+| REQ-12 | Precision, recall, F1, IoU; FP/FN; PSNR/SSIM yalnız referansla; zamansal kalite (T2.3–4) | P0 | M4–7/M12 |
+| REQ-13 | Eğitimde görülmemiş örnek, gerçek platform; ortalama, std, medyan ve uygun istatistik (T2.7) | P0 | M12 bağımsız deney |
+| REQ-14 | Public repo, CI/CD, testler, docs ve sürümleme (U) | P0 | M0 ve tüm PR'lar |
+| REQ-15 | Colab GPU eğitim, özel izinli Drive, checkpoint/resume, model provenance (U,E) | P0 | M1/M4/M7 |
+| REQ-16 | Modülerlik, değiştirilebilir model adapter'ları ve sürümlü protokol (U,E) | P0 | Contract/architecture test M2–M8 |
+| REQ-17 | Local-first, least privilege, hassas içerik/secret paylaşmama (T2.2,E) | P0 | M0/M2/M11 |
+| REQ-18 | Kurulabilir release, bağımlılık/weight uyumu, rollback (E) | P0 | M13 |
+| REQ-19 | OCR/logo ve bahis reklamı analizi (E) | P2 | Ayrı onaylı milestone sonrası |
+| REQ-20 | Ses tanıma/küfür sansürleme (E) | P3 | Şimdilik kapsam dışı |
+
+## Fonksiyonel akış ve hata davranışı
+
+Video keşfi → izin / oturum başlatma → ham görüntüyü korumalı sunumdan ayırma → frame/clip analizi → konum/maske veya temporal risk → politika → müdahale → doğrulama → gösterim. Kullanıcının pause/seek/video değişikliği/fullscreen ve bağlantı kopması durumları ayrı ele alınır. Ham kare/ses işlem tamamlanmadan veya geçersiz oturumdan çıkış olmamalı. Analiz edilmemiş kare PASS olamaz. Model yanlış negatifleri nedeniyle gerçek dünya güvenliği garanti edilmez. Önceden analiz edilen güvenli bölge için seek; gelecekteki kareler yoksa güvenli engelleme ve analiz; kör sabit süre ileri sarma yasak.
+
+## Nonfunctional kabul yaklaşımı
+
+Başlangıç aday hedefleri, ölçüm yapılmadan gate değil: precision ≥0.85, recall ≥0.90, F1 ≥0.85 (sınıf bazlı rapor), CPU ilk 5 FPS, optimize 10–15 FPS, 24–30 FPS ideal; bunlar donanım/çözünürlük ve veri bağımlı. 30 FPS akış için 33.3 ms/kare throughput bütçesi. Buffer kapasitesi ortalama throughput açığını kalıcı kapatmaz. M2/M3 baseline sonrası validation verisiyle eşikler belirlenir ve M12 testinden önce dondurulur. Safety invariant testlerinde bilinen kontrol dışı ham kare/yanlış generation çıkışı sıfır hedefi; bu istatistiksel olarak sıfır risk anlamına gelmez. Kriter değişikliği ADR, tarih, gerekçe ve etkilediği REQ ile kayıt edilir.
+
+## Kabul ve kapsam değişikliği
+
+Gereksinim → issue/WP → PR → test/deney → rapor bağlantısı. P0 engeli varsa sahte başarı değil BLOCKED, fizibilite sonucu ve danışmanla yeniden kapsam. Model veya veri seçimi TÜBİTAK örneklerinden farklı olabilir; başlangıç adaylarının neden elendiği belgelenir. Hedef yaş aralığı ve ebeveyn tercihi politikası M1'de netleşmeden hassas kategori onaylanmaz.

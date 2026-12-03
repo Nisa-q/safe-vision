@@ -1,0 +1,3 @@
+# Araştırma kayıtları
+
+[CONTENT-TAXONOMY](CONTENT-TAXONOMY.md): risk ve teknik kapsam. [RELATED-WORK](RELATED-WORK.md): literatür/ürün karşılaştırması. [REFERENCES](REFERENCES.md): kaynak bağlantıları ve doğrulama iş listesi. Kaynaklar önceki sohbet araştırmalarından derlenmiştir, bu ZIP hazırlanırken yeniden web denetimi yapılmamıştır; sayı ve lisanslar aday beyanlarıdır. Yeni literatür raporunda erişim tarihi, DOI/URL, exact title/authors, yöntem/sonuç ve kanıt ayrı tutulur. Başvuru metninin tamamı public GitHub'a konulmaz; REQ izlenebilirliği ana belgelerde. Literatür ve veri araştırması kapsamı yönlendirir, model/ürün seçimini kanıtlamaz.
