@@ -35,6 +35,7 @@ Bulguların ayrıntısı [remediation raporunda](reports/M0-WP02-REVIEW-REMEDIAT
 WP03 yetkiyle ayrı branch’te uygulandı. Global notebook ignore yalnız tek onaylı source
 notebook için daraltıldı ve CI validator ile sınırlandı; bu her hassas içeriği garantiyle
 bulmaz. ML matrix metadata/doküman seviyesidir, actual candidate install değildir.
-Gerçek Colab/GPU readiness NOT RUN; local Torch yok, GPU computation yapılmadı.
+Gerçek Colab/GPU readiness NOT RUN; pinned notebook açıldı ancak Google oturumu yok.
+Local Torch yok, GPU computation yapılmadı.
 Inspection-only profile değişken Colab preinstalled ortamını lock etmez.
 M0 formal closure ve WP03 PR merge final review bekler. [Rapor](reports/M0-WP03.md).

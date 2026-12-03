@@ -50,4 +50,5 @@ runtime/training sınırı belirlendi; legacy aday actual import/ops/CPU/CUDA uy
 açık. R23 tek source notebook allowlist + output/metadata/credential/path validator
 ve pozitif/negatif testlerle engineering açısından giderildi; semantic/obfuscated
 veri riski için diff review gerekir. R20 actual Colab/GPU execution NOT RUN olarak
-açıktır; GPU readiness/formal M0 closure kanıt olmadan kapanmaz. M1/M2 başlatılmadı.
+açıktır; pinned Colab notebook açıldı, Google oturumu olmadığından çalıştırılmadı.
+GPU readiness/formal M0 closure kanıt olmadan kapanmaz. M1/M2 başlatılmadı.

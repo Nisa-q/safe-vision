@@ -6,7 +6,7 @@ M0 IN_PROGRESS; formal closure pending project manager review.
 |---|---|---|
 | M0-WP01 | COMPLETE / ACCEPTED / MERGED | #1 closed |
 | M0-WP02 + privacy remediation | COMPLETE / ACCEPTED / MERGED | #2 closed; PR #35 merged |
-| M0-WP03 | Infrastructure implemented, actual Colab/GPU NOT RUN; PARTIAL pending evidence/review | #3 open; separate feature branch |
+| M0-WP03 | Infrastructure implemented, actual Colab/GPU NOT RUN; PARTIAL pending evidence/review | #3 open; PR #42 open |
 
 Foundation [PR #35](https://github.com/Nisa-q/safe-vision/pull/35) squash merge:
 `0c0ea545d4497a1dba1506cf23b7bf2175f298c4`.
@@ -24,7 +24,10 @@ Python3.14.2 runtime kaldı; yeni ağır dependency yok. [Matris](ENVIRONMENT-CO
 
 Yerel gerçek stdlib CPU smoke PASS; Torch CPU/GPU NOT RUN (kurulu değil),
 nvidia-smi MISSING. Fake GPU testleri hardware execution kanıtı değildir.
-Actual Colab session/GPU execution henüz NOT RUN; aşağıdaki rapor sonuç kaynağıdır.
+Exact pinned notebook Colab’da açıldı; Google Sign in ve boş hücreler görüldü.
+Oturum olmadığından actual Colab CPU/GPU execution NOT RUN. Implementation head
+`35a016bd1bba659c4cbc1528264a466f959f52c9` için [CI47116598478](https://github.com/Nisa-q/safe-vision/actions/runs/47116598478)
+beş iş SUCCESS; [PR #42](https://github.com/Nisa-q/safe-vision/pull/42) final head/checks kaynağıdır.
 [Closure adayı](reports/M0-CLOSURE-CANDIDATE.md) formal kapanış değildir.
 [Research queue / M1-M2 girişleri](research/VERIFICATION-QUEUE.md) hazır; M1/M2 başlamadı.
 
