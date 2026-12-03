@@ -47,3 +47,7 @@ Mevcut backend pytest adımı gerçek Uvicorn stdout/stderr privacy ve recovery
 regresyonunu da çalıştırır; matrix/gate/permissions/Action pinleri değişmedi.
 Önceki deliberate failure deneyi tekrar edilmez. Son review/CI kanıtı
 [remediation raporunda](reports/M0-WP02-REVIEW-REMEDIATION.md); ilk rapor tarihsel kayıttır.
+
+## Notebook source validation
+
+Mevcut docs job’ı ayrıca `python scripts/check_notebooks.py` çalıştırır; yeni workflow yok. Backend pytest environment ve notebook validator unit testlerini içerir. Public CI’da GPU framework install, gerçek model/data veya GPU zorunluluğu yoktur; ci-gate aynı backend/extension/docs sonuçlarını zorunlu tutar.

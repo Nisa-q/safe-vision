@@ -1,42 +1,41 @@
 # CURRENT STATE — 2026-12-03
 
-M0 **IN_PROGRESS**; PR #35 OPEN ve merge edilmedi. M0-WP03 **NOT STARTED**.
+M0 IN_PROGRESS; formal closure pending project manager review.
 
-| Paket | Uygulama / düzeltme | Proje yöneticisi kabulü | GitHub |
-|---|---|---|---|
-| M0-WP01 | COMPLETE | ACCEPTED (fd801c0 incelemesi) | #1 closed; PR merge edilmedi |
-| M0-WP02 | Remediation COMPLETE / READY FOR REVIEW; CI PASS | ACCEPTED (9421c49 incelemesi); teknik uygulama COMPLETE | #2 open; doğrulanmış merge sonrası kapatılacak |
-| M0-WP03 | NOT STARTED | Henüz değerlendirilmedi | #3 open; M0 açık |
+| Paket | Uygulama / kabul / merge | GitHub |
+|---|---|---|
+| M0-WP01 | COMPLETE / ACCEPTED / MERGED | #1 closed |
+| M0-WP02 + privacy remediation | COMPLETE / ACCEPTED / MERGED | #2 closed; PR #35 merged |
+| M0-WP03 | Infrastructure implemented, actual Colab/GPU NOT RUN; PARTIAL pending evidence/review | #3 open; PR #42 open |
 
-Repository https://github.com/Nisa-q/safe-vision, origin aynı deponun HTTPS .git
-adresi. CLI Nisa-q; mevcut branch `feat/m0-engineering-foundation`.
-İncelenen başlangıç commit’i `fd801c0624edc440e10b7b4637c1ba30c6de073c` ve
-[önceki yeşil CI](https://github.com/Nisa-q/safe-vision/actions/runs/47104588628)
-korundu. Güncel PR head/CI: [PR #35 checks](https://github.com/Nisa-q/safe-vision/pull/35/checks).
-Remediation commit `1d1f0599e895c27bf2054aaa582d8caf9088bf46`;
-[CI 47107862885](https://github.com/Nisa-q/safe-vision/actions/runs/47107862885)
-Linux/Windows backend (27 test), extension, docs ve ci-gate success.
-Sonraki kanıt/dokümantasyon commit’i aynı PR’da; güncel HEAD `git rev-parse HEAD`.
-Ayrıntı [remediation raporunda](reports/M0-WP02-REVIEW-REMEDIATION.md).
+Foundation [PR #35](https://github.com/Nisa-q/safe-vision/pull/35) squash merge:
+`0c0ea545d4497a1dba1506cf23b7bf2175f298c4`.
+[Exact final PR CI 47111472107](https://github.com/Nisa-q/safe-vision/actions/runs/47111472107)
+ve [main push CI 47112235518](https://github.com/Nisa-q/safe-vision/actions/runs/47112235518)
+SUCCESS. Yerel main fast-forward eşitlendi; 7 root +59 docs Markdown belgesi
+remote main blob’larıyla birebir karşılaştırıldı; docs artık default branch’te.
+İngilizce README kapsam/plan/gerçek özellikleri ayırır, planned Mermaid ve main CI badge içerir.
 
-P1 log gizliliği bulgusu gerçek Uvicorn 0.55.0 / Starlette 1.10.0 sürecinde
-tekrar üretildi: temiz 500 yanıtına karşın exception sentinel stderr’e çıkıyordu.
-Default runtime log sink’ine exception sanitization eklendi; response/stdout/stderr
-ve hata sonrası health regresyonu artık pytest içinde, mevcut Linux/Windows CI’da.
-Loopback ve health sözleşmesi değişmedi. Yerel backend 27, extension 2 test geçti.
+M0-WP03 branch: `feat/m0-colab-readiness`, merged main’den oluşturuldu. Preflight
+CLI `scripts/environment_check.py`, notebook validator, source notebook ve
+inspection-only profile var. Notebook core source SHA `8b15285e29e4e5146dba31d98e6f5f94366e5390`.
+Python3.14.2 runtime kaldı; yeni ağır dependency yok. [Matris](ENVIRONMENT-COMPATIBILITY.md),
+[ADR-007](adr/ADR-007-RUNTIME-TRAINING-ENVIRONMENTS.md), [WP03 raporu](reports/M0-WP03.md).
 
-Runtime yalnız health-only; popup AI filtrelemenin bulunmadığını gösteriyor.
-Model/capture/inpainting/skip/training/Drive/Colab/release yok. Manuel Chrome smoke
-NOT RUN: önceki native Chrome denemesi mevcut URL güvenle belirlenemediği için araç politikasıyla durduruldu; manifest açıklaması popup kanıtı sayılmadı. Durdurulan işlem tekrarlanmaz. DOM ve manifest/build testleri geçti.
+Yerel gerçek stdlib CPU smoke PASS; Torch CPU/GPU NOT RUN (kurulu değil),
+nvidia-smi MISSING. Fake GPU testleri hardware execution kanıtı değildir.
+Exact pinned notebook Colab’da açıldı; Google Sign in ve boş hücreler görüldü.
+Oturum olmadığından actual Colab CPU/GPU execution NOT RUN. Implementation head
+`35a016bd1bba659c4cbc1528264a466f959f52c9` için [CI47116598478](https://github.com/Nisa-q/safe-vision/actions/runs/47116598478)
+beş iş SUCCESS; [PR #42](https://github.com/Nisa-q/safe-vision/pull/42) final head/checks kaynağıdır.
+[Closure adayı](reports/M0-CLOSURE-CANDIDATE.md) formal kapanış değildir.
+[Research queue / M1-M2 girişleri](research/VERIFICATION-QUEUE.md) hazır; M1/M2 başlamadı.
 
-Main ruleset 28654954 active olarak tekrar okundu; koruma, merge yöntemleri,
-workflow/SHA pinleri ve lockfile’lar değiştirilmedi. Önceki negatif gate deneyi
-47103480423 korundu, tekrar edilmedi. [Tarihsel ilk uygulama raporu](reports/M0-WP01-WP02.md)
-değiştirilmedi; oradaki COMPLETE/kabul öncesi beyanları bu review kaydı günceller.
+Çalışan ürün hâlâ health-only loopback API + izinsiz durum popup’ıdır. AI/capture/
+inpainting/skip/model/data/training/Drive/release yok. Manual Chrome popup smoke
+NOT RUN/non-blocking: önceki native tool policy stop’u tekrarlanmadı; manifest
+metni gerçek popup kanıtı sayılmaz. Kaynak kod lisansı/kurum hakları açık.
 
-M0-WP03’e atanan açık işler: Python 3.14 ile PyTorch/OpenCV/ONNX Runtime/OpenVINO
-ve aday modellerin uyumluluk matrisi, Colab/runtime ortam kararı; onaylı sanitize
-source notebook’ları track edebilmek için global *.ipynb ignore kuralını daraltma,
-checkpoint/output/credentials/özel Drive path/hassas veri hariç tutma kontrolleri.
-Bu işlerin implementasyonu başlatılmadı. Kaynak kod lisansı/kurum hakları açık;
-Project OAuth scope genişletilmedi. Yeni yetki: README ve belge envanteri → yeşil latest-head CI → PR #35 squash merge → main CI doğrulaması → ayrı branch/PR üzerinde M0-WP03. Merge henüz yapılmadı.
+Önceki iki implementation/remediation raporu tarihsel olarak değişmeden korundu.
+Main ruleset/ci-gate/squash/least privilege korunur. Bu yeni WP03 PR’ı otomatik
+merge edilmeyecek; #3 ve M0 milestone final review’a kadar açık kalır.

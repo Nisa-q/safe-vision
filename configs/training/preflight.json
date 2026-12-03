@@ -1,0 +1,1 @@
+{"schema_version":1,"purpose":"environment-inspection-only","minimum_python":[3,11],"recommended_training_python":"3.12","runtime_python":"3.14","dependency_installation":"none","model_downloads":false,"drive_mount":false}

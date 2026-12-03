@@ -35,3 +35,7 @@ Required metadata: model_id/version, task, architecture, upstream repo/commit/ch
 - Model adapter unit/contract/smoke tests, output shape and numerical validity. Export parity on fixed fixture/validation subset: tolerances per output and task metric deltas documented before test; not exact float equality. Quantization must be separately evaluated.
 - Validation thresholds determined from baseline, e.g. precision .85, recall .90, F1 .85 provisional; use class-specific and rare-class results, not aggregate alone. Safety-related FN / temporal misses reported. If not met, reject or explicitly mark limited experimental model; do not claim approved protection.
 - Target hardware runtime benchmark and bounded memory/queue; no unverified raw frames. Reproducible report and model card. Final test once locked for thesis. Model promotion PR references evidence and policy/threshold change. Rollback tested with valid previous artifact.
+
+## M0-WP03 compatibility incelemesi
+
+[Exact version/source matrix](ENVIRONMENT-COMPATIBILITY.md) metadata/doküman düzeyinde PyTorch/Torchvision/NumPy/OpenCV/ONNX/ORT/OpenVINO ve YOLOX/Ultralytics/MobileSAM/LaMa/ProPainter adaylarını inceler. Wheel bulunması model kabulü değildir; model/weight indirilmedi, final mimari seçilmedi. Legacy ortam, export/provider ve lisans riskleri actual task smoke ile sonraki paketlerde doğrulanacak.

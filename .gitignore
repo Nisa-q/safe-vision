@@ -43,3 +43,8 @@ credentials*.json
 token*.json
 .ipynb_checkpoints/
 *.ipynb
+!/ml/notebooks/00_environment_check.ipynb
+ml/notebooks/outputs/
+ml/artifacts/
+training-runs/
+preflight-reports/
