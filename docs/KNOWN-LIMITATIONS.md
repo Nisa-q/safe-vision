@@ -15,7 +15,7 @@ Update after each discovery with scope, impact, workaround, issue/ADR and eviden
 
 ## Foundation review sonrası açık sınırlar
 
-- M0-WP01 ACCEPTED; M0-WP02 remediation için final review bekliyor, #2 open;
+- M0-WP01 ACCEPTED; M0-WP02 ve remediation 9421c49 incelemesinde ACCEPTED; #2 doğrulanmış merge sonrası kapatılacak;
   PR #35 merge edilmedi, M0 açık. İlk rapor tarihsel kabul öncesi kayıttır.
 - Runtime privacy yalnız production başlatıcısının default log config’i ve kilitli
   sürümlerle test edilir. Özel logger/config, doğrudan Uvicorn CLI ve gelecekte

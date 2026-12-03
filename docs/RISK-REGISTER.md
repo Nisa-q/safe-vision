@@ -37,9 +37,8 @@ Son doğrulama: restore CI 47103912395 success, kasıtlı hata 47103480423 gate 
 
 | ID | Bulgu / durum | Önlem ve kalan sınır | Atanan paket |
 |---|---|---|---|
-| R21 | P1: sanitized 500 sonrası Uvicorn traceback’inde exception verisi; REPRODUCED → FIX IMPLEMENTED / REVIEW PENDING | Default log sink exception alanlarını sanitize eder; gerçek süreç regression. Özel logger/config kapsam dışı | M0-WP02 remediation, #2 |
+| R21 | P1: sanitized 500 sonrası Uvicorn traceback’inde exception verisi; REPRODUCED → FIX IMPLEMENTED / ACCEPTED (9421c49) | Default log sink exception alanlarını sanitize eder; gerçek süreç regression. Özel logger/config kapsam dışı | M0-WP02 remediation, #2 |
 | R22 | Python 3.14 runtime ile PyTorch/OpenCV/ONNX Runtime/OpenVINO ve aday modellerin uyumu UNKNOWN | Uyumluluk matrisi ve Colab/runtime karar kanıtı; Windows Application Control aşılmaz, burada sürüm/ML değişmez | M0-WP03, #3; NOT STARTED |
 | R23 | Global *.ipynb ignore planlanan source notebook tracking’i engelliyor | Sonraki pakette onaylı ml/notebooks kaynaklarını track et; checkpoint/output/credential/private path/sensitive data hariç tutma testleri | M0-WP03, #3; NOT STARTED |
 
-[Remediation kanıtı](reports/M0-WP02-REVIEW-REMEDIATION.md); M0-WP02 final kabul
-bekler. Video/ML güvenlik riskleri bu düzeltmeyle kapanmış sayılmaz.
+[Remediation kanıtı](reports/M0-WP02-REVIEW-REMEDIATION.md); M0-WP02 teknik kabulü 9421c49 için verildi; foundation merge ayrı doğrulanacak. Video/ML güvenlik riskleri bu düzeltmeyle kapanmış sayılmaz.

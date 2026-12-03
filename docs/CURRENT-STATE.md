@@ -5,7 +5,7 @@ M0 **IN_PROGRESS**; PR #35 OPEN ve merge edilmedi. M0-WP03 **NOT STARTED**.
 | Paket | Uygulama / düzeltme | Proje yöneticisi kabulü | GitHub |
 |---|---|---|---|
 | M0-WP01 | COMPLETE | ACCEPTED (fd801c0 incelemesi) | #1 closed; PR merge edilmedi |
-| M0-WP02 | Remediation COMPLETE / READY FOR REVIEW; CI PASS | CHANGES REQUIRED kararı sonrası final review bekliyor; paket PARTIAL | #2 yeniden open |
+| M0-WP02 | Remediation COMPLETE / READY FOR REVIEW; CI PASS | ACCEPTED (9421c49 incelemesi); teknik uygulama COMPLETE | #2 open; doğrulanmış merge sonrası kapatılacak |
 | M0-WP03 | NOT STARTED | Henüz değerlendirilmedi | #3 open; M0 açık |
 
 Repository https://github.com/Nisa-q/safe-vision, origin aynı deponun HTTPS .git
@@ -27,8 +27,7 @@ Loopback ve health sözleşmesi değişmedi. Yerel backend 27, extension 2 test 
 
 Runtime yalnız health-only; popup AI filtrelemenin bulunmadığını gösteriyor.
 Model/capture/inpainting/skip/training/Drive/Colab/release yok. Manuel Chrome smoke
-NOT RUN: otomasyona açık Chrome bulunmadı; kullanıcı kontrolü istenirse ayrıca
-kullanıcı bildirimi olarak raporlanır. DOM ve manifest/build testleri geçti.
+NOT RUN: önceki native Chrome denemesi mevcut URL güvenle belirlenemediği için araç politikasıyla durduruldu; manifest açıklaması popup kanıtı sayılmadı. Durdurulan işlem tekrarlanmaz. DOM ve manifest/build testleri geçti.
 
 Main ruleset 28654954 active olarak tekrar okundu; koruma, merge yöntemleri,
 workflow/SHA pinleri ve lockfile’lar değiştirilmedi. Önceki negatif gate deneyi
@@ -40,4 +39,4 @@ ve aday modellerin uyumluluk matrisi, Colab/runtime ortam kararı; onaylı sanit
 source notebook’ları track edebilmek için global *.ipynb ignore kuralını daraltma,
 checkpoint/output/credentials/özel Drive path/hassas veri hariç tutma kontrolleri.
 Bu işlerin implementasyonu başlatılmadı. Kaynak kod lisansı/kurum hakları açık;
-Project OAuth scope genişletilmedi. Sonraki adım: mevcut remediation için final review.
+Project OAuth scope genişletilmedi. Yeni yetki: README ve belge envanteri → yeşil latest-head CI → PR #35 squash merge → main CI doğrulaması → ayrı branch/PR üzerinde M0-WP03. Merge henüz yapılmadı.
