@@ -1,12 +1,17 @@
 # CURRENT STATE — 2026-12-11
 
-M0 IN_PROGRESS; WP03 technical acceptance granted 2026-12-11; protected merge/main CI/GitHub closure verification pending.
+M0 **FORMALLY CLOSED** 2026-12-11; all three work packages ACCEPTED/MERGED.
 
 | Paket | Uygulama / kabul / merge | GitHub |
 |---|---|---|
-| M0-WP01 | COMPLETE / ACCEPTED / MERGED | #1 closed |
-| M0-WP02 + privacy remediation | COMPLETE / ACCEPTED / MERGED | #2 closed; PR #35 merged |
-| M0-WP03 | COMPLETE implementation/evidence; actual Colab Torch CPU/CUDA PASS; technically ACCEPTED 2026-12-11; merge pending | #3 open; PR #42 open |
+| M0-WP01/02 + privacy | COMPLETE / ACCEPTED / MERGED | #1/#2 closed; PR35 merged |
+| M0-WP03 | COMPLETE / ACCEPTED / MERGED | #3 closed; PR42 merged |
+| M1-WP01 | IN_PROGRESS; metadata-only registry/rights/taxonomy | #4 open; feat/m1-dataset-registry |
+
+PR42 main `c5482ff3eda340e0de26f33ec0c4c9e44a5e8e8d`, main CI48737207029 SUCCESS.
+M0 milestone CLOSED at2026-12-11T07:34:42Z; [formal proof](reports/M0-CLOSURE.md).
+M1-WP02/M2/train not started. User untracked methodology preserved/unpublished.
+
 
 Foundation [PR #35](https://github.com/Nisa-q/safe-vision/pull/35) squash merge:
 `0c0ea545d4497a1dba1506cf23b7bf2175f298c4`.
@@ -33,8 +38,8 @@ approved=false; recommended3.12 baseline ile actual3.13 uyuşmazlığı kaydedil
 Önceki implementation head
 `35a016bd1bba659c4cbc1528264a466f959f52c9` için [CI47116598478](https://github.com/Nisa-q/safe-vision/actions/runs/47116598478)
 beş iş SUCCESS; [PR #42](https://github.com/Nisa-q/safe-vision/pull/42) final head/checks kaynağıdır.
-[Closure adayı](reports/M0-CLOSURE-CANDIDATE.md) formal kapanış değildir.
-[Research queue / M1-M2 girişleri](research/VERIFICATION-QUEUE.md) hazır; M1/M2 başlamadı.
+[Closure adayı](reports/M0-CLOSURE-CANDIDATE.md) tarihsel hazırlık; [formal closure](reports/M0-CLOSURE.md) gerçek sonuçtur.
+[Research queue / M1-M2 girişleri](research/VERIFICATION-QUEUE.md) hazır; yalnız M1-WP01 yetkili, M2 başlamadı.
 
 Çalışan ürün hâlâ health-only loopback API + izinsiz durum popup’ıdır. AI/capture/
 inpainting/skip/model/data/training/Drive/release yok. Manual Chrome popup smoke
@@ -42,5 +47,5 @@ NOT RUN/non-blocking: önceki native tool policy stop’u tekrarlanmadı; manife
 metni gerçek popup kanıtı sayılmaz. Kaynak kod lisansı/kurum hakları açık.
 
 Önceki iki implementation/remediation raporu tarihsel olarak değişmeden korundu.
-Main ruleset/ci-gate/squash/least privilege korunur. Yeni prompt PR42 squash merge ve
-M0 kapanışını exact head CI/main CI sonrası yetkilendirdi; henüz gerçekleşmiş sayılmaz.
+Main ruleset/ci-gate/squash/least privilege korunur. PR42 squash merge/M0 closure exact head/main CI sonrası gerçekleşti;
+M1 PR kendi kabulü olmadan merge edilmeyecek.

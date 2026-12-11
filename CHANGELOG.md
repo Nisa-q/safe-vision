@@ -17,6 +17,7 @@ Keep a Changelog ve SemVer esas alınır; anlamlı değişiklikler burada, her c
 - Ajan çalışma/raporlama sözleşmesi ve dokümantasyon şablonları.
 
 ### Changed
+- 2026-12-11: M0 accepted and formally closed after protected PR42 squash merge and successful main CI; issue3/milestone closure verified. Historical evidence preserved.
 - Comprehensive English repository introduction with explicitly planned architecture, capability states, research context and verified startup commands.
 - Project manager acceptance of M0-WP01/WP02 and privacy remediation recorded separately from pending foundation merge and M0 closure.
 

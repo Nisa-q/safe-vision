@@ -1,6 +1,6 @@
 # 08 — Master roadmap
 
-Baseline 3 Aralık 2026; güncel durum 11 Aralık 2026. Haziran 2027 teslim varsayımı, resmi tarih doğrulanacak. Milestone detayları [work packages](milestones/README.md). M0-WP01 COMPLETE/ACCEPTED; M0-WP02 COMPLETE/ACCEPTED/MERGED; M0 IN_PROGRESS/açık, M0-WP03 COMPLETE implementation/evidence (actual Colab Torch CPU/CUDA PASS), manager acceptance pending. Diğer paketler PLANNED; yalnız gerçek kanıtla ilerlet. M1 ve M2 paralel araştırma; ağır eğitim M2 uygunluk kararı sonrası. Güvenlik, CI ve docs her milestone boyunca. Takvim kesin vaat değil, tek geliştirici + Colab kaynakları + akademik teslim esnekliği.
+Baseline 3 Aralık 2026; güncel durum 11 Aralık 2026. Haziran 2027 teslim varsayımı, resmi tarih doğrulanacak. Milestone detayları [work packages](milestones/README.md). M0-WP01 COMPLETE/ACCEPTED; M0-WP02 COMPLETE/ACCEPTED/MERGED; M0 CLOSED (PR42/main CI48737207029), M0-WP03 COMPLETE implementation/evidence (actual Colab Torch CPU/CUDA PASS), ACCEPTED/MERGED. Yalnız M1-WP01 yetkili; diğer paketler PLANNED; yalnız gerçek kanıtla ilerlet. M1 ve M2 paralel araştırma; ağır eğitim M2 uygunluk kararı sonrası. Güvenlik, CI ve docs her milestone boyunca. Takvim kesin vaat değil, tek geliştirici + Colab kaynakları + akademik teslim esnekliği.
 
 | ID | Milestone | Hedef dönem | Bağımlılık | Çıkış / release hedefi |
 |---|---|---|---|---|
@@ -38,16 +38,18 @@ flowchart LR
 
 İlk prompt M0-WP01/02 kapsamını birlikte yetkilendirdi. [Uygulama raporu](reports/M0-WP01-WP02.md) ve [GitHub issue eşlemesi](ISSUE-MAP.md) gerçek ilerlemeyi gösterir. Ajan raporu → proje yöneticisi review → açık eksikler için düzeltme paketi veya sonraki WP promptu. 1–3 gün gibi süre garantisi yok; görevler anlamlı teslim odaklı. Kullanıcı her adımın komutunu tek tek yürütmek zorunda kalmamalı; ajan mümkün olan tüm yetkili işlemleri tamamlar ve yalnız blocker/insan onayı gerektiren noktaları açık bırakır. Issue/PR sayısı proje ihtiyacına göre. Milestone kapanış raporu şablonu ayrı; roadmap gerçek durum ve tarih ile güncellenir.
 
-## Gerçek paket durumu — 2026-12-03
+## Güncel paket durumu — 2026-12-11
 
 | Paket | Durum | Kanıt |
 |---|---|---|
-| M0-WP01 | COMPLETE / ACCEPTED | Proje yöneticisi fd801c0 incelemesi; #1 closed, PR #35 unmerged |
-| M0-WP02 | COMPLETE / ACCEPTED / MERGED | P1 runtime privacy remediation: [rapor](reports/M0-WP02-REVIEW-REMEDIATION.md); #2 open, PR #35 unmerged |
-| M0-WP03 | COMPLETE implementation/evidence / review pending | CLI/notebook/matrix; actual Colab Torch CPU/CUDA PASS (2026-12-11); [rapor](reports/M0-WP03.md) |
+| M0-WP01 | COMPLETE / ACCEPTED | Proje yöneticisi fd801c0 incelemesi; #1 closed, PR #35 merged |
+| M0-WP02 | COMPLETE / ACCEPTED / MERGED | P1 runtime privacy remediation: [rapor](reports/M0-WP02-REVIEW-REMEDIATION.md); #2 closed, PR #35 merged |
+| M0-WP03 | COMPLETE / ACCEPTED / MERGED | CLI/notebook/matrix; actual Colab Torch CPU/CUDA PASS (2026-12-11); [rapor](reports/M0-WP03.md) |
 
 M0-WP03 ayrıca Python/ML uyumluluk matrisi, Colab/runtime ortam kararı ve sanitize source notebook tracking/ignore sınırını doğrulayacak. Bu takip gereksinimlerini kaydetmek M0-WP03 implementasyonunu başlatmaz.
 
 2026-12-03 yeni karar: 9421c49 foundation/remediation ACCEPTED. README/envanter tamamlanıp PR #35 merge ve main CI doğrulanınca M0-WP03 ayrı branch/PR ile yetkilendirildi. M0 resmen kapanmadı.
 
 Foundation PR #35 merge0c0ea545 ve main CI47112235518 doğrulandı. M0-WP03 ayrı feature branch’te yetkiyle uygulandı; M0 formal kapanış final review bekler. [Closure adayı](reports/M0-CLOSURE-CANDIDATE.md), [öncelikli kuyruk](research/VERIFICATION-QUEUE.md). M1/M2 implementasyonu yok.
+
+M0 formal kapanış [kanıtı](reports/M0-CLOSURE.md); yalnız M1-WP01 başlatıldı (#4).

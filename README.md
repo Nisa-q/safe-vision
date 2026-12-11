@@ -55,7 +55,7 @@ held-out evaluation and treatment of negative results.
 | Safe runtime exception logging | Implemented and tested | Real Uvicorn stdout/stderr and recovery regression |
 | MV3 popup stating protection is unavailable | Implemented; DOM/build tested | Manual Chrome popup smoke remains NOT RUN |
 | Locked tooling, lint/type/tests, CI gate | Implemented and tested | Linux/Windows backend, extension and documentation CI |
-| Colab readiness and ML compatibility | Preflight CLI, sanitized notebook and source-based matrix implemented | Actual Colab Torch CPU/CUDA smoke PASS on T4 (2026-12-11); manager review pending |
+| Colab readiness and ML compatibility | Preflight CLI, sanitized notebook and source-based matrix implemented | Actual Colab Torch CPU/CUDA smoke PASS on T4 (2026-12-11); M0 accepted and formally closed |
 | Browser capture and protected playback | Planned feasibility work | M2, followed by M9 integration |
 | Detection, segmentation and tracking | Planned research | Data/rights audit and model evaluation first |
 | Inpainting and scene intervention | Planned/experimental | Quality, timing, safety and licensing gates |
