@@ -169,3 +169,14 @@ Unknown kararlar PENDING kalabilir; otomatik kabul yok.
 Recommended next package (başlatılmadı): aynı WP01 remediation independent review +
 user/advisor decision preparation. M1-WP02/M2, model training, data transfer/Drive,
 PR49 merge/issue4 closure, tag/release başlatılmadı.
+
+## Fresh implementation CI kanıtı
+
+Remediation commit `0d6fa0ba5039075665f52b42e23ba0cd8454434e`,
+[CI48747609602](https://github.com/Nisa-q/safe-vision/actions/runs/48747609602)
+beş iş SUCCESS: backend Ubuntu/Windows, extension, docs, ci-gate. Yeni Compare registry
+with trusted base adımı SUCCESS; gerçek log `Base-relative history PASS; snapshot
+9fab1490ed07b454965afcbc07cca2f25ae32f5e` gösterdi. Clean CI link checker81 Markdown,
+local82 farkı korunmuş untracked methodology dosyasıdır; CI onu almaz.
+Bu implementation commit’i24 dosya değiştirdi; yeni final belge-only head ayrıca
+PR49 checks/son raporda doğrulanır, eski success güncel head varsayılmaz.
