@@ -17,7 +17,7 @@ dev = [
  "pytest>=8,<10",
  "ruff>=0.11,<1",
  "pyright>=1.1.400,<2",
- "httpx2>=2.17.0",
+ "httpx2>=2.18.1",
 ]
 
 [tool.hatch.build.targets.wheel]
