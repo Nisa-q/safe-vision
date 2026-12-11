@@ -46,7 +46,7 @@ Split by video/source group, not frame; de-duplicate before split, cross-dataset
 
 ## Selection scoring
 
-Gate: verified rights + ethics + actual access (for training). 2026-12-11 kullanıcı ağırlıkları önceki planı supersede eder: annotation quality30%, project/domain suitability30%, diversity20%, quantity10%, access/storage practicality10%. [0–5 anchors](datasets/M1-WP01-AUDIT.md), unknown=null; eksik skor varsa toplam/rank yok. Hak/etik ayrı hard gate, numerical cutoff onay değildir. Scores backed by audit. Object and scene data judged by different label needs (bounding box/mask vs temporal interval). Initially small feasibility subset (100–300 object images, small video clips) then scale if useful; tentative 1k–3k positives, 500–1k negatives, 200–500 masks not guarantees or strict requirements. No downloads of all candidates. At least one feasible object and one scene candidate target; record why alternatives rejected or restricted. Human rights/ethics approval precedes training.
+Gate: verified rights + ethics + actual access (for training). 2026-12-11 yetkili pakette uygulanan geçici proje yöneticisi ağırlık önerisi önceki planı supersede eder: annotation quality30%, project/domain suitability30%, diversity20%, quantity10%, access/storage practicality10%. [0–5 anchors](datasets/M1-WP01-AUDIT.md), unknown=null; eksik skor varsa toplam/rank yok. Hak/etik ayrı hard gate, numerical cutoff onay değildir. Scores backed by audit. Object and scene data judged by different label needs (bounding box/mask vs temporal interval). Initially small feasibility subset (100–300 object images, small video clips) then scale if useful; tentative 1k–3k positives, 500–1k negatives, 200–500 masks not guarantees or strict requirements. No downloads of all candidates. At least one feasible object and one scene candidate target; record why alternatives rejected or restricted. Human rights/ethics approval precedes training.
 
 ## Onaylı ingestion yönü — M1-WP02 ön hazırlığı
 
@@ -55,3 +55,15 @@ CPU/cloud temporary workspace → verified staging → private Drive SafeVision/
 Archive/extracted/subset budget ve cloud rights bilinmeden transfer yok; Drive quota,
 Colab scratch disk, RAM ve VRAM ayrı kaynaklardır. AI Pro/storage kararı WP02’de
 kullanıcıyla; bugün mount/auth/purchase/transfer/DVC pilot uygulanmadı.
+
+
+## Scope-specific rights — review correction
+
+[V2 registry contract](../datasets/registry/README.md) replaces blanket all-six approval.
+Limited retrieval/inspection/private-cloud, training/evaluation, metrics vs media,
+derived-model use/distribution and raw redistribution are separate. Optional raw
+redistribution prohibited need not block a private pilot; required unknown/prohibited
+or unfulfilled conditions always block their own operations. Human scoped ethics/
+purpose/reviewer/date/evidence and limitations required; no actual approval granted.
+WP01 still cannot download/validate/freeze/promote data. Source/decision history is
+base-relative with explicit supersession/revision notes, not an independent full ledger.

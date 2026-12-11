@@ -62,3 +62,19 @@ yeni workflow ve tarayıcı otomasyon framework’ü eklenmedi.
 ## M0-WP03 test sınırı
 
 Environment/schema/missing optional package ve fake NVIDIA/Torch API testleri deterministiktir; fake GPU PASS actual GPU kanıtı değildir. Gerçek yerel stdlib CPU smoke ayrı raporlanır, actual Colab GPU NOT RUN ise açık kalır. Notebook validator temiz kaynak, outputs/count/attachment/metadata/credential/path/embedded-content negatifleri ve Git ignore sınırlarını test eder. Shared script grammar py311 AST ile kontrol edilir; bu gerçek3.11/3.12 execution yerine geçmez. [Rapor](reports/M0-WP03.md).
+
+
+## M1-WP01 scoped-rights/history regressions
+
+Synthetic metadata tests permit valid limited grants with optional redistribution
+prohibited, but reject missing required retrieval/cloud rights, unfulfilled conditions,
+missing human evidence/purpose/ethical scope and attempted readiness. Superseded
+restricted/revoked grants no longer authorize anything. Committed-data tests assert
+scope consistency/lifecycle, not reviewer=None for all time.
+
+History tests exercise source retention/associations, immutable decision/condition/
+revision prefixes, explicit supersession and base-digest notes. Temporary local Git
+repositories test trusted-base selection, absent-registry bootstrap and fail-closed
+missing refs, no network/media. Existing docs CI uses full history and event PR-base
+SHA, pinned reviewed9fab149 legacy seed when main lacks a registry. See [contract](../datasets/registry/README.md)
+for manual-dispatch/base-relative limits; no complete audit-history claim.

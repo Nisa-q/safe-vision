@@ -2,7 +2,7 @@
 
 ## Güncel M1-WP01 denetimi — 2026-12-11
 
-[17 kayıt/27 kaynaklı metadata denetimi, hak tablosu ve koşullu kısa liste](M1-WP01-AUDIT.md),
+[17 aday/37 kaynak gözlemiyle metadata denetimi (önceki27 +10 takip), hak tablosu ve koşullu kısa liste](M1-WP01-AUDIT.md),
 [machine-readable registry](../../datasets/registry/candidates.json) ve
 [şema/validator kullanımı](../../datasets/registry/README.md) güncel normatif kayıttır.
 Hiçbir aday download/validated/training-ready değildir; hak/etik kararları açık.

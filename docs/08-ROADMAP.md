@@ -62,3 +62,8 @@ başlatılmadı. M1 için actual dataset staging/freeze/rights exit gate’leri 
 
 M1-WP01 review: [PR49](https://github.com/Nisa-q/safe-vision/pull/49), #4 OPEN;
 rights/ethics/age decisions pending, merge yok.
+
+
+M1-WP01 review remediation remains in PR49; no merge/full acceptance. Manager-proposed
+7–12/cigarette/physical-violence or fear alternative await user/advisor/rights/ethics
+review. Final category gate remains M1-WP04 after permitted audit; WP02/M2 not started.

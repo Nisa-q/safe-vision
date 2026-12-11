@@ -50,7 +50,7 @@ metni gerçek popup kanıtı sayılmaz. Kaynak kod lisansı/kurum hakları açı
 Main ruleset/ci-gate/squash/least privilege korunur. PR42 squash merge/M0 closure exact head/main CI sonrası gerçekleşti;
 M1 PR kendi kabulü olmadan merge edilmeyecek.
 
-## M1-WP01 güncel uygulama — 2026-12-11
+## M1-WP01 ilk uygulama — 9fab149 tarihsel özeti
 
 17 metadata-only aday/27 primary source; JSON registry + stdlib validator + sentetik
 testler ve mevcut docs CI job’unda validator. Hak/etik gate teknik skordan bağımsız;
@@ -61,3 +61,17 @@ M1 PR acceptance pending; #4 açık. M1-WP02/M2/training/Drive/purchase yok.
 
 Dedicated [M1 PR49](https://github.com/Nisa-q/safe-vision/pull/49); implementation
 `fce9c2b5d8a756491b807cc9bfc6a457e57b1376`; exact final-head CI in PR checks.
+
+
+## M1-WP01 review remediation — 2026-12-11
+
+PR49 manager review CHANGES REQUIRED; package remains PARTIAL. Schema2 scoped
+rights/conditions/revocation and trusted-base history CI implemented;17 candidates,
+37 source observations (old27 retained+10 focused observations), no actual grants.
+[Decision brief](datasets/M1-WP01-DECISION-BRIEF.md), [follow-up](datasets/M1-WP01-RIGHTS-FOLLOWUP.md),
+[remediation report](reports/M1-WP01-REVIEW-REMEDIATION.md).7–12/cigarette/physical
+violence (fear alternative) manager proposals, all user/advisor decisions PENDING.
+
+M0 GitHub closure is verified. **Main c5482ff still contains closure-preparation docs**;
+actual closure-report reconciliation lives in this OPEN PR49, not yet merged to main.
+No change to historical M0 evidence. User methodology unchanged/unpublished.

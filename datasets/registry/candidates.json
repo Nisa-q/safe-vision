@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "work_package": "M1-WP01",
   "checked_at": "2026-12-11",
   "sources": [
@@ -10,7 +10,8 @@
       "kind": "official_docs",
       "published_at": "2024-03-28",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "beer",
@@ -19,7 +20,8 @@
       "kind": "official_docs",
       "published_at": "2017",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "rf-vape",
@@ -28,7 +30,8 @@
       "kind": "official_docs",
       "published_at": "2025-08",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "oi",
@@ -37,7 +40,8 @@
       "kind": "official_docs",
       "published_at": "2022-10",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "oi-paper",
@@ -46,7 +50,8 @@
       "kind": "paper",
       "published_at": "2018",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "oi-format",
@@ -55,7 +60,8 @@
       "kind": "official_docs",
       "published_at": "2022-10",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "coco-terms",
@@ -64,7 +70,8 @@
       "kind": "official_terms",
       "published_at": null,
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "coco-paper",
@@ -73,7 +80,8 @@
       "kind": "paper",
       "published_at": "2014-05-01",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "davis",
@@ -82,7 +90,8 @@
       "kind": "official_docs",
       "published_at": "2017",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "davis-paper",
@@ -91,7 +100,8 @@
       "kind": "paper",
       "published_at": "2017",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "davis-license",
@@ -100,7 +110,8 @@
       "kind": "official_terms",
       "published_at": "2017",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "mob",
@@ -109,7 +120,8 @@
       "kind": "official_docs",
       "published_at": "2023",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "mob-paper",
@@ -118,7 +130,8 @@
       "kind": "paper",
       "published_at": "2023-05-24",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "mmob",
@@ -127,7 +140,8 @@
       "kind": "official_docs",
       "published_at": "2024",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "vidharm",
@@ -136,7 +150,8 @@
       "kind": "official_docs",
       "published_at": "2021",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "vidharm-paper",
@@ -145,7 +160,8 @@
       "kind": "paper",
       "published_at": "2021",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "vid-paper",
@@ -154,7 +170,8 @@
       "kind": "paper",
       "published_at": "2024-08-24",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "vid-access",
@@ -163,7 +180,8 @@
       "kind": "official_docs",
       "published_at": null,
       "checked_at": "2026-12-11",
-      "result": "unavailable"
+      "result": "unavailable",
+      "supersedes": null
     },
     {
       "id": "ubi",
@@ -172,7 +190,8 @@
       "kind": "official_docs",
       "published_at": "2020",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "rwf",
@@ -181,7 +200,8 @@
       "kind": "official_docs",
       "published_at": "2021",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "xd",
@@ -190,7 +210,8 @@
       "kind": "official_docs",
       "published_at": "2020",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "svad",
@@ -199,7 +220,8 @@
       "kind": "official_docs",
       "published_at": null,
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "vsd",
@@ -208,7 +230,8 @@
       "kind": "official_docs",
       "published_at": "2014",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "deepcens",
@@ -217,7 +240,8 @@
       "kind": "official_docs",
       "published_at": null,
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "cc-by",
@@ -226,7 +250,8 @@
       "kind": "official_terms",
       "published_at": null,
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "cc-sa",
@@ -235,7 +260,8 @@
       "kind": "official_terms",
       "published_at": null,
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
     },
     {
       "id": "liris",
@@ -244,7 +270,108 @@
       "kind": "official_docs",
       "published_at": "2018",
       "checked_at": "2026-12-11",
-      "result": "read"
+      "result": "read",
+      "supersedes": null
+    },
+    {
+      "id": "cigdet-followup",
+      "url": "https://data.mendeley.com/datasets/6hyrr8typ7/1",
+      "title": "Follow-up: smoking-positive subset of earlier smoker dataset; no per-image consent/negative-box coverage established",
+      "kind": "official_docs",
+      "published_at": "2024-03-28",
+      "checked_at": "2026-12-11",
+      "result": "read",
+      "supersedes": "cigdet"
+    },
+    {
+      "id": "smoker-parent",
+      "url": "https://data.mendeley.com/datasets/j45dj8bgfc/1",
+      "title": "Smoker Detection Dataset v1: search-engine collected classification source,1120 images,560/560; not CigDet bbox negatives",
+      "kind": "official_docs",
+      "published_at": "2022-08-15",
+      "checked_at": "2026-12-11",
+      "result": "read",
+      "supersedes": null
+    },
+    {
+      "id": "smoker-parent-paper",
+      "url": "https://www.mdpi.com/1424-8220/22/3/892",
+      "title": "Khan et al.2022 DOI10.3390/s22030892: provider licensing/consent statement, not individual permission proof",
+      "kind": "paper",
+      "published_at": "2022-01-24",
+      "checked_at": "2026-12-11",
+      "result": "read",
+      "supersedes": null
+    },
+    {
+      "id": "beer-followup",
+      "url": "https://raw.githubusercontent.com/devfoo-one/BeerBB-1K/master/README.md",
+      "title": "Follow-up BeerBB README: all images positive, xywh metadata, CC-BY-SA declaration; no per-image consent/ownership ledger established",
+      "kind": "official_docs",
+      "published_at": "2017",
+      "checked_at": "2026-12-11",
+      "result": "read",
+      "supersedes": "beer"
+    },
+    {
+      "id": "ubi-manager-followup",
+      "url": "https://socia-lab.di.ubi.pt/EventDetection/",
+      "title": "Manager independently read official page:1000/80h/216 fight/784 normal/frame labels; agent direct fetch still unavailable; payload untested",
+      "kind": "official_docs",
+      "published_at": "2020",
+      "checked_at": "2026-12-11",
+      "result": "read",
+      "supersedes": "ubi"
+    },
+    {
+      "id": "ubi-agent-attempt",
+      "url": "https://socia-lab.di.ubi.pt/EventDetection/",
+      "title": "Agent direct metadata fetch failed again; does not refute manager page reading or prove payload unavailable",
+      "kind": "official_docs",
+      "published_at": null,
+      "checked_at": "2026-12-11",
+      "result": "unavailable",
+      "supersedes": null
+    },
+    {
+      "id": "vid-consent-followup",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11951989/",
+      "title": "VID paper reports voluntary informed participants/ethics and face blur;3020 originals+3020 pose-masked copies, not independent events",
+      "kind": "paper",
+      "published_at": "2024-08-24",
+      "checked_at": "2026-12-11",
+      "result": "read",
+      "supersedes": "vid-paper"
+    },
+    {
+      "id": "vid-terms-attempt",
+      "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/N4LNZD",
+      "title": "Repository page showed JavaScript/robot-check barrier; actual dataset terms/payload unverified; no bypass",
+      "kind": "official_docs",
+      "published_at": null,
+      "checked_at": "2026-12-11",
+      "result": "unavailable",
+      "supersedes": null
+    },
+    {
+      "id": "liris-followup",
+      "url": "https://liris-accede.ec-lyon.fr/database.php",
+      "title": "2018 fear44 development/12 test films with begin/end labels; individual film licenses differ",
+      "kind": "official_docs",
+      "published_at": "2018",
+      "checked_at": "2026-12-11",
+      "result": "read",
+      "supersedes": "liris"
+    },
+    {
+      "id": "liris-eula",
+      "url": "https://liris-accede.ec-lyon.fr/files/EULA.pdf",
+      "title": "Collection EULA covers six parts including2018: academic scope, institutional signature/access, annotation BY-NC-SA3.0, distribution/publication conditions",
+      "kind": "official_terms",
+      "published_at": null,
+      "checked_at": "2026-12-11",
+      "result": "read",
+      "supersedes": null
     }
   ],
   "records": [
@@ -259,7 +386,10 @@
       "citation": "Khan, CigDet v1; DOI10.17632/6hyrr8typ7.1",
       "source_ids": [
         "cigdet",
-        "cc-by"
+        "cc-by",
+        "cigdet-followup",
+        "smoker-parent",
+        "smoker-parent-paper"
       ],
       "taxonomy_mappings": [
         {
@@ -287,18 +417,19 @@
         "notes": "Cigarette boxes, not smoker/person boxes; no masks."
       },
       "quality": {
-        "negatives": "Smoking-positive source selection; hard-negative availability unknown.",
+        "negatives": "Parent classification source has560 NotSmoking examples (inhaler/phone/drinking/coughing); not evidence of CigDet negative-image or negative-box coverage.",
         "imbalance": "Class counts not established.",
-        "grouping_leakage": "446/111 provider split; underlying smoker-source groups must be checked, do not random-split augmented copies.",
+        "grouping_leakage": "Search-engine parent provenance, source ownership/consent and why557 of560 smoking positives remain unresolved; parent classes cannot be imported as bbox labels.",
         "unknowns": [
           "Usable unique count and complete label coverage.",
           "Exact archive/extracted size and permitted sample quality."
         ]
       },
       "access": {
-        "status": "landing_page_only",
-        "method": "Official page documents distribution; no archive, image, video or weights requested.",
-        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required."
+        "method": "Official v1 page read; download control visible, no payload/annotation requested.",
+        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required.",
+        "provider_page": "read",
+        "payload": "not_attempted"
       },
       "storage": {
         "archive_bytes": null,
@@ -315,6 +446,23 @@
           "trained_model": null
         },
         "permissions": {
+          "retrieval": "conditional",
+          "inspection": "unknown",
+          "cloud_storage": "conditional",
+          "cloud_processing": "unknown",
+          "training": "conditional",
+          "evaluation": "unknown",
+          "metrics_publication": "unknown",
+          "media_publication": "unknown",
+          "derived_model_use": "unknown",
+          "derived_model_distribution": "unknown",
+          "raw_media_redistribution": "conditional"
+        },
+        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
+        "evidence": [
+          "cigdet"
+        ],
+        "legacy_permissions": {
           "download": "conditional",
           "cloud_storage": "conditional",
           "training": "conditional",
@@ -322,21 +470,16 @@
           "publication": "conditional",
           "redistribution": "conditional"
         },
-        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
-        "evidence": [
-          "cigdet"
-        ],
-        "approval": {
-          "reviewer": null,
-          "date": null,
-          "evidence": []
-        }
+        "condition_checks": [],
+        "decisions": []
       },
       "ethics": {
         "status": "pending",
         "reviewer": null,
         "date": null,
-        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding."
+        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding.",
+        "evidence": [],
+        "operations": []
       },
       "lifecycle": {
         "download": "not_downloaded",
@@ -382,7 +525,8 @@
         "bucket": "object_shortlist",
         "reason": "Small localized tobacco-object pilot; rights/source consent and negative coverage still pending."
       },
-      "evidence_level": "primary_metadata_only"
+      "evidence_level": "primary_metadata_only",
+      "purpose": "academic_research"
     },
     {
       "id": "rf-vape-v1",
@@ -432,9 +576,10 @@
         ]
       },
       "access": {
-        "status": "landing_page_only",
         "method": "Official page documents distribution; no archive, image, video or weights requested.",
-        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required."
+        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required.",
+        "provider_page": "read",
+        "payload": "not_attempted"
       },
       "storage": {
         "archive_bytes": null,
@@ -451,6 +596,23 @@
           "trained_model": null
         },
         "permissions": {
+          "retrieval": "conditional",
+          "inspection": "unknown",
+          "cloud_storage": "conditional",
+          "cloud_processing": "unknown",
+          "training": "conditional",
+          "evaluation": "unknown",
+          "metrics_publication": "unknown",
+          "media_publication": "unknown",
+          "derived_model_use": "unknown",
+          "derived_model_distribution": "unknown",
+          "raw_media_redistribution": "conditional"
+        },
+        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
+        "evidence": [
+          "rf-vape"
+        ],
+        "legacy_permissions": {
           "download": "conditional",
           "cloud_storage": "conditional",
           "training": "conditional",
@@ -458,21 +620,16 @@
           "publication": "conditional",
           "redistribution": "conditional"
         },
-        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
-        "evidence": [
-          "rf-vape"
-        ],
-        "approval": {
-          "reviewer": null,
-          "date": null,
-          "evidence": []
-        }
+        "condition_checks": [],
+        "decisions": []
       },
       "ethics": {
         "status": "pending",
         "reviewer": null,
         "date": null,
-        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding."
+        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding.",
+        "evidence": [],
+        "operations": []
       },
       "lifecycle": {
         "download": "not_downloaded",
@@ -516,7 +673,8 @@
         "bucket": "fallback",
         "reason": "Potential multiclass extension; unique/source/augmentation provenance weaker than versioned CigDet record."
       },
-      "evidence_level": "primary_metadata_only"
+      "evidence_level": "primary_metadata_only",
+      "purpose": "academic_research"
     },
     {
       "id": "beerbb-1k",
@@ -529,7 +687,8 @@
       "citation": "Kuemmel, Mehlitz, Oberhauser, BeerBB-1K README",
       "source_ids": [
         "beer",
-        "cc-sa"
+        "cc-sa",
+        "beer-followup"
       ],
       "taxonomy_mappings": [
         {
@@ -562,13 +721,15 @@
         "grouping_leakage": "Same bottle/brand/photo session and near duplicates must stay grouped.",
         "unknowns": [
           "Usable unique count and complete label coverage.",
-          "Exact archive/extracted size and permitted sample quality."
+          "Exact archive/extracted size and permitted sample quality.",
+          "Per-image authorship/consent and photo-session grouping not established by README."
         ]
       },
       "access": {
-        "status": "landing_page_only",
-        "method": "Official page documents distribution; no archive, image, video or weights requested.",
-        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required."
+        "method": "Official README metadata only; no repository image/JSON annotation payload opened.",
+        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required.",
+        "provider_page": "read",
+        "payload": "not_attempted"
       },
       "storage": {
         "archive_bytes": null,
@@ -585,6 +746,23 @@
           "trained_model": null
         },
         "permissions": {
+          "retrieval": "conditional",
+          "inspection": "unknown",
+          "cloud_storage": "conditional",
+          "cloud_processing": "unknown",
+          "training": "conditional",
+          "evaluation": "unknown",
+          "metrics_publication": "unknown",
+          "media_publication": "unknown",
+          "derived_model_use": "unknown",
+          "derived_model_distribution": "unknown",
+          "raw_media_redistribution": "conditional"
+        },
+        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
+        "evidence": [
+          "beer"
+        ],
+        "legacy_permissions": {
           "download": "conditional",
           "cloud_storage": "conditional",
           "training": "conditional",
@@ -592,21 +770,16 @@
           "publication": "conditional",
           "redistribution": "conditional"
         },
-        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
-        "evidence": [
-          "beer"
-        ],
-        "approval": {
-          "reviewer": null,
-          "date": null,
-          "evidence": []
-        }
+        "condition_checks": [],
+        "decisions": []
       },
       "ethics": {
         "status": "pending",
         "reviewer": null,
         "date": null,
-        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding."
+        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding.",
+        "evidence": [],
+        "operations": []
       },
       "lifecycle": {
         "download": "not_downloaded",
@@ -652,7 +825,8 @@
         "bucket": "object_shortlist",
         "reason": "Compact alternative if alcohol-container category approved; no non-beer negatives supplied in description."
       },
-      "evidence_level": "primary_metadata_only"
+      "evidence_level": "primary_metadata_only",
+      "purpose": "academic_research"
     },
     {
       "id": "openimages-v7",
@@ -705,9 +879,10 @@
         ]
       },
       "access": {
-        "status": "landing_page_only",
         "method": "Official page documents distribution; no archive, image, video or weights requested.",
-        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required."
+        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required.",
+        "provider_page": "read",
+        "payload": "not_attempted"
       },
       "storage": {
         "archive_bytes": null,
@@ -724,6 +899,21 @@
           "trained_model": null
         },
         "permissions": {
+          "retrieval": "unknown",
+          "inspection": "unknown",
+          "cloud_storage": "unknown",
+          "cloud_processing": "unknown",
+          "training": "unknown",
+          "evaluation": "unknown",
+          "metrics_publication": "unknown",
+          "media_publication": "unknown",
+          "derived_model_use": "unknown",
+          "derived_model_distribution": "unknown",
+          "raw_media_redistribution": "unknown"
+        },
+        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
+        "evidence": [],
+        "legacy_permissions": {
           "download": "unknown",
           "cloud_storage": "unknown",
           "training": "unknown",
@@ -731,19 +921,16 @@
           "publication": "unknown",
           "redistribution": "unknown"
         },
-        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
-        "evidence": [],
-        "approval": {
-          "reviewer": null,
-          "date": null,
-          "evidence": []
-        }
+        "condition_checks": [],
+        "decisions": []
       },
       "ethics": {
         "status": "pending",
         "reviewer": null,
         "date": null,
-        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding."
+        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding.",
+        "evidence": [],
+        "operations": []
       },
       "lifecycle": {
         "download": "not_downloaded",
@@ -789,7 +976,8 @@
         "bucket": "fallback",
         "reason": "Class-filtered extension/negatives; subset class/rights coverage must be confirmed."
       },
-      "evidence_level": "primary_metadata_only"
+      "evidence_level": "primary_metadata_only",
+      "purpose": "academic_research"
     },
     {
       "id": "coco-2017",
@@ -841,9 +1029,10 @@
         ]
       },
       "access": {
-        "status": "landing_page_only",
         "method": "Official page documents distribution; no archive, image, video or weights requested.",
-        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required."
+        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required.",
+        "provider_page": "read",
+        "payload": "not_attempted"
       },
       "storage": {
         "archive_bytes": null,
@@ -860,6 +1049,21 @@
           "trained_model": null
         },
         "permissions": {
+          "retrieval": "unknown",
+          "inspection": "unknown",
+          "cloud_storage": "unknown",
+          "cloud_processing": "unknown",
+          "training": "unknown",
+          "evaluation": "unknown",
+          "metrics_publication": "unknown",
+          "media_publication": "unknown",
+          "derived_model_use": "unknown",
+          "derived_model_distribution": "unknown",
+          "raw_media_redistribution": "unknown"
+        },
+        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
+        "evidence": [],
+        "legacy_permissions": {
           "download": "unknown",
           "cloud_storage": "unknown",
           "training": "unknown",
@@ -867,19 +1071,16 @@
           "publication": "unknown",
           "redistribution": "unknown"
         },
-        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
-        "evidence": [],
-        "approval": {
-          "reviewer": null,
-          "date": null,
-          "evidence": []
-        }
+        "condition_checks": [],
+        "decisions": []
       },
       "ethics": {
         "status": "pending",
         "reviewer": null,
         "date": null,
-        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding."
+        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding.",
+        "evidence": [],
+        "operations": []
       },
       "lifecycle": {
         "download": "not_downloaded",
@@ -921,7 +1122,8 @@
         "bucket": "fallback",
         "reason": "Neutral bbox/mask engineering fallback after per-image rights; harmful-class coverage not inferred."
       },
-      "evidence_level": "primary_metadata_only"
+      "evidence_level": "primary_metadata_only",
+      "purpose": "academic_research"
     },
     {
       "id": "davis-2017",
@@ -973,9 +1175,10 @@
         ]
       },
       "access": {
-        "status": "landing_page_only",
         "method": "Official page documents distribution; no archive, image, video or weights requested.",
-        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required."
+        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required.",
+        "provider_page": "read",
+        "payload": "not_attempted"
       },
       "storage": {
         "archive_bytes": null,
@@ -992,6 +1195,23 @@
           "trained_model": null
         },
         "permissions": {
+          "retrieval": "conditional",
+          "inspection": "unknown",
+          "cloud_storage": "unknown",
+          "cloud_processing": "unknown",
+          "training": "conditional",
+          "evaluation": "unknown",
+          "metrics_publication": "unknown",
+          "media_publication": "unknown",
+          "derived_model_use": "unknown",
+          "derived_model_distribution": "unknown",
+          "raw_media_redistribution": "conditional"
+        },
+        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
+        "evidence": [
+          "davis"
+        ],
+        "legacy_permissions": {
           "download": "conditional",
           "cloud_storage": "unknown",
           "training": "conditional",
@@ -999,21 +1219,16 @@
           "publication": "conditional",
           "redistribution": "conditional"
         },
-        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
-        "evidence": [
-          "davis"
-        ],
-        "approval": {
-          "reviewer": null,
-          "date": null,
-          "evidence": []
-        }
+        "condition_checks": [],
+        "decisions": []
       },
       "ethics": {
         "status": "pending",
         "reviewer": null,
         "date": null,
-        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding."
+        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding.",
+        "evidence": [],
+        "operations": []
       },
       "lifecycle": {
         "download": "not_downloaded",
@@ -1059,7 +1274,8 @@
         "bucket": "fallback",
         "reason": "Temporal mask/tracking neutral fallback, not harmful scene labels."
       },
-      "evidence_level": "primary_metadata_only"
+      "evidence_level": "primary_metadata_only",
+      "purpose": "academic_research"
     },
     {
       "id": "mob-2023",
@@ -1109,9 +1325,10 @@
         ]
       },
       "access": {
-        "status": "landing_page_only",
         "method": "Official page documents distribution; no archive, image, video or weights requested.",
-        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required."
+        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required.",
+        "provider_page": "read",
+        "payload": "not_attempted"
       },
       "storage": {
         "archive_bytes": null,
@@ -1128,6 +1345,21 @@
           "trained_model": null
         },
         "permissions": {
+          "retrieval": "unknown",
+          "inspection": "unknown",
+          "cloud_storage": "unknown",
+          "cloud_processing": "unknown",
+          "training": "unknown",
+          "evaluation": "unknown",
+          "metrics_publication": "unknown",
+          "media_publication": "unknown",
+          "derived_model_use": "unknown",
+          "derived_model_distribution": "unknown",
+          "raw_media_redistribution": "unknown"
+        },
+        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
+        "evidence": [],
+        "legacy_permissions": {
           "download": "unknown",
           "cloud_storage": "unknown",
           "training": "unknown",
@@ -1135,19 +1367,16 @@
           "publication": "unknown",
           "redistribution": "unknown"
         },
-        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
-        "evidence": [],
-        "approval": {
-          "reviewer": null,
-          "date": null,
-          "evidence": []
-        }
+        "condition_checks": [],
+        "decisions": []
       },
       "ethics": {
         "status": "pending",
         "reviewer": null,
         "date": null,
-        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding."
+        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding.",
+        "evidence": [],
+        "operations": []
       },
       "lifecycle": {
         "download": "not_downloaded",
@@ -1189,7 +1418,8 @@
         "bucket": "scene_shortlist",
         "reason": "Child-video domain close; use clip moderation research only unless precise intervals added."
       },
-      "evidence_level": "primary_metadata_only"
+      "evidence_level": "primary_metadata_only",
+      "purpose": "academic_research"
     },
     {
       "id": "mmob-2024",
@@ -1238,9 +1468,10 @@
         ]
       },
       "access": {
-        "status": "landing_page_only",
         "method": "Official page documents distribution; no archive, image, video or weights requested.",
-        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required."
+        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required.",
+        "provider_page": "read",
+        "payload": "not_attempted"
       },
       "storage": {
         "archive_bytes": null,
@@ -1257,6 +1488,21 @@
           "trained_model": null
         },
         "permissions": {
+          "retrieval": "unknown",
+          "inspection": "unknown",
+          "cloud_storage": "unknown",
+          "cloud_processing": "unknown",
+          "training": "unknown",
+          "evaluation": "unknown",
+          "metrics_publication": "unknown",
+          "media_publication": "unknown",
+          "derived_model_use": "unknown",
+          "derived_model_distribution": "unknown",
+          "raw_media_redistribution": "unknown"
+        },
+        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
+        "evidence": [],
+        "legacy_permissions": {
           "download": "unknown",
           "cloud_storage": "unknown",
           "training": "unknown",
@@ -1264,19 +1510,16 @@
           "publication": "unknown",
           "redistribution": "unknown"
         },
-        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
-        "evidence": [],
-        "approval": {
-          "reviewer": null,
-          "date": null,
-          "evidence": []
-        }
+        "condition_checks": [],
+        "decisions": []
       },
       "ethics": {
         "status": "pending",
         "reviewer": null,
         "date": null,
-        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding."
+        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding.",
+        "evidence": [],
+        "operations": []
       },
       "lifecycle": {
         "download": "not_downloaded",
@@ -1318,7 +1561,8 @@
         "bucket": "deferred",
         "reason": "Audio beyond initial visual pipeline; shared-source leakage and rights unresolved."
       },
-      "evidence_level": "primary_metadata_only"
+      "evidence_level": "primary_metadata_only",
+      "purpose": "academic_research"
     },
     {
       "id": "vidharm-2021",
@@ -1368,9 +1612,10 @@
         ]
       },
       "access": {
-        "status": "landing_page_only",
         "method": "Official page documents distribution; no archive, image, video or weights requested.",
-        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required."
+        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required.",
+        "provider_page": "read",
+        "payload": "not_attempted"
       },
       "storage": {
         "archive_bytes": null,
@@ -1387,6 +1632,23 @@
           "trained_model": null
         },
         "permissions": {
+          "retrieval": "unknown",
+          "inspection": "unknown",
+          "cloud_storage": "unknown",
+          "cloud_processing": "unknown",
+          "training": "conditional",
+          "evaluation": "unknown",
+          "metrics_publication": "unknown",
+          "media_publication": "unknown",
+          "derived_model_use": "unknown",
+          "derived_model_distribution": "unknown",
+          "raw_media_redistribution": "unknown"
+        },
+        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
+        "evidence": [
+          "vidharm"
+        ],
+        "legacy_permissions": {
           "download": "unknown",
           "cloud_storage": "unknown",
           "training": "conditional",
@@ -1394,21 +1656,16 @@
           "publication": "conditional",
           "redistribution": "unknown"
         },
-        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
-        "evidence": [
-          "vidharm"
-        ],
-        "approval": {
-          "reviewer": null,
-          "date": null,
-          "evidence": []
-        }
+        "condition_checks": [],
+        "decisions": []
       },
       "ethics": {
         "status": "pending",
         "reviewer": null,
         "date": null,
-        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding."
+        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding.",
+        "evidence": [],
+        "operations": []
       },
       "lifecycle": {
         "download": "not_downloaded",
@@ -1454,7 +1711,8 @@
         "bucket": "scene_shortlist",
         "reason": "Expert clip baseline for age/context research; not Turkish age policy or safe seek ground truth."
       },
-      "evidence_level": "primary_metadata_only"
+      "evidence_level": "primary_metadata_only",
+      "purpose": "academic_research"
     },
     {
       "id": "vid-2024",
@@ -1467,7 +1725,9 @@
       "citation": "Mahi et al., VID, Data in Brief57:110875; DOI10.1016/j.dib.2024.110875",
       "source_ids": [
         "vid-paper",
-        "vid-access"
+        "vid-access",
+        "vid-consent-followup",
+        "vid-terms-attempt"
       ],
       "taxonomy_mappings": [
         {
@@ -1492,7 +1752,7 @@
         "mask": false,
         "frame": false,
         "interval": false,
-        "notes": "3-12s staged clips; four violence-action groups; article license is not dataset license."
+        "notes": "Clip classes;3020 pose-masked derivatives do not provide segmentation ground truth or exact harmful event intervals."
       },
       "quality": {
         "negatives": "1510 nonviolent and1510 violent original clips reported.",
@@ -1504,9 +1764,10 @@
         ]
       },
       "access": {
-        "status": "unavailable",
-        "method": "Official page documents distribution; no archive, image, video or weights requested.",
-        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required."
+        "method": "Paper read; Dataverse landing blocked by JS/robot check, terms not extracted, no bypass or payload request.",
+        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required.",
+        "provider_page": "unavailable",
+        "payload": "not_attempted"
       },
       "storage": {
         "archive_bytes": null,
@@ -1523,6 +1784,21 @@
           "trained_model": null
         },
         "permissions": {
+          "retrieval": "unknown",
+          "inspection": "unknown",
+          "cloud_storage": "unknown",
+          "cloud_processing": "unknown",
+          "training": "unknown",
+          "evaluation": "unknown",
+          "metrics_publication": "unknown",
+          "media_publication": "unknown",
+          "derived_model_use": "unknown",
+          "derived_model_distribution": "unknown",
+          "raw_media_redistribution": "unknown"
+        },
+        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
+        "evidence": [],
+        "legacy_permissions": {
           "download": "unknown",
           "cloud_storage": "unknown",
           "training": "unknown",
@@ -1530,19 +1806,16 @@
           "publication": "unknown",
           "redistribution": "unknown"
         },
-        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
-        "evidence": [],
-        "approval": {
-          "reviewer": null,
-          "date": null,
-          "evidence": []
-        }
+        "condition_checks": [],
+        "decisions": []
       },
       "ethics": {
         "status": "pending",
         "reviewer": null,
         "date": null,
-        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding."
+        "reason": "Paper declares voluntary consent/institutional ethics and face blurring; project use/secondary processing rights and advisor ethical scope not approved.",
+        "evidence": [],
+        "operations": []
       },
       "lifecycle": {
         "download": "not_downloaded",
@@ -1588,7 +1861,8 @@
         "bucket": "scene_shortlist",
         "reason": "Potential staged alternative; consent reported, actual repository terms inaccessible."
       },
-      "evidence_level": "primary_metadata_only"
+      "evidence_level": "primary_metadata_only",
+      "purpose": "academic_research"
     },
     {
       "id": "ubi-fights",
@@ -1600,7 +1874,9 @@
       ],
       "citation": "UBI-Fights official indexed text; direct fetch failed; Degardin/Proenca IJCB2020",
       "source_ids": [
-        "ubi"
+        "ubi",
+        "ubi-manager-followup",
+        "ubi-agent-attempt"
       ],
       "taxonomy_mappings": [
         {
@@ -1637,9 +1913,10 @@
         ]
       },
       "access": {
-        "status": "unavailable",
-        "method": "Official page documents distribution; no archive, image, video or weights requested.",
-        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required."
+        "method": "Manager page reading documented; agent direct fetch failed, indexed official metadata read. Payload never attempted.",
+        "restrictions": "Explicit media/annotation/cloud/model permissions and consent remain unresolved; page readability is not payload verification.",
+        "provider_page": "read",
+        "payload": "not_attempted"
       },
       "storage": {
         "archive_bytes": null,
@@ -1656,6 +1933,21 @@
           "trained_model": null
         },
         "permissions": {
+          "retrieval": "unknown",
+          "inspection": "unknown",
+          "cloud_storage": "unknown",
+          "cloud_processing": "unknown",
+          "training": "unknown",
+          "evaluation": "unknown",
+          "metrics_publication": "unknown",
+          "media_publication": "unknown",
+          "derived_model_use": "unknown",
+          "derived_model_distribution": "unknown",
+          "raw_media_redistribution": "unknown"
+        },
+        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
+        "evidence": [],
+        "legacy_permissions": {
           "download": "unknown",
           "cloud_storage": "unknown",
           "training": "unknown",
@@ -1663,19 +1955,16 @@
           "publication": "unknown",
           "redistribution": "unknown"
         },
-        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
-        "evidence": [],
-        "approval": {
-          "reviewer": null,
-          "date": null,
-          "evidence": []
-        }
+        "condition_checks": [],
+        "decisions": []
       },
       "ethics": {
         "status": "pending",
         "reviewer": null,
         "date": null,
-        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding."
+        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding.",
+        "evidence": [],
+        "operations": []
       },
       "lifecycle": {
         "download": "not_downloaded",
@@ -1721,7 +2010,8 @@
         "bucket": "scene_shortlist",
         "reason": "Preferred temporal-annotation investigation if rights/consent cleared; no media inspection."
       },
-      "evidence_level": "primary_metadata_only"
+      "evidence_level": "primary_metadata_only",
+      "purpose": "academic_research"
     },
     {
       "id": "rwf-2000",
@@ -1770,9 +2060,10 @@
         ]
       },
       "access": {
-        "status": "unavailable",
         "method": "Official page documents distribution; no archive, image, video or weights requested.",
-        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required."
+        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required.",
+        "provider_page": "read",
+        "payload": "provider_withdrawn"
       },
       "storage": {
         "archive_bytes": null,
@@ -1789,6 +2080,23 @@
           "trained_model": null
         },
         "permissions": {
+          "retrieval": "unknown",
+          "inspection": "unknown",
+          "cloud_storage": "unknown",
+          "cloud_processing": "unknown",
+          "training": "conditional",
+          "evaluation": "unknown",
+          "metrics_publication": "unknown",
+          "media_publication": "unknown",
+          "derived_model_use": "unknown",
+          "derived_model_distribution": "unknown",
+          "raw_media_redistribution": "prohibited"
+        },
+        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
+        "evidence": [
+          "rwf"
+        ],
+        "legacy_permissions": {
           "download": "unknown",
           "cloud_storage": "unknown",
           "training": "conditional",
@@ -1796,21 +2104,16 @@
           "publication": "conditional",
           "redistribution": "prohibited"
         },
-        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
-        "evidence": [
-          "rwf"
-        ],
-        "approval": {
-          "reviewer": null,
-          "date": null,
-          "evidence": []
-        }
+        "condition_checks": [],
+        "decisions": []
       },
       "ethics": {
         "status": "pending",
         "reviewer": null,
         "date": null,
-        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding."
+        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding.",
+        "evidence": [],
+        "operations": []
       },
       "lifecycle": {
         "download": "not_downloaded",
@@ -1854,7 +2157,8 @@
         "bucket": "deferred",
         "reason": "Official video access withdrawn for privacy; modification/redistribution require lab approval."
       },
-      "evidence_level": "primary_metadata_only"
+      "evidence_level": "primary_metadata_only",
+      "purpose": "academic_research"
     },
     {
       "id": "xd-violence",
@@ -1905,9 +2209,10 @@
         ]
       },
       "access": {
-        "status": "landing_page_only",
         "method": "Official page documents distribution; no archive, image, video or weights requested.",
-        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required."
+        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required.",
+        "provider_page": "read",
+        "payload": "not_attempted"
       },
       "storage": {
         "archive_bytes": null,
@@ -1924,6 +2229,21 @@
           "trained_model": null
         },
         "permissions": {
+          "retrieval": "unknown",
+          "inspection": "unknown",
+          "cloud_storage": "unknown",
+          "cloud_processing": "unknown",
+          "training": "unknown",
+          "evaluation": "unknown",
+          "metrics_publication": "unknown",
+          "media_publication": "unknown",
+          "derived_model_use": "unknown",
+          "derived_model_distribution": "unknown",
+          "raw_media_redistribution": "unknown"
+        },
+        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
+        "evidence": [],
+        "legacy_permissions": {
           "download": "unknown",
           "cloud_storage": "unknown",
           "training": "unknown",
@@ -1931,19 +2251,16 @@
           "publication": "unknown",
           "redistribution": "unknown"
         },
-        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
-        "evidence": [],
-        "approval": {
-          "reviewer": null,
-          "date": null,
-          "evidence": []
-        }
+        "condition_checks": [],
+        "decisions": []
       },
       "ethics": {
         "status": "pending",
         "reviewer": null,
         "date": null,
-        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding."
+        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding.",
+        "evidence": [],
+        "operations": []
       },
       "lifecycle": {
         "download": "not_downloaded",
@@ -1989,7 +2306,8 @@
         "bucket": "deferred",
         "reason": "Large weak-supervision research alternative; train temporal label gap, rights and storage costs unresolved."
       },
-      "evidence_level": "primary_metadata_only"
+      "evidence_level": "primary_metadata_only",
+      "purpose": "academic_research"
     },
     {
       "id": "svad",
@@ -2039,9 +2357,10 @@
         ]
       },
       "access": {
-        "status": "request_required",
         "method": "Official page documents distribution; no archive, image, video or weights requested.",
-        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required."
+        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required.",
+        "provider_page": "read",
+        "payload": "request_required"
       },
       "storage": {
         "archive_bytes": null,
@@ -2058,6 +2377,23 @@
           "trained_model": null
         },
         "permissions": {
+          "retrieval": "unknown",
+          "inspection": "unknown",
+          "cloud_storage": "unknown",
+          "cloud_processing": "unknown",
+          "training": "conditional",
+          "evaluation": "unknown",
+          "metrics_publication": "unknown",
+          "media_publication": "unknown",
+          "derived_model_use": "unknown",
+          "derived_model_distribution": "unknown",
+          "raw_media_redistribution": "unknown"
+        },
+        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
+        "evidence": [
+          "svad"
+        ],
+        "legacy_permissions": {
           "download": "unknown",
           "cloud_storage": "unknown",
           "training": "conditional",
@@ -2065,21 +2401,16 @@
           "publication": "conditional",
           "redistribution": "unknown"
         },
-        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
-        "evidence": [
-          "svad"
-        ],
-        "approval": {
-          "reviewer": null,
-          "date": null,
-          "evidence": []
-        }
+        "condition_checks": [],
+        "decisions": []
       },
       "ethics": {
         "status": "pending",
         "reviewer": null,
         "date": null,
-        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding."
+        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding.",
+        "evidence": [],
+        "operations": []
       },
       "lifecycle": {
         "download": "not_downloaded",
@@ -2123,7 +2454,8 @@
         "bucket": "deferred",
         "reason": "Research-only application and ethics required; mixed highly sensitive categories unsuitable for first pilot."
       },
-      "evidence_level": "primary_metadata_only"
+      "evidence_level": "primary_metadata_only",
+      "purpose": "academic_research"
     },
     {
       "id": "vsd",
@@ -2172,9 +2504,10 @@
         ]
       },
       "access": {
-        "status": "landing_page_only",
         "method": "Official page documents distribution; no archive, image, video or weights requested.",
-        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required."
+        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required.",
+        "provider_page": "read",
+        "payload": "not_attempted"
       },
       "storage": {
         "archive_bytes": null,
@@ -2191,6 +2524,21 @@
           "trained_model": null
         },
         "permissions": {
+          "retrieval": "unknown",
+          "inspection": "unknown",
+          "cloud_storage": "unknown",
+          "cloud_processing": "unknown",
+          "training": "unknown",
+          "evaluation": "unknown",
+          "metrics_publication": "unknown",
+          "media_publication": "unknown",
+          "derived_model_use": "unknown",
+          "derived_model_distribution": "unknown",
+          "raw_media_redistribution": "unknown"
+        },
+        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
+        "evidence": [],
+        "legacy_permissions": {
           "download": "unknown",
           "cloud_storage": "unknown",
           "training": "unknown",
@@ -2198,19 +2546,16 @@
           "publication": "unknown",
           "redistribution": "unknown"
         },
-        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
-        "evidence": [],
-        "approval": {
-          "reviewer": null,
-          "date": null,
-          "evidence": []
-        }
+        "condition_checks": [],
+        "decisions": []
       },
       "ethics": {
         "status": "pending",
         "reviewer": null,
         "date": null,
-        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding."
+        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding.",
+        "evidence": [],
+        "operations": []
       },
       "lifecycle": {
         "download": "not_downloaded",
@@ -2252,7 +2597,8 @@
         "bucket": "deferred",
         "reason": "Temporal benchmark alternative; raw film/annotation terms must be separately established."
       },
-      "evidence_level": "primary_metadata_only"
+      "evidence_level": "primary_metadata_only",
+      "purpose": "academic_research"
     },
     {
       "id": "deepcens",
@@ -2301,9 +2647,10 @@
         ]
       },
       "access": {
-        "status": "landing_page_only",
         "method": "Official page documents distribution; no archive, image, video or weights requested.",
-        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required."
+        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required.",
+        "provider_page": "read",
+        "payload": "not_attempted"
       },
       "storage": {
         "archive_bytes": null,
@@ -2320,6 +2667,21 @@
           "trained_model": null
         },
         "permissions": {
+          "retrieval": "unknown",
+          "inspection": "unknown",
+          "cloud_storage": "unknown",
+          "cloud_processing": "unknown",
+          "training": "unknown",
+          "evaluation": "unknown",
+          "metrics_publication": "unknown",
+          "media_publication": "unknown",
+          "derived_model_use": "unknown",
+          "derived_model_distribution": "unknown",
+          "raw_media_redistribution": "unknown"
+        },
+        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
+        "evidence": [],
+        "legacy_permissions": {
           "download": "unknown",
           "cloud_storage": "unknown",
           "training": "unknown",
@@ -2327,19 +2689,16 @@
           "publication": "unknown",
           "redistribution": "unknown"
         },
-        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
-        "evidence": [],
-        "approval": {
-          "reviewer": null,
-          "date": null,
-          "evidence": []
-        }
+        "condition_checks": [],
+        "decisions": []
       },
       "ethics": {
         "status": "pending",
         "reviewer": null,
         "date": null,
-        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding."
+        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding.",
+        "evidence": [],
+        "operations": []
       },
       "lifecycle": {
         "download": "not_downloaded",
@@ -2379,7 +2738,8 @@
         "bucket": "deferred",
         "reason": "No verifiable dataset release/label contract/media license established; no sensitive retrieval."
       },
-      "evidence_level": "primary_metadata_only"
+      "evidence_level": "primary_metadata_only",
+      "purpose": "academic_research"
     },
     {
       "id": "liris-fear-2018",
@@ -2391,7 +2751,9 @@
       ],
       "citation": "Dellandrea et al., MediaEval2018 Emotional Impact of Movies Task (official collection citation)",
       "source_ids": [
-        "liris"
+        "liris",
+        "liris-followup",
+        "liris-eula"
       ],
       "taxonomy_mappings": [
         {
@@ -2428,9 +2790,10 @@
         ]
       },
       "access": {
-        "status": "landing_page_only",
-        "method": "Official page documents distribution; no archive, image, video or weights requested.",
-        "restrictions": "No actual payload access verified; terms/consent/cloud approval and later authorized retrieval required."
+        "method": "Collection page and public EULA document read only; no signature, account request or payload.",
+        "restrictions": "Confirm current2018 terms; EULA institutional signee/researcher registration and individual-film rights apply. No authorized agreement recorded.",
+        "provider_page": "read",
+        "payload": "request_required"
       },
       "storage": {
         "archive_bytes": null,
@@ -2441,12 +2804,30 @@
         "status": "restricted",
         "layers": {
           "media": "Per-film CC-BY/CC-BY-SA/CC-BY-NC variants",
-          "annotation": null,
+          "annotation": "Collection EULA declares CC-BY-NC-SA-3.0; film rights separate",
           "code": null,
           "weights": null,
           "trained_model": null
         },
         "permissions": {
+          "retrieval": "conditional",
+          "inspection": "conditional",
+          "cloud_storage": "unknown",
+          "cloud_processing": "unknown",
+          "training": "conditional",
+          "evaluation": "conditional",
+          "metrics_publication": "conditional",
+          "media_publication": "conditional",
+          "derived_model_use": "unknown",
+          "derived_model_distribution": "unknown",
+          "raw_media_redistribution": "prohibited"
+        },
+        "conditions": "Collection EULA is unsigned/unapproved: academic institutional access and publication conditions, plus each film license. Cloud processing and derived-model permissions unresolved; no unrestricted redistribution.",
+        "evidence": [
+          "liris",
+          "liris-eula"
+        ],
+        "legacy_permissions": {
           "download": "unknown",
           "cloud_storage": "unknown",
           "training": "unknown",
@@ -2454,21 +2835,36 @@
           "publication": "unknown",
           "redistribution": "unknown"
         },
-        "conditions": "Per-film terms vary; annotation, cloud and model rights not established; human project approval pending.",
-        "evidence": [
-          "liris"
+        "condition_checks": [
+          {
+            "id": "liris-institutional-access-pending",
+            "status": "pending",
+            "operations": [
+              "retrieval",
+              "inspection",
+              "training",
+              "evaluation",
+              "metrics_publication",
+              "media_publication"
+            ],
+            "requirement": "Confirm applicable2018 EULA, authorized academic institutional signature/access and publication/film conditions before any use; not signed here.",
+            "reviewer": null,
+            "date": "2026-12-11",
+            "evidence": [
+              "liris-eula"
+            ],
+            "supersedes": null
+          }
         ],
-        "approval": {
-          "reviewer": null,
-          "date": null,
-          "evidence": []
-        }
+        "decisions": []
       },
       "ethics": {
         "status": "pending",
         "reviewer": null,
         "date": null,
-        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding."
+        "reason": "Advisor/user review of purpose, consent/privacy, age/context and permitted review protocol outstanding.",
+        "evidence": [],
+        "operations": []
       },
       "lifecycle": {
         "download": "not_downloaded",
@@ -2514,7 +2910,29 @@
         "bucket": "scene_shortlist",
         "reason": "Conditional temporal-fear alternative if advisor chooses fear rather than fighting; per-film rights gate first."
       },
-      "evidence_level": "primary_metadata_only"
+      "evidence_level": "primary_metadata_only",
+      "purpose": "academic_research"
+    }
+  ],
+  "revisions": [
+    {
+      "id": "m1-wp01-scope-remediation",
+      "previous_digest": "cc049f61fb372018fa7da2bc55b75e1ddcb057146c7f6fee927689f7242cbcf0",
+      "reviewer": "implementation-agent (schema revision; no rights approval)",
+      "date": "2026-12-11",
+      "reason": "Scope-specific schema2 remediation and focused five-provider metadata follow-up; retained v1 sources/coarse declarations, appended observations and pending EULA condition; no actual approval or payload.",
+      "evidence": [
+        "cigdet",
+        "beer",
+        "ubi",
+        "vid-paper",
+        "liris",
+        "cigdet-followup",
+        "beer-followup",
+        "ubi-manager-followup",
+        "vid-consent-followup",
+        "liris-eula"
+      ]
     }
   ]
 }

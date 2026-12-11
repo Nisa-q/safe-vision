@@ -64,3 +64,14 @@ yüzünden leakage; actual dedup/group/split WP03. Annotation completeness, mask
 exact interval gaps ölçülmedi. Owner: developer metadata/technical audit; advisor/user
 rights/ethics/age scope. R20 GPU smoke M0’da kanıtlandı; future quota/Drive izinleri açık.
 No ingest/mount/purchase. Schema yüksek skoru rights gate yerine geçirmez.
+
+
+## M1-WP01 review correction
+
+P1 blanket rights approval and temporary reviewer=None test invariant corrected:
+operation-specific gates, fulfilled license conditions and scoped human evidence;
+revoked/restricted grants cannot authorize. Rights/ethics/age still PENDING; no risk
+closed by schema alone. P2 base-relative history enforced in PR CI, with explicit
+9fab149 bootstrap while main lacks registry; omitted facts/workflow edits/human
+identity and unmerged intermediate histories still require review. LIRIS EULA
+institutional/access/publication and per-film license risks documented separately.

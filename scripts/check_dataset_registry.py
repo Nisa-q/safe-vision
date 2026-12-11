@@ -3,24 +3,26 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
-from datetime import date
+import subprocess
 from pathlib import Path
 from typing import Any, cast
 from urllib.parse import urlsplit
 
+if __package__:
+    from .dataset_rights import validate_rights
+    from .registry_validation import RegistryError, fields, iso_date, require, strings, text
+else:
+    from dataset_rights import validate_rights
+    from registry_validation import RegistryError, fields, iso_date, require, strings, text
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = ROOT / "datasets/registry/candidates.json"
+
+# Provisional manager proposal; never substitutes for independent rights/ethical gates.
 WEIGHTS = {"annotation": 30, "suitability": 30, "diversity": 20, "quantity": 10, "practicality": 10}
-DIMENSIONS = {
-    "download",
-    "cloud_storage",
-    "training",
-    "derived_model",
-    "publication",
-    "redistribution",
-}
 STATES = {"registered", "rights_approved", "restricted", "blocked", "rejected"}
 TRANSITIONS = {
     "registered": STATES,
@@ -29,47 +31,6 @@ TRANSITIONS = {
     "blocked": STATES,
     "rejected": {"rejected"},
 }
-
-
-class RegistryError(ValueError):
-    """A safe field-level diagnostic without echoing arbitrary input values."""
-
-
-def require(condition: bool, path: str, reason: str) -> None:
-    if not condition:
-        raise RegistryError(f"{path}: {reason}")
-
-
-def fields(value: Any, names: set[str], path: str) -> None:
-    require(
-        isinstance(value, dict) and set(cast(dict[str, Any], value)) == names,
-        path,
-        "missing/unknown fields",
-    )
-
-
-def text(value: Any, path: str, nullable: bool = False) -> None:
-    require(
-        (nullable and value is None) or (isinstance(value, str) and 0 < len(value) <= 3000),
-        path,
-        "expected nonempty bounded text or explicit null where allowed",
-    )
-
-
-def strings(value: Any, path: str, nonempty: bool = True) -> None:
-    require(isinstance(value, list), path, "expected text list")
-    require(not nonempty or bool(value), path, "empty list")
-    for entry in value:
-        text(entry, path)
-    require(len(value) == len(set(value)), path, "duplicate entries")
-
-
-def iso_date(value: Any, path: str) -> None:
-    require(isinstance(value, str), path, "expected ISO date")
-    try:
-        require(date.fromisoformat(value).isoformat() == value, path, "expected ISO date")
-    except ValueError as error:
-        raise RegistryError(f"{path}: invalid ISO date") from error
 
 
 def score_total(scores: dict[str, Any]) -> float | None:
@@ -81,10 +42,12 @@ def score_total(scores: dict[str, Any]) -> float | None:
 
 def _validate_registry(document: Any) -> None:
     fields(
-        document, {"schema_version", "work_package", "checked_at", "sources", "records"}, "registry"
+        document,
+        {"schema_version", "work_package", "checked_at", "sources", "records", "revisions"},
+        "registry",
     )
     require(
-        type(document["schema_version"]) is int and document["schema_version"] == 1,
+        type(document["schema_version"]) is int and document["schema_version"] == 2,
         "registry",
         "unsupported schema",
     )
@@ -102,13 +65,22 @@ def _validate_registry(document: Any) -> None:
     source_ids: set[str] = set()
     for index, source in enumerate(document["sources"]):
         path = f"sources[{index}]"
-        fields(source, {"id", "url", "title", "kind", "published_at", "checked_at", "result"}, path)
+        fields(
+            source,
+            {"id", "url", "title", "kind", "published_at", "checked_at", "result", "supersedes"},
+            path,
+        )
         text(source["id"], path)
         require(
             bool(re.fullmatch(r"[a-z][a-z0-9-]{1,63}", source["id"]))
             and source["id"] not in source_ids,
             path,
             "invalid/duplicate source ID",
+        )
+        require(
+            source["supersedes"] is None or source["supersedes"] in source_ids,
+            path,
+            "source supersession must retain a prior source",
         )
         source_ids.add(source["id"])
         for key in ("url", "title"):
@@ -120,7 +92,7 @@ def _validate_registry(document: Any) -> None:
             "expected public HTTPS source",
         )
         require(
-            source["kind"] in {"paper", "official_docs", "official_terms"},
+            source["kind"] in {"paper", "official_docs", "official_terms", "decision_record"},
             path,
             "non-primary source type",
         )
@@ -136,6 +108,27 @@ def _validate_registry(document: Any) -> None:
     def refs(value: Any, path: str, nonempty: bool = True) -> None:
         strings(value, path, nonempty)
         require(set(value) <= source_ids, path, "unknown source reference")
+
+    require(isinstance(document["revisions"], list), "revisions", "expected revision notes")
+    revision_ids: set[str] = set()
+    for revision in document["revisions"]:
+        fields(
+            revision,
+            {"id", "previous_digest", "reviewer", "date", "reason", "evidence"},
+            "revisions",
+        )
+        for key in ("id", "reviewer", "reason"):
+            text(revision[key], "revisions")
+        require(revision["id"] not in revision_ids, "revisions", "duplicate revision note")
+        revision_ids.add(revision["id"])
+        require(
+            bool(re.fullmatch(r"[0-9a-f]{64}", revision["previous_digest"])),
+            "revisions",
+            "invalid prior snapshot digest",
+        )
+        iso_date(revision["date"], "revisions")
+        require(revision["date"] <= document["checked_at"], "revisions", "future revision note")
+        refs(revision["evidence"], "revisions")
 
     require(
         isinstance(document["records"], list) and bool(document["records"]),
@@ -167,6 +160,7 @@ def _validate_registry(document: Any) -> None:
                 "scores",
                 "disposition",
                 "evidence_level",
+                "purpose",
             },
             path,
         )
@@ -179,6 +173,7 @@ def _validate_registry(document: Any) -> None:
         )
         seen.add(record["id"])
         require(record["status"] in STATES, path, "invalid status")
+        require(record["purpose"] == "academic_research", path, "unauthorized record purpose")
         require(
             record["evidence_level"] == "primary_metadata_only",
             path,
@@ -262,9 +257,11 @@ def _validate_registry(document: Any) -> None:
         for key in ("negatives", "imbalance", "grouping_leakage"):
             text(record["quality"][key], path)
         strings(record["quality"]["unknowns"], path)
-        fields(record["access"], {"status", "method", "restrictions"}, path)
+        fields(record["access"], {"provider_page", "payload", "method", "restrictions"}, path)
         require(
-            record["access"]["status"] in {"landing_page_only", "unavailable", "request_required"},
+            record["access"]["provider_page"] in {"read", "indexed_only", "unavailable"}
+            and record["access"]["payload"]
+            in {"not_attempted", "request_required", "provider_withdrawn"},
             path,
             "actual file access not verified in WP01",
         )
@@ -278,105 +275,7 @@ def _validate_registry(document: Any) -> None:
             "unmeasured sizes must remain null",
         )
         text(record["storage"]["estimate_note"], path)
-        rights = record["rights"]
-        fields(
-            rights, {"status", "layers", "permissions", "conditions", "evidence", "approval"}, path
-        )
-        require(
-            rights["status"] in {"pending", "approved", "restricted", "rejected"},
-            path,
-            "invalid rights status",
-        )
-        fields(rights["layers"], {"media", "annotation", "code", "weights", "trained_model"}, path)
-        for value in rights["layers"].values():
-            text(value, path, nullable=True)
-        fields(rights["permissions"], DIMENSIONS, path)
-        require(
-            all(
-                value in {"unknown", "conditional", "permitted", "prohibited"}
-                for value in rights["permissions"].values()
-            ),
-            path,
-            "invalid permission",
-        )
-        text(rights["conditions"], path)
-        refs(rights["evidence"], path, nonempty=False)
-        fields(rights["approval"], {"reviewer", "date", "evidence"}, path)
-        text(rights["approval"]["reviewer"], path, nullable=True)
-        refs(rights["approval"]["evidence"], path, nonempty=False)
-        if rights["approval"]["date"] is not None:
-            iso_date(rights["approval"]["date"], path)
-            require(
-                rights["approval"]["date"] <= document["checked_at"], path, "future rights decision"
-            )
-        fields(record["ethics"], {"status", "reviewer", "date", "reason"}, path)
-        ethics = record["ethics"]
-        require(
-            ethics["status"] in {"pending", "approved", "excluded"}, path, "invalid ethics status"
-        )
-        text(ethics["reviewer"], path, nullable=True)
-        text(ethics["reason"], path)
-        if ethics["date"] is not None:
-            iso_date(ethics["date"], path)
-            require(ethics["date"] <= document["checked_at"], path, "future ethics decision")
-        if rights["status"] == "approved" or record["status"] == "rights_approved":
-            require(
-                rights["status"] == "approved" and record["status"] == "rights_approved",
-                path,
-                "rights/status mismatch",
-            )
-            require(
-                all(value == "permitted" for value in rights["permissions"].values()),
-                path,
-                "unresolved rights hard gate",
-            )
-            require(
-                bool(rights["evidence"])
-                and all(
-                    document["sources"][i]["result"] == "read"
-                    for i in range(len(document["sources"]))
-                    if document["sources"][i]["id"]
-                    in rights["evidence"] + rights["approval"]["evidence"]
-                ),
-                path,
-                "rights evidence unavailable",
-            )
-            require(
-                bool(rights["approval"]["reviewer"])
-                and bool(rights["approval"]["date"])
-                and bool(rights["approval"]["evidence"]),
-                path,
-                "missing human rights decision",
-            )
-            require(
-                ethics["status"] == "approved"
-                and bool(ethics["reviewer"])
-                and bool(ethics["date"]),
-                path,
-                "missing human ethics decision",
-            )
-        require(
-            rights["status"] != "restricted"
-            or record["status"] in {"restricted", "blocked", "rejected"},
-            path,
-            "restriction/status mismatch",
-        )
-        require(
-            rights["status"] != "rejected" or record["status"] == "rejected",
-            path,
-            "rejection/status mismatch",
-        )
-        require(
-            not any(value == "prohibited" for value in rights["permissions"].values())
-            or record["status"] in {"restricted", "blocked", "rejected"},
-            path,
-            "prohibited right requires a blocked/restricted disposition",
-        )
-        require(
-            ethics["status"] != "excluded" or record["status"] in {"blocked", "rejected"},
-            path,
-            "excluded ethics cannot be promoted",
-        )
+        validate_rights(record, document, path)
         fields(
             record["lifecycle"],
             {"download", "technical_validation", "canonical", "frozen", "training_ready"},
@@ -455,38 +354,155 @@ def load_registry(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_pairs)
 
 
+BOOTSTRAP_REF = "9fab1490ed07b454965afcbc07cca2f25ae32f5e"
+BOOTSTRAP_DIGEST = "cc049f61fb372018fa7da2bc55b75e1ddcb057146c7f6fee927689f7242cbcf0"
+REGISTRY_PATH = "datasets/registry/candidates.json"
+
+
+def fingerprint(document: Any) -> str:
+    return hashlib.sha256(
+        json.dumps(
+            document, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+        ).encode()
+    ).hexdigest()
+
+
 def validate_transition(previous: Any, current: Any) -> None:
-    """Compare snapshots: IDs/history retained; no skipped or terminal promotions."""
-    validate_registry(previous)
+    """Enforce base-relative retained sources/decisions, plus explicit assessment revisions."""
+    legacy = previous.get("schema_version") == 1
+    if legacy:
+        require(
+            fingerprint(previous) == BOOTSTRAP_DIGEST, "history", "unrecognized legacy bootstrap"
+        )
+    else:
+        validate_registry(previous)
     validate_registry(current)
+    require(
+        current["checked_at"] >= previous["checked_at"], "history", "review date cannot regress"
+    )
+    old_sources = {entry["id"]: entry for entry in previous["sources"]}
+    new_sources = {entry["id"]: entry for entry in current["sources"]}
+    require(old_sources.keys() <= new_sources.keys(), "history", "removed source evidence")
+    for key, source in old_sources.items():
+        expected = {**source, "supersedes": source.get("supersedes")}
+        require(
+            expected == new_sources[key],
+            "history",
+            "source edit needs retained entry and new superseding ID",
+        )
     before = {entry["id"]: entry for entry in previous["records"]}
     after = {entry["id"]: entry for entry in current["records"]}
     require(before.keys() <= after.keys(), "history", "removed records lose audit history")
     for key, old in before.items():
         new = after[key]
         require(
+            set(old["source_ids"]) <= set(new["source_ids"]),
+            "history",
+            "record source associations must be retained; append superseding observations",
+        )
+        require(
             new["version"] == old["version"], "history", "new release needs a distinct record ID"
         )
         require(new["status"] in TRANSITIONS[old["status"]], "history", "invalid status transition")
+        if legacy:
+            require(
+                old["rights"]["approval"] == {"reviewer": None, "date": None, "evidence": []},
+                "history",
+                "legacy approved decisions require explicit migration",
+            )
+            require(
+                new["rights"]["legacy_permissions"] == old["rights"]["permissions"],
+                "history",
+                "legacy declarations must be retained",
+            )
+        else:
+            for field in ("condition_checks", "decisions"):
+                entries = old["rights"][field]
+                require(
+                    new["rights"][field][: len(entries)] == entries,
+                    "history",
+                    "decision/condition history cannot be edited or removed; supersede",
+                )
+            require(
+                new["rights"]["legacy_permissions"] == old["rights"]["legacy_permissions"],
+                "history",
+                "legacy declarations changed",
+            )
+    revisions = previous.get("revisions", [])
+    require(
+        current["revisions"][: len(revisions)] == revisions,
+        "history",
+        "revision history removed/edited",
+    )
+    if previous != current:
+        require(
+            any(
+                note["previous_digest"] == fingerprint(previous)
+                for note in current["revisions"][len(revisions) :]
+            ),
+            "history",
+            "changed snapshot needs explicit base-linked revision note",
+        )
+
+
+def baseline_from_git(ref: str, repo: Path = ROOT) -> tuple[Any, str]:
+    """Read data only; never execute base code. Base SHA comes from trusted event env."""
+    require(bool(re.fullmatch(r"[0-9a-f]{40}", ref)), "history", "expected full trusted commit SHA")
+
+    def git(*args: str) -> str:
+        result = subprocess.run(
+            ["git", *args],
+            cwd=repo,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=20,
+            check=False,
+        )
+        require(
+            result.returncode == 0, "history", "trusted Git snapshot unavailable; fetch history"
+        )
+        return result.stdout
+
+    git("cat-file", "-e", ref + "^{commit}")
+    selected = ref
+    if not git("ls-tree", "--name-only", ref, "--", REGISTRY_PATH).strip():
+        selected = BOOTSTRAP_REF
+    document = json.loads(git("show", selected + ":" + REGISTRY_PATH))
+    if selected == BOOTSTRAP_REF:
+        require(fingerprint(document) == BOOTSTRAP_DIGEST, "history", "bootstrap identity mismatch")
+    return document, selected
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", nargs="?", type=Path, default=DEFAULT)
     parser.add_argument("--previous", type=Path)
+    parser.add_argument("--base-ref", help="Trusted PR base/main-before SHA; local Git data only")
     args = parser.parse_args()
     try:
         document = load_registry(args.path)
         validate_registry(document)
         if args.previous:
             validate_transition(load_registry(args.previous), document)
+        if args.base_ref:
+            previous, selected = baseline_from_git(args.base_ref)
+            validate_transition(previous, document)
+            print(f"Base-relative history PASS; snapshot {selected}")
         scored = sum(score_total(entry["scores"]) is not None for entry in document["records"])
         print(
             f"Registry valid: {len(document['records'])} candidates; "
             f"{scored} complete technical scores; no training-ready data."
         )
         return 0
-    except (OSError, UnicodeError, ValueError, TypeError, KeyError) as error:
+    except (
+        OSError,
+        UnicodeError,
+        ValueError,
+        TypeError,
+        KeyError,
+        subprocess.SubprocessError,
+    ) as error:
         print(
             str(error)
             if isinstance(error, RegistryError)

@@ -4,7 +4,7 @@ Verified: **2026-12-11**, yalnız resmî doküman/terms/orijinal makale. Media/s
 archive, weights veya annotation payload indirilmedi/açılmadı. Kaynakların bildirdiği
 sayılar ölçülmüş unique/kullanılabilir sayılar değildir; format bilgisi dosya inspection’ı
 değildir. [Registry](../../datasets/registry/candidates.json) 17 ana adayın ayrıntılı,
-makinece doğrulanan kaydı ve27 primary source kaydını tutar. Eski katalogdaki kalan
+makinece doğrulanan kaydı ve37 source observation kaydını (eski27 +10 takip gözlemi) tutar. Eski katalogdaki kalan
 adaylar aşağıda açıkça deferred; onların önceki sayıları yeniden onaylanmış değildir.
 
 ## Karşılaştırma / koşullu inceleme sırası
@@ -36,7 +36,7 @@ interval bayrakları provider beyanı; bbox’tan gerçek mask veya clip’ten i
 
 ## Puan yöntemi — teknik, geçici; hak/etikten bağımsız
 
-Kullanıcının ağırlıkları: annotation30, suitability30, diversity20, quantity10,
+Yetkili pakette kullanılan geçici proje yöneticisi ağırlık önerisi: annotation30, suitability30, diversity20, quantity10,
 access/storage practicality10. 0–5; toplam=sum(weight*score/5), yalnız beş skor biliniyorsa.
 Unknown sıfır sayılmaz, eksik ağırlıklar yeniden normalize edilmez. Bu turda actual
 kalite ve boyut bilinmediği için **17 adayın tamamında toplam null**; kesin sıralama yok.
@@ -115,3 +115,12 @@ abonelik/quota yeterli denmez. Google AI Pro ve storage capacity kullanıcıyla 
 değerlendirilir; burada satın alma, OAuth, mount, Drive oluşturma veya transfer yok.
 Manifest+SHA ilk yol; DVC private remote ancak gerçek ihtiyaç/izin/auth/quota pilotu
 gerekçeliyse WP02’de değerlendirilecek; bugün DVC eklenmedi.
+
+## Review sonrası hak/erişim düzeltmesi
+
+V1 tablo araştırma özeti olup blanket approval değildir. [Scoped v2 contract](../../datasets/registry/README.md)
+ve [beş aday follow-up](M1-WP01-RIGHTS-FOLLOWUP.md) güncel gate kaynağıdır.
+UBI provider page manager tarafından okundu; agent fetch başarısızlığı payload unavailable
+anlamına gelmez. LIRIS koleksiyon EULA/annotation koşulları per-film lisanslardan ayrıdır;
+signed agreement yok. Scope dışı redistribution zorunlu değil; required rights/etik
+kapıları korunur. Hiçbir actual approval/payload access oluşturulmadı.

@@ -45,3 +45,9 @@ Bir bilgi tek yerde normatif tutulur: gereksinim burada, g√∂rev roadmap'te, ger√
 [Registry contract](../datasets/registry/README.md), [audit/rights/shortlist](datasets/M1-WP01-AUDIT.md),
 [report](reports/M1-WP01.md), [governance map](DEVELOPMENT-GOVERNANCE.md),
 [formal M0 closure](reports/M0-CLOSURE.md), [ADR008](adr/ADR-008-DATASET-METADATA-GATES.md).
+
+
+M1-WP01 review: [decision brief](datasets/M1-WP01-DECISION-BRIEF.md),
+[focused rights follow-up](datasets/M1-WP01-RIGHTS-FOLLOWUP.md),
+[unsent inquiries](datasets/PROVIDER-INQUIRY-DRAFTS.md),
+[remediation evidence](reports/M1-WP01-REVIEW-REMEDIATION.md).

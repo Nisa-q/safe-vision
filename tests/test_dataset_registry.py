@@ -2,6 +2,7 @@
 
 import copy
 import json
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -9,27 +10,31 @@ import pytest
 
 from scripts.check_dataset_registry import (
     DEFAULT,
-    DIMENSIONS,
     WEIGHTS,
     RegistryError,
+    baseline_from_git,
+    fingerprint,
     load_registry,
     main,
     score_total,
     validate_registry,
     validate_transition,
 )
+from scripts.dataset_rights import DIMENSIONS, SCOPES, approved_operations, required_operations
 
 
 @pytest.fixture
 def registry() -> dict[str, Any]:
     """Independent fictitious candidate, no real sample or private identifiers."""
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "work_package": "M1-WP01",
+        "revisions": [],
         "checked_at": "2026-12-11",
         "sources": [
             {
                 "id": "synthetic-doc",
+                "supersedes": None,
                 "url": "https://example.org/dataset",
                 "title": "Synthetic provider",
                 "kind": "official_docs",
@@ -41,6 +46,7 @@ def registry() -> dict[str, Any]:
         "records": [
             {
                 "id": "synthetic-shapes",
+                "purpose": "academic_research",
                 "evidence_level": "primary_metadata_only",
                 "name": "Synthetic Shapes",
                 "version": "1",
@@ -74,7 +80,8 @@ def registry() -> dict[str, Any]:
                     "unknowns": ["Quality unknown."],
                 },
                 "access": {
-                    "status": "landing_page_only",
+                    "provider_page": "read",
+                    "payload": "not_attempted",
                     "method": "Metadata only.",
                     "restrictions": "No retrieval.",
                 },
@@ -95,13 +102,17 @@ def registry() -> dict[str, Any]:
                     "permissions": {key: "unknown" for key in DIMENSIONS},
                     "conditions": "Review needed.",
                     "evidence": [],
-                    "approval": {"reviewer": None, "date": None, "evidence": []},
+                    "legacy_permissions": None,
+                    "decisions": [],
+                    "condition_checks": [],
                 },
                 "ethics": {
                     "status": "pending",
                     "reviewer": None,
                     "date": None,
                     "reason": "Consent review pending.",
+                    "evidence": [],
+                    "operations": [],
                 },
                 "lifecycle": {
                     "download": "not_downloaded",
@@ -123,7 +134,10 @@ def test_committed_registry_contract() -> None:
     data = load_registry(DEFAULT)
     validate_registry(data)
     assert all(entry["lifecycle"]["training_ready"] is False for entry in data["records"])
-    assert all(entry["rights"]["approval"]["reviewer"] is None for entry in data["records"])
+    for entry in data["records"]:
+        approved = approved_operations(entry)
+        assert approved <= set(entry["ethics"]["operations"])
+        assert bool(approved) == (entry["rights"]["status"] == "limited_approval")
 
 
 def test_synthetic_valid_and_unknown_scores(registry: dict[str, Any]) -> None:
@@ -142,7 +156,7 @@ def test_synthetic_valid_and_unknown_scores(registry: dict[str, Any]) -> None:
         ("counts", "reported", True),
         ("counts", "verified", 1),
         ("counts", "unique", 1),
-        ("access", "status", "verified_download"),
+        ("access", "payload", "verified_download"),
         ("annotation", "bbox", "yes"),
         ("annotation", "granularity", ["precise"]),
         ("storage", "archive_bytes", 100),
@@ -178,57 +192,173 @@ def test_missing_duplicate_unknown_source(registry: dict[str, Any]) -> None:
         validate_registry(registry)
 
 
-def test_rights_hard_gate_cannot_be_scored_away(registry: dict[str, Any]) -> None:
+def approve_fixture(registry: dict[str, Any], scope: str = "private_cloud_pilot") -> dict[str, Any]:
     entry = registry["records"][0]
-    entry["scores"] = {
-        key: {"value": 5, "basis": "Fictitious.", "evidence": ["synthetic-doc"]} for key in WEIGHTS
-    }
+    operations = required_operations([scope])
     entry["status"] = "rights_approved"
-    entry["rights"]["status"] = "approved"
-    with pytest.raises(RegistryError, match="rights hard gate"):
-        validate_registry(registry)
-    entry["rights"]["permissions"] = dict.fromkeys(DIMENSIONS, "permitted")
-    entry["rights"]["evidence"] = ["synthetic-doc"]
-    with pytest.raises(RegistryError, match="human rights"):
-        validate_registry(registry)
-    entry["rights"]["approval"] = {
-        "reviewer": "synthetic-reviewer",
-        "date": "2026-12-11",
-        "evidence": ["synthetic-doc"],
-    }
-    with pytest.raises(RegistryError, match="ethics"):
-        validate_registry(registry)
-    entry["ethics"] = {
-        "status": "approved",
-        "reviewer": "synthetic-advisor",
-        "date": "2026-12-11",
-        "reason": "Synthetic fixture only.",
-    }
+    entry["rights"]["status"] = "limited_approval"
+    entry["rights"]["permissions"].update(dict.fromkeys(operations, "permitted"))
+    entry["rights"]["permissions"]["raw_media_redistribution"] = "prohibited"
+    entry["rights"]["decisions"] = [
+        {
+            "id": "synthetic-pilot",
+            "status": "approved",
+            "purpose": "academic_research",
+            "scopes": [scope],
+            "reviewer": "synthetic-reviewer",
+            "date": "2026-12-11",
+            "evidence": ["synthetic-doc"],
+            "limitations": "Fictitious limited pilot; no other grant.",
+            "conditions_reviewed": True,
+            "supersedes": None,
+        }
+    ]
+    entry["ethics"].update(
+        status="approved",
+        reviewer="synthetic-advisor",
+        date="2026-12-11",
+        evidence=["synthetic-doc"],
+        operations=sorted(operations),
+    )
+    return entry
+
+
+def test_limited_approval_does_not_require_optional_redistribution(
+    registry: dict[str, Any],
+) -> None:
+    entry = approve_fixture(registry)
     validate_registry(registry)
+    assert approved_operations(entry) == SCOPES["private_cloud_pilot"]
+    assert not approved_operations(entry) & {
+        "training",
+        "media_publication",
+        "raw_media_redistribution",
+        "derived_model_distribution",
+    }
     assert entry["lifecycle"]["training_ready"] is False
-    registry["sources"][0]["result"] = "unavailable"
-    with pytest.raises(RegistryError, match="unavailable"):
+    entry["lifecycle"]["training_ready"] = True
+    with pytest.raises(RegistryError, match="WP01 cannot promote"):
         validate_registry(registry)
 
 
-def test_restricted_and_excluded_statuses(registry: dict[str, Any]) -> None:
-    entry = registry["records"][0]
-    entry["rights"]["permissions"]["redistribution"] = "prohibited"
-    with pytest.raises(RegistryError, match="prohibited"):
+@pytest.mark.parametrize(
+    "operation", ["retrieval", "inspection", "cloud_storage", "cloud_processing"]
+)
+@pytest.mark.parametrize("permission", ["unknown", "prohibited"])
+def test_required_scope_permissions_block(
+    registry: dict[str, Any], operation: str, permission: str
+) -> None:
+    entry = approve_fixture(registry)
+    entry["rights"]["permissions"][operation] = permission
+    with pytest.raises(RegistryError, match="required operation permission"):
         validate_registry(registry)
+
+
+def test_unfulfilled_conditions_and_human_evidence(registry: dict[str, Any]) -> None:
+    entry = approve_fixture(registry)
+    entry["rights"]["permissions"]["retrieval"] = "conditional"
+    with pytest.raises(RegistryError, match="lacks condition evidence"):
+        validate_registry(registry)
+    check = {
+        "id": "attribution-pending",
+        "operations": ["retrieval"],
+        "requirement": "Synthetic attribution check.",
+        "status": "pending",
+        "reviewer": None,
+        "date": "2026-12-11",
+        "evidence": [],
+        "supersedes": None,
+    }
+    entry["rights"]["condition_checks"] = [check]
+    with pytest.raises(RegistryError, match="unfulfilled"):
+        validate_registry(registry)
+    satisfied = {
+        **check,
+        "id": "attribution-satisfied",
+        "status": "satisfied",
+        "reviewer": "synthetic-reviewer",
+        "evidence": ["synthetic-doc"],
+        "supersedes": check["id"],
+    }
+    entry["rights"]["condition_checks"].append(satisfied)
+    validate_registry(registry)
+    satisfied["evidence"] = []
+    with pytest.raises(RegistryError, match="human reviewer/date/evidence"):
+        validate_registry(registry)
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("reviewer", None),
+        ("evidence", []),
+        ("date", None),
+        ("purpose", "commercial_use"),
+        ("conditions_reviewed", False),
+    ],
+)
+def test_missing_decision_or_wrong_purpose(
+    registry: dict[str, Any], field: str, value: Any
+) -> None:
+    entry = approve_fixture(registry)
+    entry["rights"]["decisions"][0][field] = value
+    with pytest.raises(RegistryError):
+        validate_registry(registry)
+
+
+@pytest.mark.parametrize("status", ["revoked", "restricted"])
+def test_superseded_approval_cannot_authorize(registry: dict[str, Any], status: str) -> None:
+    entry = approve_fixture(registry)
+    previous = entry["rights"]["decisions"][0]
+    entry["rights"]["decisions"].append(
+        {
+            **previous,
+            "id": "synthetic-revocation",
+            "status": status,
+            "conditions_reviewed": False,
+            "supersedes": previous["id"],
+        }
+    )
     entry["status"] = "restricted"
     entry["rights"]["status"] = "restricted"
     validate_registry(registry)
-    entry["ethics"]["status"] = "excluded"
-    with pytest.raises(RegistryError, match="excluded"):
+    assert approved_operations(entry) == set()
+    entry["status"] = "rights_approved"
+    with pytest.raises(RegistryError, match="no active approval"):
         validate_registry(registry)
-    entry["status"] = "blocked"
+
+
+def test_metrics_not_media_and_ethical_scope(registry: dict[str, Any]) -> None:
+    entry = approve_fixture(registry, "metrics_publication")
     validate_registry(registry)
+    assert approved_operations(entry) == {"metrics_publication"}
+    entry["rights"]["decisions"][0]["scopes"].append("media_publication")
+    with pytest.raises(RegistryError, match="ethical approval"):
+        validate_registry(registry)
+    entry["ethics"]["operations"].append("media_publication")
+    with pytest.raises(RegistryError, match="required operation permission"):
+        validate_registry(registry)
+
+
+def revision(previous: dict[str, Any], current: dict[str, Any]) -> None:
+    from scripts.check_dataset_registry import fingerprint
+
+    current["revisions"].append(
+        {
+            "id": "synthetic-revision-" + str(len(current["revisions"])),
+            "previous_digest": fingerprint(previous),
+            "reviewer": "synthetic-reviewer",
+            "date": "2026-12-11",
+            "reason": "Fictitious assessment update.",
+            "evidence": ["synthetic-doc"],
+        }
+    )
 
 
 def test_snapshot_transition_and_history(registry: dict[str, Any]) -> None:
     current = copy.deepcopy(registry)
     current["records"][0]["status"] = "rejected"
+    revision(registry, current)
     validate_transition(registry, current)
     with pytest.raises(RegistryError, match="transition"):
         validate_transition(current, registry)
@@ -248,11 +378,11 @@ def test_boolean_and_future_evidence(registry: dict[str, Any]) -> None:
         validate_registry(broken)
     broken = copy.deepcopy(registry)
     broken["records"][0]["ethics"]["date"] = "2027-01-01"
-    with pytest.raises(RegistryError, match="future ethics"):
+    with pytest.raises(RegistryError, match="future rights/ethics"):
         validate_registry(broken)
     broken = copy.deepcopy(registry)
-    broken["records"][0]["rights"]["approval"]["date"] = "2027-01-01"
-    with pytest.raises(RegistryError, match="future rights"):
+    approve_fixture(broken)["rights"]["decisions"][0]["date"] = "2027-01-01"
+    with pytest.raises(RegistryError, match="future rights/ethics"):
         validate_registry(broken)
     broken = copy.deepcopy(registry)
     broken["records"][0]["scores"]["annotation"] = {
@@ -292,3 +422,137 @@ def test_bad_score_dates_urls_and_cli(
     path.write_text('{"schema_version":1,"schema_version":2}', encoding="utf-8")
     with pytest.raises(RegistryError, match="duplicate JSON"):
         load_registry(path)
+
+
+def test_history_sources_associations_and_revision_note(registry: dict[str, Any]) -> None:
+    current = copy.deepcopy(registry)
+    current["records"][0]["counts"]["reported"] = 20
+    with pytest.raises(RegistryError, match="base-linked revision"):
+        validate_transition(registry, current)
+    revision(registry, current)
+    validate_transition(registry, current)
+    current["sources"][0]["title"] = "Silently rewritten provider evidence"
+    with pytest.raises(RegistryError, match="source edit"):
+        validate_transition(registry, current)
+    current = copy.deepcopy(registry)
+    newer = {
+        **current["sources"][0],
+        "id": "synthetic-correction",
+        "supersedes": "synthetic-doc",
+        "title": "Explicit correction",
+    }
+    current["sources"].append(newer)
+    current["records"][0]["source_ids"].append(newer["id"])
+    revision(registry, current)
+    validate_transition(registry, current)
+    current["records"][0]["source_ids"] = [newer["id"]]
+    with pytest.raises(RegistryError, match="associations"):
+        validate_transition(registry, current)
+    current["sources"] = [newer]
+    with pytest.raises(RegistryError):
+        validate_transition(registry, current)
+
+
+def test_history_decisions_cannot_disappear_or_mutate(registry: dict[str, Any]) -> None:
+    approve_fixture(registry)
+    current = copy.deepcopy(registry)
+    entry = current["records"][0]
+    old = entry["rights"]["decisions"][0]
+    entry["rights"]["decisions"].append(
+        {**old, "id": "superseding-revoke", "status": "revoked", "supersedes": old["id"]}
+    )
+    entry["rights"]["status"] = "restricted"
+    entry["status"] = "restricted"
+    revision(registry, current)
+    validate_transition(registry, current)
+    current["records"][0]["rights"]["decisions"][0]["limitations"] = "Edited historic grant"
+    with pytest.raises(RegistryError, match="history cannot be edited"):
+        validate_transition(registry, current)
+    current = copy.deepcopy(registry)
+    current["records"][0]["rights"]["decisions"] = []
+    current["records"][0]["rights"]["status"] = "restricted"
+    current["records"][0]["status"] = "restricted"
+    revision(registry, current)
+    with pytest.raises(RegistryError, match="history cannot be edited"):
+        validate_transition(registry, current)
+
+
+def test_history_conditions_and_revisions_are_append_only(registry: dict[str, Any]) -> None:
+    registry["records"][0]["rights"]["condition_checks"] = [
+        {
+            "id": "draft-condition",
+            "status": "pending",
+            "reviewer": None,
+            "date": "2026-12-11",
+            "evidence": [],
+            "supersedes": None,
+            "operations": ["retrieval"],
+            "requirement": "Synthetic unknown consent.",
+        }
+    ]
+    current = copy.deepcopy(registry)
+    current["records"][0]["rights"]["condition_checks"][0]["requirement"] = (
+        "Silently erase condition"
+    )
+    revision(registry, current)
+    with pytest.raises(RegistryError, match="condition history"):
+        validate_transition(registry, current)
+    current = copy.deepcopy(registry)
+    revision(registry, current)
+    newer = copy.deepcopy(current)
+    newer["revisions"] = []
+    with pytest.raises(RegistryError, match="revision history"):
+        validate_transition(current, newer)
+    with pytest.raises(RegistryError, match="legacy bootstrap"):
+        validate_transition({"schema_version": 1}, current)
+
+
+def test_git_trusted_base_and_bootstrap_data_only(
+    registry: dict[str, Any], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from scripts import check_dataset_registry as checker
+
+    def git(*args: str) -> str:
+        return subprocess.check_output(
+            ["git", *args], cwd=tmp_path, text=True, encoding="utf-8"
+        ).strip()
+
+    git("init", "--quiet")
+    (tmp_path / "note.txt").write_text("Fictitious history, no media.")
+    git("add", "note.txt")
+    git(
+        "-c",
+        "user.name=Synthetic",
+        "-c",
+        "user.email=synthetic@example.invalid",
+        "commit",
+        "--quiet",
+        "-m",
+        "base without registry",
+    )
+    empty_base = git("rev-parse", "HEAD")
+    destination = tmp_path / "datasets/registry/candidates.json"
+    destination.parent.mkdir(parents=True)
+    destination.write_text(json.dumps(registry), encoding="utf-8")
+    git("add", "datasets")
+    git(
+        "-c",
+        "user.name=Synthetic",
+        "-c",
+        "user.email=synthetic@example.invalid",
+        "commit",
+        "--quiet",
+        "-m",
+        "synthetic registry",
+    )
+    seeded = git("rev-parse", "HEAD")
+    previous, selected = baseline_from_git(seeded, repo=tmp_path)
+    assert previous == registry and selected == seeded
+    monkeypatch.setattr(checker, "BOOTSTRAP_REF", seeded)
+    monkeypatch.setattr(checker, "BOOTSTRAP_DIGEST", fingerprint(registry))
+    previous, selected = baseline_from_git(empty_base, repo=tmp_path)
+    assert previous == registry and selected == seeded
+    with pytest.raises(RegistryError, match="full trusted"):
+        baseline_from_git("HEAD;unsafe", repo=tmp_path)
+    with pytest.raises(RegistryError, match="unavailable"):
+        baseline_from_git("0" * 40, repo=tmp_path)

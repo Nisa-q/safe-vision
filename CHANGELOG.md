@@ -24,6 +24,7 @@ Keep a Changelog ve SemVer esas alınır; anlamlı değişiklikler burada, her c
 - Project manager acceptance of M0-WP01/WP02 and privacy remediation recorded separately from pending foundation merge and M0 closure.
 
 ### Fixed
+- M1-WP01 review: scope-specific rights/conditions/revocation instead of all-six blanket approval; durable approval fixtures and trusted-base source/decision-history CI. Focused provider follow-up and PENDING decision brief; no data access or approval granted.
 - M0-WP02 review P1: sanitized 500 yanıtına karşın Uvicorn exception traceback’inin stderr’e hassas ayrıntı yazması; default runtime log sink sanitization ve gerçek süreç privacy/recovery regresyonu.
 - Paket uygulaması, proje yöneticisi kabulü ve merge durumlarının ayrılması; #2 remediation review için yeniden open. [Odaklı rapor](docs/reports/M0-WP02-REVIEW-REMEDIATION.md).
 
