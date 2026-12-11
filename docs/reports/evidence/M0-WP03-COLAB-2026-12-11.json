@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-12-11T07:08:42.914992+00:00",
+  "execution_environment": "colab",
+  "python": "3.13.18",
+  "os": {"system": "Linux", "architecture": "x86_64"},
+  "cpu": {"logical_count": 2},
+  "ram": {"total_bytes": 13605818368, "available_bytes": 12381786112},
+  "disk": {"temporary_free_bytes": 120836927488},
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "numpy": "2.4.6",
+    "opencv-python": "5.1.0.95",
+    "onnx": null,
+    "onnxruntime": null,
+    "openvino": null
+  },
+  "nvidia": {
+    "status": "AVAILABLE",
+    "driver_version": "580.82.07",
+    "driver_cuda_max": "13.0",
+    "devices": [{"name": "Tesla T4", "vram_bytes": 16106127360}]
+  },
+  "torch": {
+    "status": "AVAILABLE",
+    "version": "2.14.1+cu130",
+    "cuda_build": "13.0",
+    "cuda_available": true,
+    "cpu": {"status": "PASS", "code": "EXPECTED_RESULT", "device": "cpu"},
+    "gpu": {"status": "PASS", "code": "EXPECTED_RESULT", "device": "cuda:0"}
+  },
+  "stdlib_cpu_smoke": {"status": "PASS", "code": "EXPECTED_RESULT", "device": "cpu"},
+  "repository": {
+    "commit": "8b15285e29e4e5146dba31d98e6f5f94366e5390",
+    "tracked_changes": false
+  },
+  "compatibility": {
+    "profile_schema_version": 1,
+    "profile_sha256": "3c68b47d4624c2d11dae89df3f2cf499171a74d6b75d1c9a1d34a986d0497ed6",
+    "inspection_python_supported": true,
+    "recommended_training_python_match": false,
+    "training_stack_approved": false
+  }
+}

@@ -58,3 +58,7 @@ raw log kalıcı artifact yapılmaz. Port 8765 doluysa test başka süreci öld�
 hata verir. Mevcut pytest CI adımı Windows/Linux matrix’inde regresyonu çalıştırır;
 yeni workflow ve tarayıcı otomasyon framework’ü eklenmedi.
 [Kanıt raporu](reports/M0-WP02-REVIEW-REMEDIATION.md).
+
+## M0-WP03 test sınırı
+
+Environment/schema/missing optional package ve fake NVIDIA/Torch API testleri deterministiktir; fake GPU PASS actual GPU kanıtı değildir. Gerçek yerel stdlib CPU smoke ayrı raporlanır, actual Colab GPU NOT RUN ise açık kalır. Notebook validator temiz kaynak, outputs/count/attachment/metadata/credential/path/embedded-content negatifleri ve Git ignore sınırlarını test eder. Shared script grammar py311 AST ile kontrol edilir; bu gerçek3.11/3.12 execution yerine geçmez. [Rapor](reports/M0-WP03.md).

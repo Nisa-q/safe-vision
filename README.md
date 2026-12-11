@@ -55,7 +55,7 @@ held-out evaluation and treatment of negative results.
 | Safe runtime exception logging | Implemented and tested | Real Uvicorn stdout/stderr and recovery regression |
 | MV3 popup stating protection is unavailable | Implemented; DOM/build tested | Manual Chrome popup smoke remains NOT RUN |
 | Locked tooling, lint/type/tests, CI gate | Implemented and tested | Linux/Windows backend, extension and documentation CI |
-| Colab readiness and ML compatibility | Next authorized package, after foundation merge | M0-WP03; no GPU readiness claim yet |
+| Colab readiness and ML compatibility | Preflight CLI, sanitized notebook and source-based matrix implemented | Actual Colab Torch CPU/CUDA smoke PASS on T4 (2026-12-11); manager review pending |
 | Browser capture and protected playback | Planned feasibility work | M2, followed by M9 integration |
 | Detection, segmentation and tracking | Planned research | Data/rights audit and model evaluation first |
 | Inpainting and scene intervention | Planned/experimental | Quality, timing, safety and licensing gates |
@@ -127,7 +127,9 @@ behavior cannot eliminate model false negatives or prove that a video is safe.
 apps/extension/          MV3 popup, source assets, tests, build and npm lockfile
 src/safevision/          Health-only API and local runtime entry point
 tests/                   Backend, runtime-log, CI-gate and documentation tests
-scripts/                 Health smoke and repository validation tools
+scripts/                 Health smoke, environment preflight and notebook/docs validation
+ml/notebooks/            Sanitized 00_environment_check.ipynb (no execution outputs)
+configs/training/        Inspection-only versioned preflight profile
 docs/                    Requirements, architecture, research, milestones and reports
 pyproject.toml           Single Python src-layout distribution
 uv.lock                  Locked lightweight runtime and development dependencies
@@ -187,8 +189,11 @@ Do not use this prototype as protection for a child.
 Large-model training belongs in an authorized **Google Colab GPU environment**, with
 local CPU development and future local inference. Colab GPU availability, type, memory and
 quota are not guaranteed. No paid resources are enabled, and this foundation has not trained
-or downloaded a model. M0-WP03 will investigate compatibility and provide a source notebook
-and preflight before any training work.
+or downloaded a model. M0-WP03 provides a [source notebook](ml/notebooks/00_environment_check.ipynb),
+[compatibility matrix](docs/ENVIRONMENT-COMPATIBILITY.md) and stdlib preflight before
+training. [Actual Colab CPU/CUDA smoke passed on a free T4](docs/reports/M0-WP03.md)
+on 2026-12-11; this does not approve a model/training stack. See the
+[training bootstrap guide](docs/07-TRAINING-PIPELINE.md).
 
 Dataset availability, media rights, annotation quality and ethical suitability are separate
 gates. A public dataset listing or code license does not establish permission to train,
@@ -213,6 +218,8 @@ uv run --locked pyright
 uv run --locked pytest
 uv run --locked python scripts/smoke_health.py
 uv run --locked python scripts/check_docs.py
+uv run --locked python scripts/check_notebooks.py
+uv run --locked python scripts/environment_check.py --json preflight-reports/local.json
 ```
 
 From `apps/extension`:
@@ -226,7 +233,7 @@ npm run build
 npm run verify:build
 ```
 
-The foundation currently has **27 backend tests and 2 extension tests**. The real-process
+The foundation currently has **54 backend tests and 2 extension tests**. The real-process
 privacy regression checks a synthetic failure's response, stdout/stderr, recovery and child
 cleanup. These are software checks, not AI accuracy or safety-efficacy measurements.
 
@@ -243,7 +250,7 @@ publishing and Chrome Web Store distribution are not implemented or authorized b
 
 | Milestone | Research/engineering focus |
 |---|---|
-| M0 | Accepted foundation, followed by Colab readiness and planning review |
+| M0 | Foundation merged; Colab readiness implementation, actual GPU proof and closure review pending |
 | M1–M2 | Data rights/taxonomy and browser video feasibility |
 | M3–M5 | Neutral baseline, detection training, segmentation and tracking |
 | M6–M8 | Inpainting, scene intelligence and adaptive intervention policy |

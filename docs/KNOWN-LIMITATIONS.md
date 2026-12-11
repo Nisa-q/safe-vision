@@ -28,3 +28,15 @@ Update after each discovery with scope, impact, workaround, issue/ADR and eviden
   otomatik DOM/manifest/build kontrolleri manuel browser kanıtı değildir.
 
 Bulguların ayrıntısı [remediation raporunda](reports/M0-WP02-REVIEW-REMEDIATION.md).
+
+## M0-WP03 güncel sınırı
+
+Önceki NOT STARTED/foundation merge pending kayıtları tarihseldir: PR #35 artık merged,
+WP03 yetkiyle ayrı branch’te uygulandı. Global notebook ignore yalnız tek onaylı source
+notebook için daraltıldı ve CI validator ile sınırlandı; bu her hassas içeriği garantiyle
+bulmaz. ML matrix metadata/doküman seviyesidir, actual candidate install değildir.
+2026-12-11 gerçek ücretsiz Colab T4 Torch CPU/CUDA smoke PASS; authentication blocker
+çözüldü. Local Torch hâlâ yok; local GPU computation kanıtı değildir. Actual Colab
+Python3.13, önerilen araştırma baseline3.12’den farklıdır; training_stack_approved=false.
+Inspection-only profile değişken Colab preinstalled ortamını lock etmez.
+M0 formal closure ve WP03 PR merge final review bekler. [Rapor](reports/M0-WP03.md).

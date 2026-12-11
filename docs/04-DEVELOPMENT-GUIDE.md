@@ -72,3 +72,7 @@ Desteklenen `safevision` / `python -m safevision` başlatıcısı lifecycle ve E
 olaylarını koruyan exception log filtresini yükler. Doğrudan `uvicorn ...` veya
 özel logging config aynı privacy garantisiyle test edilmedi. Regresyon mevcut
 `uv run --locked pytest` komutuna dahildir; [kanıt](reports/M0-WP02-REVIEW-REMEDIATION.md).
+
+## M0-WP03 ortam ve notebook kontrolleri
+
+`uv run --locked python scripts/environment_check.py --json preflight-reports/local.json` JSON + safe summary üretir; opsiyonel `--require-gpu` koşulu sağlanmıyorsa exit2. Torch yoksa kurmaz. `uv run --locked python scripts/check_notebooks.py` onaylı kaynak notebook’u kontrol eder. Stdlib preflight/validator için Ruff per-file py311 grammar hedefi vardır; runtime requires-python3.14 değişmedi. [Matris](ENVIRONMENT-COMPATIBILITY.md), [bootstrap](07-TRAINING-PIPELINE.md).

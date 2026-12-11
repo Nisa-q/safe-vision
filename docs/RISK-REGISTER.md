@@ -42,3 +42,14 @@ Son doğrulama: restore CI 47103912395 success, kasıtlı hata 47103480423 gate 
 | R23 | Global *.ipynb ignore planlanan source notebook tracking’i engelliyor | Sonraki pakette onaylı ml/notebooks kaynaklarını track et; checkpoint/output/credential/private path/sensitive data hariç tutma testleri | M0-WP03, #3; NOT STARTED |
 
 [Remediation kanıtı](reports/M0-WP02-REVIEW-REMEDIATION.md); M0-WP02 teknik kabulü 9421c49 için verildi; foundation merge ayrı doğrulanacak. Video/ML güvenlik riskleri bu düzeltmeyle kapanmış sayılmaz.
+
+## M0-WP03 kanıt güncellemesi
+
+R21 ACCEPTED ve foundation PR #35 merged. R22 source/metadata matrix + ADR-007 ile
+runtime/training sınırı belirlendi; legacy aday actual import/ops/CPU/CUDA uyumu hâlâ
+açık. R23 tek source notebook allowlist + output/metadata/credential/path validator
+ve pozitif/negatif testlerle engineering açısından giderildi; semantic/obfuscated
+veri riski için diff review gerekir. R20 actual Colab/GPU execution kanıtı 2026-12-11
+free T4 Torch CPU/CUDA PASS, actual cuda:0 ve exit0 ile sağlandı; authentication blocker
+çözüldü. Gelecek free GPU kota/availability riski sürer. Formal M0 closure manager
+review bekler; model-stack approval değildir. M1/M2 başlatılmadı.

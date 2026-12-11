@@ -37,3 +37,5 @@ Bir bilgi tek yerde normatif tutulur: gereksinim burada, görev roadmap'te, ger�
 [Başlangıç uygulama raporu](reports/M0-WP01-WP02.md) — M0-WP01/02 gerçek kanıtı. [GitHub iş paketi eşlemesi](ISSUE-MAP.md).
 
 [Foundation review remediation](reports/M0-WP02-REVIEW-REMEDIATION.md) — ilk uygulama raporundan sonraki düzeltme ve kabul durumu.
+
+[Environment compatibility evidence](ENVIRONMENT-COMPATIBILITY.md), [M0-WP03 raporu](reports/M0-WP03.md), [M0 closure adayı](reports/M0-CLOSURE-CANDIDATE.md), [araştırma kuyruğu ve M1/M2 girişleri](research/VERIFICATION-QUEUE.md).

@@ -73,6 +73,7 @@ jobs:
         with:
           python-version-file: .python-version
       - run: python scripts/check_docs.py
+      - run: python scripts/check_notebooks.py
 
   ci-gate:
     if: ${{ always() }}

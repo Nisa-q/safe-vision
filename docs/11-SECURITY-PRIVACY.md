@@ -46,3 +46,7 @@ Desteklenen güvenli başlatıcı `uv run --locked safevision` veya `python -m s
 Doğrudan `uvicorn safevision.api:app`, özel logging config/handler veya ileride
 hassas veri içeren düz log mesajları bu regresyonun kapsamı değildir. Medya veya
 secret loglamak yasaktır; bu filtre genel amaçlı secret redactor değildir.
+
+## Source notebook ve preflight gizliliği
+
+Yalnız ml/notebooks/00_environment_check.ipynb explicit allowlist ile track edilir; outputs/count/attachments/extra metadata ve media/credential/private path/Drive ID desenleri validator tarafından reddedilir. Hata mesajları eşleşen değeri yazdırmaz. Desen taraması encoded/obfuscated sırları veya her semantik hassas içeriği garantiyle bulamaz; public diff manual review gerekir. Çalıştırılmış notebook çıktıları Git’e alınmaz. Preflight NVIDIA XML’den yalnız product/VRAM/driver/CUDA alanlarını çıkarır; UUID/serial/process/user/path/envdump raporlamaz. Rapor küçük JSON’dur; lokal çıktı preflight-reports veya ignored tools altında tutulur.
