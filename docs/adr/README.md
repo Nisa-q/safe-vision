@@ -5,3 +5,5 @@ Decisions preserve rationale and alternatives. Accepted = plan choice, not imple
 [ADR-006 — çalışan foundation araç zinciri](ADR-006-FOUNDATION-TOOLCHAIN.md).
 
 [ADR-007 — Runtime/training ortam sınırı](ADR-007-RUNTIME-TRAINING-ENVIRONMENTS.md).
+
+- [ADR-008 metadata registry and hard gates](ADR-008-DATASET-METADATA-GATES.md).

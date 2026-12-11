@@ -53,3 +53,9 @@ M0-WP03 ayrıca Python/ML uyumluluk matrisi, Colab/runtime ortam kararı ve sani
 Foundation PR #35 merge0c0ea545 ve main CI47112235518 doğrulandı. M0-WP03 ayrı feature branch’te yetkiyle uygulandı; M0 formal kapanış final review bekler. [Closure adayı](reports/M0-CLOSURE-CANDIDATE.md), [öncelikli kuyruk](research/VERIFICATION-QUEUE.md). M1/M2 implementasyonu yok.
 
 M0 formal kapanış [kanıtı](reports/M0-CLOSURE.md); yalnız M1-WP01 başlatıldı (#4).
+
+## M1-WP01 — güncel kapsam
+
+PARTIAL: [registry/audit](datasets/M1-WP01-AUDIT.md) ve taksonomi taslağı var;
+rights/ethics/age/category insan kararları PENDING. M0 CLOSED; M1-WP02/M2 henüz
+başlatılmadı. M1 için actual dataset staging/freeze/rights exit gate’leri sağlanmadı.

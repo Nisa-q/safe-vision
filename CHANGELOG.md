@@ -5,6 +5,8 @@ Keep a Changelog ve SemVer esas alınır; anlamlı değişiklikler burada, her c
 ## [Unreleased]
 
 ### Added
+- M1-WP01: metadata-only dataset registry, stdlib rights/lifecycle/history validation and synthetic tests in existing CI; primary-source audit, provisional taxonomy/shortlists and remote-only ingestion direction. Human rights/ethics/age decisions remain pending.
+- Standalone project AGENTS rules separated from optional private local methodology; before/after responsibility map, no publication of user file.
 - M0-WP03: stdlib environment preflight, conditional tiny Torch CPU/CUDA smoke, sanitized pinned-source Colab notebook and notebook privacy/output validation in existing CI.
 - Official-source compatibility matrix, runtime/training isolation ADR, research verification queue and M0 closure candidate.
 - 2026-12-11: actual free Colab T4 CPU/CUDA tensor smoke PASS, sanitized JSON evidence; no dependency install, paid service or Drive mount. WP03 evidence complete; manager/M0 acceptance pending.

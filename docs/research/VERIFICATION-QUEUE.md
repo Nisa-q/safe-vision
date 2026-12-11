@@ -1,6 +1,6 @@
 # Öncelikli doğrulama kuyruğu ve M1/M2 giriş hazırlığı
 
-2026-12-03. Bu araştırma kuyruğudur; M1/M2 implementasyonu başlatılmadı.
+Baseline2026-12-03; updated2026-12-11. Yalnız M1-WP01 metadata implementasyonu yetkili; M2 başlamadı.
 Haziran2027 yalnız planlama varsayımı, resmî akademik deadline doğrulanmadı.
 
 | Öncelik / milestone | Soru ve beklenen kanıt | Gereken girdi/izin | Kapsam / bağımlılık |
@@ -28,6 +28,10 @@ Haziran2027 yalnız planlama varsayımı, resmî akademik deadline doğrulanmad�
 
 M1 ve M2, M0 kabulü ve ayrı prompt sonrasında bağımsız/paralel araştırılabilir.
 M3 gerçek pipeline M1/M2 kanıtına, M4/M7 eğitim ise audit ve fizibiliteye bağlıdır.
-Burada registry/capture/model adapter/Drive implementasyonu veya veri/ağırlık indirme yoktur.
+M1-WP01 registry uygulanmıştır; capture/model adapter/Drive veya veri/ağırlık indirme yoktur.
 REQ izleri [01](../01-REQUIREMENTS.md), akademik yöntem [14](../14-RESEARCH-METHODOLOGY.md),
 [roadmap](../08-ROADMAP.md), [compatibility](../ENVIRONMENT-COMPATIBILITY.md).
+
+M0 formally CLOSED (PR42/main CI48737207029); [WP01 audit](../datasets/M1-WP01-AUDIT.md)
+rights/ethics/age kararlarını PENDING tutar. Actual sample/size/dedup/group/split
+kanıtları ayrı yetkili WP02/03 bekler; tablo tarihsel araştırma görevlerini korur.

@@ -6,7 +6,7 @@ M0 **FORMALLY CLOSED** 2026-12-11; all three work packages ACCEPTED/MERGED.
 |---|---|---|
 | M0-WP01/02 + privacy | COMPLETE / ACCEPTED / MERGED | #1/#2 closed; PR35 merged |
 | M0-WP03 | COMPLETE / ACCEPTED / MERGED | #3 closed; PR42 merged |
-| M1-WP01 | IN_PROGRESS; metadata-only registry/rights/taxonomy | #4 open; feat/m1-dataset-registry |
+| M1-WP01 | PARTIAL; registry/research/taxonomy implemented, rights/ethics/age decisions pending | #4 open; feat/m1-dataset-registry |
 
 PR42 main `c5482ff3eda340e0de26f33ec0c4c9e44a5e8e8d`, main CI48737207029 SUCCESS.
 M0 milestone CLOSED at2026-12-11T07:34:42Z; [formal proof](reports/M0-CLOSURE.md).
@@ -49,3 +49,12 @@ metni gerçek popup kanıtı sayılmaz. Kaynak kod lisansı/kurum hakları açı
 Önceki iki implementation/remediation raporu tarihsel olarak değişmeden korundu.
 Main ruleset/ci-gate/squash/least privilege korunur. PR42 squash merge/M0 closure exact head/main CI sonrası gerçekleşti;
 M1 PR kendi kabulü olmadan merge edilmeyecek.
+
+## M1-WP01 güncel uygulama — 2026-12-11
+
+17 metadata-only aday/27 primary source; JSON registry + stdlib validator + sentetik
+testler ve mevcut docs CI job’unda validator. Hak/etik gate teknik skordan bağımsız;
+unknown=null, tam skor yoksa toplam yok. Hiçbir dataset payload indirilmedi/inspect
+edilmedi. [Audit/decisions](datasets/M1-WP01-AUDIT.md), [rapor](reports/M1-WP01.md).
+Yerel methodology dosyası unchanged/untracked; [governance map](DEVELOPMENT-GOVERNANCE.md).
+M1 PR acceptance pending; #4 açık. M1-WP02/M2/training/Drive/purchase yok.

@@ -40,3 +40,12 @@ bulmaz. ML matrix metadata/doküman seviyesidir, actual candidate install değil
 Python3.13, önerilen araştırma baseline3.12’den farklıdır; training_stack_approved=false.
 Inspection-only profile değişken Colab preinstalled ortamını lock etmez.
 M0 formal closure ve WP03 PR merge final review bekler. [Rapor](reports/M0-WP03.md).
+
+## M1-WP01 sınırları — 2026-12-11
+
+Registry17 aday metadata düzeyinde; hiçbir usable/unique/size/quality/file access
+ölçülmedi, candidate approval yok. Scores annotation/practicality null, total null;
+shortlist final sınıf/rank değil. Source code/dataset/annotation/weights/model hakları
+ayrı. Danışman/user rights/ethics/yaş kararı PENDING, bu nedenle paket PARTIAL.
+M0 artık [formally closed](reports/M0-CLOSURE.md); manual Chrome NOT RUN/non-blocking
+ve source/institution rights açık. M1-WP02/Drive/ingest uygulanmadı.

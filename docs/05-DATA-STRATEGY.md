@@ -23,37 +23,14 @@ GitHub: schema, registry summary, sanitized metadata, code, config, aggregated m
 
 REGISTERED → RIGHTS_APPROVED → DOWNLOADED → VALIDATED → CANONICAL → FROZEN → TRAINING_READY. RESTRICTED / REJECTED / BLOCKED when necessary. Separate published and verified counts; no verified boolean without evidence. Approval includes training, derivatives, cloud storage, distribution, attribution, human review rules, source ownership (not only repo code license). For video rights assess actual media vs annotations. Source inaccessible or IDs only: benchmark/annotation-only, not training-ready. Record retrieval date and exact version, media hashes, archive bytes, errors. No automated download before rights gate. A source is not TRAINING_READY until split and annotation sanity validated.
 
-## Data registry example
+## Mevcut metadata registry — M1-WP01
 
-```yaml
-id: cigdet
-version: '1'
-status: registered
-task: object_detection
-source:
-  url: https://data.mendeley.com/datasets/6hyrr8typ7/1
-  retrieved_at: null
-license:
-  declared: CC-BY-4.0
-  verified: false
-  training_allowed: null
-  cloud_storage_allowed: null
-  redistribution_allowed: null
-stats:
-  reported_images: 557
-  verified_images: null
-  unique_images: null
-annotation:
-  format: yolo
-  verified: false
-integrity:
-  archive_sha256: null
-storage:
-  backend: google_drive
-  relative_path: null
-approval:
-  approved_for_training: false
-```
+[JSON registry](../datasets/registry/candidates.json), [şema/komutlar](../datasets/registry/README.md)
+ve [kaynaklı audit](datasets/M1-WP01-AUDIT.md) uygulanmıştır. Önceki YAML örneği yerine
+stdlib JSON kontratı kullanılır. Registration, rights/ethics, access ve technical
+lifecycle ayrıdır. Tüm gerçek kayıtlar metadata-only; verified/unique/sizes null,
+no download/validation/canonical/freeze/training-ready. Gelecek full lifecycle
+uygulaması M1-WP02/03’e aittir; mevcut validator o statülere geçişi reddeder.
 
 Schema with enum/status invariants, null for unknown; private paths kept outside public manifest. Per sample metadata canonical ID, source group, license ref, path (relative, no PII), SHA256, class IDs, label ref, dimensions/duration/fps, split, transform provenance. Video source/group ID anonymized when necessary. Build manifest hash stable ordering + normalized serialization. Raw archive never mutated.
 
@@ -69,4 +46,12 @@ Split by video/source group, not frame; de-duplicate before split, cross-dataset
 
 ## Selection scoring
 
-Gate: verified rights + ethics + actual access (for training). Score 0–5 each weighted quality/diversity 25%, labels 25%, access 15%, purpose 15%, hardware 10%, extra labeling cost 10%. 80+ strong, 60–79 review, below 60 low priority; heuristics not scientific standard. Scores backed by audit. Object and scene data judged by different label needs (bounding box/mask vs temporal interval). Initially small feasibility subset (100–300 object images, small video clips) then scale if useful; tentative 1k–3k positives, 500–1k negatives, 200–500 masks not guarantees or strict requirements. No downloads of all candidates. At least one feasible object and one scene candidate target; record why alternatives rejected or restricted. Human rights/ethics approval precedes training.
+Gate: verified rights + ethics + actual access (for training). 2026-12-11 kullanıcı ağırlıkları önceki planı supersede eder: annotation quality30%, project/domain suitability30%, diversity20%, quantity10%, access/storage practicality10%. [0–5 anchors](datasets/M1-WP01-AUDIT.md), unknown=null; eksik skor varsa toplam/rank yok. Hak/etik ayrı hard gate, numerical cutoff onay değildir. Scores backed by audit. Object and scene data judged by different label needs (bounding box/mask vs temporal interval). Initially small feasibility subset (100–300 object images, small video clips) then scale if useful; tentative 1k–3k positives, 500–1k negatives, 200–500 masks not guarantees or strict requirements. No downloads of all candidates. At least one feasible object and one scene candidate target; record why alternatives rejected or restricted. Human rights/ethics approval precedes training.
+
+## Onaylı ingestion yönü — M1-WP02 ön hazırlığı
+
+Büyük dataset arşivleri kişisel bilgisayara indirilmez. Resmî izinli kaynak → remote
+CPU/cloud temporary workspace → verified staging → private Drive SafeVision/.
+Archive/extracted/subset budget ve cloud rights bilinmeden transfer yok; Drive quota,
+Colab scratch disk, RAM ve VRAM ayrı kaynaklardır. AI Pro/storage kararı WP02’de
+kullanıcıyla; bugün mount/auth/purchase/transfer/DVC pilot uygulanmadı.
