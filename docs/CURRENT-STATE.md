@@ -1,12 +1,12 @@
 # CURRENT STATE — 2026-12-11
 
-M0 IN_PROGRESS; formal closure pending project manager review.
+M0 IN_PROGRESS; WP03 technical acceptance granted 2026-12-11; protected merge/main CI/GitHub closure verification pending.
 
 | Paket | Uygulama / kabul / merge | GitHub |
 |---|---|---|
 | M0-WP01 | COMPLETE / ACCEPTED / MERGED | #1 closed |
 | M0-WP02 + privacy remediation | COMPLETE / ACCEPTED / MERGED | #2 closed; PR #35 merged |
-| M0-WP03 | COMPLETE implementation/evidence; actual Colab Torch CPU/CUDA PASS; manager acceptance pending | #3 open; PR #42 open |
+| M0-WP03 | COMPLETE implementation/evidence; actual Colab Torch CPU/CUDA PASS; technically ACCEPTED 2026-12-11; merge pending | #3 open; PR #42 open |
 
 Foundation [PR #35](https://github.com/Nisa-q/safe-vision/pull/35) squash merge:
 `0c0ea545d4497a1dba1506cf23b7bf2175f298c4`.
@@ -42,5 +42,5 @@ NOT RUN/non-blocking: önceki native tool policy stop’u tekrarlanmadı; manife
 metni gerçek popup kanıtı sayılmaz. Kaynak kod lisansı/kurum hakları açık.
 
 Önceki iki implementation/remediation raporu tarihsel olarak değişmeden korundu.
-Main ruleset/ci-gate/squash/least privilege korunur. Bu yeni WP03 PR’ı otomatik
-merge edilmeyecek; #3 ve M0 milestone final review’a kadar açık kalır.
+Main ruleset/ci-gate/squash/least privilege korunur. Yeni prompt PR42 squash merge ve
+M0 kapanışını exact head CI/main CI sonrası yetkilendirdi; henüz gerçekleşmiş sayılmaz.

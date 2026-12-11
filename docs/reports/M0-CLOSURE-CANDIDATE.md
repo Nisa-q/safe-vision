@@ -1,7 +1,6 @@
 # M0 — Milestone kapanış adayı
 
-Date: 2026-12-11. Status: **READY FOR REVIEW / M0 IN_PROGRESS**. Manager/reviewer acceptance
-pending; formal kapanış değildir. [Closure template](../milestones/CLOSURE-TEMPLATE.md)
+Date: 2026-12-11. Status: **READY FOR REVIEW / M0 IN_PROGRESS**. Manager technical acceptance 2026-12-11; actual merge/milestone closure pending. Formal kapanış değildir. [Closure template](../milestones/CLOSURE-TEMPLATE.md)
 esas alındı. Requirements REQ-14/15/16/17, yalnız M0 kapsamı.
 
 ## Kapsam ve paketler
@@ -29,7 +28,8 @@ M1/M2 implementasyonu, release ve kaynak lisansı onayı kapsam dışı.
 | Actual Colab CPU/GPU | **PASS** | 2026-12-11 free T4, Torch CPU/cuda:0 EXPECTED_RESULT, exit0; [sanitize JSON](evidence/M0-WP03-COLAB-2026-12-11.json) |
 | Environment compatibility kararı | PASS investigation | Matrix/ADR007; actual ML stack onayı değil |
 | Requirements/roadmap/queue | PASS | M1/M2 girişleri ve izinler; Haziran2027 varsayım |
-| M0 closure/WP03 kabul | **NOT RUN** | Manager kararı beklenir; #3 ve M0 open |
+| WP03 teknik kabul | **PASS** | Bağımsız manager review601a286 / CI48734493525, 2026-12-11 |
+| M0 formal closure | **NOT RUN** | Protected merge/main CI/issue/milestone işlemleri [kapanış raporunda](M0-CLOSURE.md); henüz open |
 
 Çalışan ürün health API + popup kaynağıdır; AI filtering/protected playback yok.
 Veri/model/benchmark version N/A, veri/weights indirilmedi. Komut/exit/CI/SHA
