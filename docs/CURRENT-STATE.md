@@ -6,7 +6,7 @@ M0 **FORMALLY CLOSED** 2026-12-11; all three work packages ACCEPTED/MERGED.
 |---|---|---|
 | M0-WP01/02 + privacy | COMPLETE / ACCEPTED / MERGED | #1/#2 closed; PR35 merged |
 | M0-WP03 | COMPLETE / ACCEPTED / MERGED | #3 closed; PR42 merged |
-| M1-WP01 | PARTIAL; registry/research/taxonomy implemented, rights/ethics/age decisions pending | #4 open; feat/m1-dataset-registry |
+| M1-WP01 | PARTIAL; registry/research/taxonomy implemented, rights/ethics/age decisions pending | #4 open; PR49 open; feat/m1-dataset-registry |
 
 PR42 main `c5482ff3eda340e0de26f33ec0c4c9e44a5e8e8d`, main CI48737207029 SUCCESS.
 M0 milestone CLOSED at2026-12-11T07:34:42Z; [formal proof](reports/M0-CLOSURE.md).
@@ -58,3 +58,6 @@ unknown=null, tam skor yoksa toplam yok. Hiçbir dataset payload indirilmedi/ins
 edilmedi. [Audit/decisions](datasets/M1-WP01-AUDIT.md), [rapor](reports/M1-WP01.md).
 Yerel methodology dosyası unchanged/untracked; [governance map](DEVELOPMENT-GOVERNANCE.md).
 M1 PR acceptance pending; #4 açık. M1-WP02/M2/training/Drive/purchase yok.
+
+Dedicated [M1 PR49](https://github.com/Nisa-q/safe-vision/pull/49); implementation
+`fce9c2b5d8a756491b807cc9bfc6a457e57b1376`; exact final-head CI in PR checks.

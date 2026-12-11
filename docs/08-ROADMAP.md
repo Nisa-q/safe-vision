@@ -59,3 +59,6 @@ M0 formal kapanış [kanıtı](reports/M0-CLOSURE.md); yalnız M1-WP01 başlatı
 PARTIAL: [registry/audit](datasets/M1-WP01-AUDIT.md) ve taksonomi taslağı var;
 rights/ethics/age/category insan kararları PENDING. M0 CLOSED; M1-WP02/M2 henüz
 başlatılmadı. M1 için actual dataset staging/freeze/rights exit gate’leri sağlanmadı.
+
+M1-WP01 review: [PR49](https://github.com/Nisa-q/safe-vision/pull/49), #4 OPEN;
+rights/ethics/age decisions pending, merge yok.

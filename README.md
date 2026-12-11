@@ -56,6 +56,7 @@ held-out evaluation and treatment of negative results.
 | MV3 popup stating protection is unavailable | Implemented; DOM/build tested | Manual Chrome popup smoke remains NOT RUN |
 | Locked tooling, lint/type/tests, CI gate | Implemented and tested | Linux/Windows backend, extension and documentation CI |
 | Colab readiness and ML compatibility | Preflight CLI, sanitized notebook and source-based matrix implemented | Actual Colab Torch CPU/CUDA smoke PASS on T4 (2026-12-11); M0 accepted and formally closed |
+| Dataset candidate registry | Implemented metadata/rights/taxonomy validation | [M1-WP01 PARTIAL](docs/reports/M1-WP01.md); no dataset downloaded or rights approved |
 | Browser capture and protected playback | Planned feasibility work | M2, followed by M9 integration |
 | Detection, segmentation and tracking | Planned research | Data/rights audit and model evaluation first |
 | Inpainting and scene intervention | Planned/experimental | Quality, timing, safety and licensing gates |
@@ -130,6 +131,7 @@ tests/                   Backend, runtime-log, CI-gate and documentation tests
 scripts/                 Health smoke, environment preflight and notebook/docs validation
 ml/notebooks/            Sanitized 00_environment_check.ipynb (no execution outputs)
 configs/training/        Inspection-only versioned preflight profile
+datasets/registry/       Metadata-only candidates and registry contract
 docs/                    Requirements, architecture, research, milestones and reports
 pyproject.toml           Single Python src-layout distribution
 uv.lock                  Locked lightweight runtime and development dependencies
