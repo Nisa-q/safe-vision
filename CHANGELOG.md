@@ -6,7 +6,8 @@ Keep a Changelog ve SemVer esas alınır; anlamlı değişiklikler burada, her c
 
 ### Added
 - M0-WP03: stdlib environment preflight, conditional tiny Torch CPU/CUDA smoke, sanitized pinned-source Colab notebook and notebook privacy/output validation in existing CI.
-- Official-source compatibility matrix, runtime/training isolation ADR, research verification queue and M0 closure candidate; actual GPU readiness remains unverified.
+- Official-source compatibility matrix, runtime/training isolation ADR, research verification queue and M0 closure candidate.
+- 2026-12-11: actual free Colab T4 CPU/CUDA tensor smoke PASS, sanitized JSON evidence; no dependency install, paid service or Drive mount. WP03 evidence complete; manager/M0 acceptance pending.
 
 - M0-WP01/02: SafeVision kimliği, GitHub governance şablonları ve kilitli Python/TypeScript araç zinciri.
 - Loopback FastAPI health servisi, sabit hata kodu ve AI filtreleme içermeyen izinsiz MV3 popup.

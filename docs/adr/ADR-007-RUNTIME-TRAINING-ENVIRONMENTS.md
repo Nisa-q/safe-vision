@@ -9,7 +9,10 @@ REQ-14/15/16/17, issue #3.
 Bu, YOLOX/MobileSAM/LaMa/ProPainter bütün adaylarının uyumunu kanıtlamaz. Özellikle
 LaMa Python3.6/old scientific stack, ProPainter Python3.8/CUDA tarifi taşır.
 [Kaynaklı matris](../ENVIRONMENT-COMPATIBILITY.md) metadata, doküman ve execution
-kanıt seviyelerini ayırır. Gerçek Colab/GPU ortamı henüz doğrulanmadı.
+kanıt seviyelerini ayırır. Karar anında gerçek Colab/GPU ortamı henüz doğrulanmamıştı.
+2026-12-11 actual preflight: Python3.13.18/Torch2.14.1+cu130/T4 CPU+CUDA PASS;
+[kanıt](../reports/M0-WP03.md). Bu >=3.11 inspection script’ini doğrular;3.12 araştırma
+baseline önerisini veya bütün model stack’inin uyumluluğunu kanıtlamaz. Karar korunur.
 
 ## Decision
 

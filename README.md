@@ -55,7 +55,7 @@ held-out evaluation and treatment of negative results.
 | Safe runtime exception logging | Implemented and tested | Real Uvicorn stdout/stderr and recovery regression |
 | MV3 popup stating protection is unavailable | Implemented; DOM/build tested | Manual Chrome popup smoke remains NOT RUN |
 | Locked tooling, lint/type/tests, CI gate | Implemented and tested | Linux/Windows backend, extension and documentation CI |
-| Colab readiness and ML compatibility | Preflight CLI, sanitized notebook and source-based matrix implemented | M0-WP03 PARTIAL; actual Colab/GPU execution unverified |
+| Colab readiness and ML compatibility | Preflight CLI, sanitized notebook and source-based matrix implemented | Actual Colab Torch CPU/CUDA smoke PASS on T4 (2026-12-11); manager review pending |
 | Browser capture and protected playback | Planned feasibility work | M2, followed by M9 integration |
 | Detection, segmentation and tracking | Planned research | Data/rights audit and model evaluation first |
 | Inpainting and scene intervention | Planned/experimental | Quality, timing, safety and licensing gates |
@@ -191,7 +191,8 @@ local CPU development and future local inference. Colab GPU availability, type, 
 quota are not guaranteed. No paid resources are enabled, and this foundation has not trained
 or downloaded a model. M0-WP03 provides a [source notebook](ml/notebooks/00_environment_check.ipynb),
 [compatibility matrix](docs/ENVIRONMENT-COMPATIBILITY.md) and stdlib preflight before
-training. Actual Colab/GPU readiness is still unverified. See the
+training. [Actual Colab CPU/CUDA smoke passed on a free T4](docs/reports/M0-WP03.md)
+on 2026-12-11; this does not approve a model/training stack. See the
 [training bootstrap guide](docs/07-TRAINING-PIPELINE.md).
 
 Dataset availability, media rights, annotation quality and ethical suitability are separate

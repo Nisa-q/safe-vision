@@ -1,4 +1,4 @@
-# CURRENT STATE — 2026-12-03
+# CURRENT STATE — 2026-12-11
 
 M0 IN_PROGRESS; formal closure pending project manager review.
 
@@ -6,7 +6,7 @@ M0 IN_PROGRESS; formal closure pending project manager review.
 |---|---|---|
 | M0-WP01 | COMPLETE / ACCEPTED / MERGED | #1 closed |
 | M0-WP02 + privacy remediation | COMPLETE / ACCEPTED / MERGED | #2 closed; PR #35 merged |
-| M0-WP03 | Infrastructure implemented, actual Colab/GPU NOT RUN; PARTIAL pending evidence/review | #3 open; PR #42 open |
+| M0-WP03 | COMPLETE implementation/evidence; actual Colab Torch CPU/CUDA PASS; manager acceptance pending | #3 open; PR #42 open |
 
 Foundation [PR #35](https://github.com/Nisa-q/safe-vision/pull/35) squash merge:
 `0c0ea545d4497a1dba1506cf23b7bf2175f298c4`.
@@ -24,8 +24,13 @@ Python3.14.2 runtime kaldı; yeni ağır dependency yok. [Matris](ENVIRONMENT-CO
 
 Yerel gerçek stdlib CPU smoke PASS; Torch CPU/GPU NOT RUN (kurulu değil),
 nvidia-smi MISSING. Fake GPU testleri hardware execution kanıtı değildir.
-Exact pinned notebook Colab’da açıldı; Google Sign in ve boş hücreler görüldü.
-Oturum olmadığından actual Colab CPU/GPU execution NOT RUN. Implementation head
+2026-12-11: kullanıcı girişi sonrası exact pinned notebook ücretsiz T4 üzerinde
+çalıştı: stdlib CPU/Torch CPU/Torch CUDA PASS, actual cuda:0, exit0. Python3.13.18,
+Torch2.14.1+cu130, driver580.82.07, driver CUDA max13.0 ve Torch build CUDA13.0.
+[Sanitize ölçüm](reports/evidence/M0-WP03-COLAB-2026-12-11.json); authentication blocker
+çözüldü. Runtime serbest bırakıldı; ücret/Drive/model/data install yok. Training stack
+approved=false; recommended3.12 baseline ile actual3.13 uyuşmazlığı kaydedildi.
+Önceki implementation head
 `35a016bd1bba659c4cbc1528264a466f959f52c9` için [CI47116598478](https://github.com/Nisa-q/safe-vision/actions/runs/47116598478)
 beş iş SUCCESS; [PR #42](https://github.com/Nisa-q/safe-vision/pull/42) final head/checks kaynağıdır.
 [Closure adayı](reports/M0-CLOSURE-CANDIDATE.md) formal kapanış değildir.

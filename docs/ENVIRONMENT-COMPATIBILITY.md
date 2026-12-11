@@ -3,7 +3,14 @@
 Verified: 2026-12-03. This is a candidate investigation, not dependency/model approval.
 Levels: **E** actual execution; **M** version-specific package metadata/wheel inventory;
 **D** official documentation or pinned upstream source. None of the ML candidates was
-installed or executed locally. Colab hardware/Python/PyTorch observations are NOT RUN.
+installed or executed locally. On 2026-12-11, the pinned preflight actually passed
+stdlib CPU, Torch CPU and Torch CUDA on free Colab Tesla T4: Python3.13.18,
+Torch2.14.1+cu130, driver580.82.07, driver CUDA maximum13.0 and Torch CUDA build13.0.
+Torchvision0.29.1+cu130, NumPy2.4.6 and OpenCV5.1.0.95 are metadata observations;
+their imports/operators and all model candidates remain unverified. See
+[actual evidence](reports/evidence/M0-WP03-COLAB-2026-12-11.json) and
+[scope/provenance](reports/M0-WP03.md). The version-specific matrix below retains
+its 2026-12-03 investigation date; it is not a new latest-release survey.
 
 ## Environments and recommendation
 

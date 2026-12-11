@@ -5,7 +5,7 @@ Haziran2027 yalnız planlama varsayımı, resmî akademik deadline doğrulanmad�
 
 | Öncelik / milestone | Soru ve beklenen kanıt | Gereken girdi/izin | Kapsam / bağımlılık |
 |---|---|---|---|
-| P0 M0-WP03 | Pinned notebook ile gerçek Colab CPU/CUDA tensor smoke, sanitize JSON | Kullanıcı Google/Colab oturumu ve free GPU bulunabilirliği; ücret/Drive yok | Tooling hazır, actual GPU NOT RUN; M0 kapanış review’ında açık |
+| P0 M0-WP03 | Pinned notebook ile gerçek Colab CPU/CUDA tensor smoke, sanitize JSON | 2026-12-11 kullanıcı girişi/free T4; ücret/Drive yok | PASS CPU/cuda:0/exit0; evidence COMPLETE, manager review bekler |
 | P0 M1-WP01 | Aday dataset gerçekten erişilebilir mi, media/annotation/weights hakları ne? | Resmî kaynak, license/provenance, hassas kategori için danışman/etik onay | Metadata audit önce; veri indirme ve Drive staging M1-WP02’den önce ayrı hak/onay |
 | P0 M1-WP01/04 | Hedef yaş, bağlam ve zarar taksonomisi nasıl tanımlanacak? | Kullanıcı/danışman politika kararı; kategori adayları kesin seçim değil | İlk bir nesne + bir sahne hedefi; kaynak etiketini politika sınıfıyla karıştırma |
 | P0 M2-WP01 | İzinli gerçek browser videosuna erişim mümkün mü? | Kullanıcının izinli/zararsız test kaynağı ve gesture; CORS/DRM aşılmaz | Kontrollü HTML5 ardından gerçek platform; popup açıklaması capture kanıtı değildir |
@@ -22,7 +22,7 @@ Haziran2027 yalnız planlama varsayımı, resmî akademik deadline doğrulanmad�
 
 | Alan | Çözülen | Açık / onay gerektiren | İlk beklenen çıktı |
 |---|---|---|---|
-| Ortak M0 | Accepted foundation merged + main CI; privacy regression, docs, safe fixtures ve issue haritası | M0-WP03 actual Colab/GPU proof ve proje yöneticisi closure kararı; kaynak lisansı/kurum hakları | Closure adayı; GPU ölçülmediyse PARTIAL ve manager’ın açık kapsam kararı |
+| Ortak M0 | Accepted foundation merged + main CI; privacy regression/docs/fixtures; actual Colab Torch CPU/CUDA PASS | Proje yöneticisi WP03/closure kararı; kaynak lisansı/kurum hakları | Evidence tamamlanmış closure adayı; formal karar ve sonraki prompt bekler |
 | M1 Data Engineering | Tek repo, audit şablonları, REQ-01/02/15 süreci | Veri hakları/erişimi, yaş/kategori, etik ve cloud storage izni; Drive oluşturulmadı | WP01 schema/audit/shortlist; indirmeden önce rights gate |
 | M2 Video Feasibility | Minimal extension/backend ve test altyapısı | Gerçek Chrome/capture erişimi, desteklenen platform, kullanıcı gesture ve lawful test media | WP01 controlled + real-source feasibility; ölçüm/unsupported raporu |
 

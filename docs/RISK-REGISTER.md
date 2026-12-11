@@ -49,6 +49,7 @@ R21 ACCEPTED ve foundation PR #35 merged. R22 source/metadata matrix + ADR-007 i
 runtime/training sınırı belirlendi; legacy aday actual import/ops/CPU/CUDA uyumu hâlâ
 açık. R23 tek source notebook allowlist + output/metadata/credential/path validator
 ve pozitif/negatif testlerle engineering açısından giderildi; semantic/obfuscated
-veri riski için diff review gerekir. R20 actual Colab/GPU execution NOT RUN olarak
-açıktır; pinned Colab notebook açıldı, Google oturumu olmadığından çalıştırılmadı.
-GPU readiness/formal M0 closure kanıt olmadan kapanmaz. M1/M2 başlatılmadı.
+veri riski için diff review gerekir. R20 actual Colab/GPU execution kanıtı 2026-12-11
+free T4 Torch CPU/CUDA PASS, actual cuda:0 ve exit0 ile sağlandı; authentication blocker
+çözüldü. Gelecek free GPU kota/availability riski sürer. Formal M0 closure manager
+review bekler; model-stack approval değildir. M1/M2 başlatılmadı.
