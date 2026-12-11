@@ -53,3 +53,25 @@ veri riski için diff review gerekir. R20 actual Colab/GPU execution kanıtı 20
 free T4 Torch CPU/CUDA PASS, actual cuda:0 ve exit0 ile sağlandı; authentication blocker
 çözüldü. Gelecek free GPU kota/availability riski sürer. Formal M0 closure manager
 review bekler; model-stack approval değildir. M1/M2 başlatılmadı.
+
+## M1-WP01 metadata denetimi — 2026-12-11
+
+R05/R06 açık: public license/link actual payload access, ownership/consent/cloud/derived-model
+onayı değil. RWF privacy withdrawal, VID article-vs-data license, per-image COCO/OI
+rights ve SVAD research forms gate’leri [audit](datasets/M1-WP01-AUDIT.md).
+R10 açık: VID originals/masked copies, same actors/trailers/film/source ve augmentation
+yüzünden leakage; actual dedup/group/split WP03. Annotation completeness, masks ve
+exact interval gaps ölçülmedi. Owner: developer metadata/technical audit; advisor/user
+rights/ethics/age scope. R20 GPU smoke M0’da kanıtlandı; future quota/Drive izinleri açık.
+No ingest/mount/purchase. Schema yüksek skoru rights gate yerine geçirmez.
+
+
+## M1-WP01 review correction
+
+P1 blanket rights approval and temporary reviewer=None test invariant corrected:
+operation-specific gates, fulfilled license conditions and scoped human evidence;
+revoked/restricted grants cannot authorize. Rights/ethics/age still PENDING; no risk
+closed by schema alone. P2 base-relative history enforced in PR CI, with explicit
+9fab149 bootstrap while main lacks registry; omitted facts/workflow edits/human
+identity and unmerged intermediate histories still require review. LIRIS EULA
+institutional/access/publication and per-film license risks documented separately.

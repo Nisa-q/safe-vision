@@ -68,7 +68,13 @@ def main() -> int:
     errors = [
         f"Missing required document: {name}" for name in REQUIRED if not (ROOT / name).is_file()
     ]
-    paths = sorted([*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md")])
+    paths = sorted(
+        [
+            *ROOT.glob("*.md"),
+            *(ROOT / "docs").rglob("*.md"),
+            *(ROOT / "datasets/registry").glob("*.md"),
+        ]
+    )
     for path in paths:
         errors.extend(local_link_errors(path, ROOT))
     for error in errors:

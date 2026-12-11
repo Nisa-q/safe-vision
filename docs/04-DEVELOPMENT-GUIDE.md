@@ -76,3 +76,5 @@ olaylarını koruyan exception log filtresini yükler. Doğrudan `uvicorn ...` v
 ## M0-WP03 ortam ve notebook kontrolleri
 
 `uv run --locked python scripts/environment_check.py --json preflight-reports/local.json` JSON + safe summary üretir; opsiyonel `--require-gpu` koşulu sağlanmıyorsa exit2. Torch yoksa kurmaz. `uv run --locked python scripts/check_notebooks.py` onaylı kaynak notebook’u kontrol eder. Stdlib preflight/validator için Ruff per-file py311 grammar hedefi vardır; runtime requires-python3.14 değişmedi. [Matris](ENVIRONMENT-COMPATIBILITY.md), [bootstrap](07-TRAINING-PIPELINE.md).
+
+M1 registry check: `uv run --locked python scripts/check_dataset_registry.py`; [contract](../datasets/registry/README.md). Metadata validation permission approval değildir.

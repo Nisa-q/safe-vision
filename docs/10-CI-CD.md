@@ -51,3 +51,12 @@ regresyonunu da çalıştırır; matrix/gate/permissions/Action pinleri değişm
 ## Notebook source validation
 
 Mevcut docs job’ı ayrıca `python scripts/check_notebooks.py` çalıştırır; yeni workflow yok. Backend pytest environment ve notebook validator unit testlerini içerir. Public CI’da GPU framework install, gerçek model/data veya GPU zorunluluğu yoktur; ci-gate aynı backend/extension/docs sonuçlarını zorunlu tutar.
+
+M1-WP01 existing docs job additionally runs `python scripts/check_dataset_registry.py`; synthetic registry tests run in normal backend pytest. No dataset/network/Drive/GPU required. [Contract](../datasets/registry/README.md).
+
+
+Registry docs job also checks --base-ref from event PR-base/main-before SHA with
+fetch-depth0 and persist-credentials=false. When main lacks registry, pinned reviewed
+9fab149 seed+canonical digest is used, never arbitrary PR-controlled baseline data.
+Only Git JSON is read; base code not executed. Manual dispatch compares current
+snapshot; no claim it audits earlier history. [Contract](../datasets/registry/README.md).

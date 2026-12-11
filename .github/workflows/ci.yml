@@ -69,11 +69,17 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version-file: .python-version
       - run: python scripts/check_docs.py
       - run: python scripts/check_notebooks.py
+      - run: python scripts/check_dataset_registry.py
+      - name: Compare registry with trusted base
+        env:
+          REGISTRY_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
+        run: python scripts/check_dataset_registry.py --base-ref "$REGISTRY_BASE_SHA"
 
   ci-gate:
     if: ${{ always() }}

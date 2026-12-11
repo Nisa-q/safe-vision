@@ -39,3 +39,15 @@ Bir bilgi tek yerde normatif tutulur: gereksinim burada, görev roadmap'te, ger�
 [Foundation review remediation](reports/M0-WP02-REVIEW-REMEDIATION.md) — ilk uygulama raporundan sonraki düzeltme ve kabul durumu.
 
 [Environment compatibility evidence](ENVIRONMENT-COMPATIBILITY.md), [M0-WP03 raporu](reports/M0-WP03.md), [M0 closure adayı](reports/M0-CLOSURE-CANDIDATE.md), [araştırma kuyruğu ve M1/M2 girişleri](research/VERIFICATION-QUEUE.md).
+
+## M1-WP01 outputs
+
+[Registry contract](../datasets/registry/README.md), [audit/rights/shortlist](datasets/M1-WP01-AUDIT.md),
+[report](reports/M1-WP01.md), [governance map](DEVELOPMENT-GOVERNANCE.md),
+[formal M0 closure](reports/M0-CLOSURE.md), [ADR008](adr/ADR-008-DATASET-METADATA-GATES.md).
+
+
+M1-WP01 review: [decision brief](datasets/M1-WP01-DECISION-BRIEF.md),
+[focused rights follow-up](datasets/M1-WP01-RIGHTS-FOLLOWUP.md),
+[unsent inquiries](datasets/PROVIDER-INQUIRY-DRAFTS.md),
+[remediation evidence](reports/M1-WP01-REVIEW-REMEDIATION.md).

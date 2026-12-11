@@ -40,3 +40,10 @@ Gereksinim → issue/WP → PR → test/deney → rapor bağlantısı. P0 engeli
 ## M0-WP03 izlenebilirlik
 
 REQ-14: foundation PR #35 merged/main CI ve notebook validation CI. REQ-15: preflight CLI/source notebook, actual Colab Torch CPU/CUDA PASS (2026-12-11); actual model eğitimi/provenance tamamlanmadı. REQ-16: tek Python dağıtımı ve optional training sınırı korunur. REQ-17: allowlisted rapor, notebook output/metadata/secret guard ve runtime-only dependency izolasyonu. [Kanıt](reports/M0-WP03.md); gereksinimlerin ileri milestone kabulü bundan çıkarılmaz.
+
+## M1-WP01 izlenebilirlik
+
+REQ-01/02/15 → issue4 → JSON registry/stdlib validator + synthetic tests;
+[primary-source audit](datasets/M1-WP01-AUDIT.md), proposal taxonomy ve rights/ethical
+review matrix. Human approval, actual access/sample counts/sizes/freeze/training-ready
+NOT RUN/PENDING. Veri lifecycle’ın ileri kabulü bu metadata tesliminden çıkarılmaz.

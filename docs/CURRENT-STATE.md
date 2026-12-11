@@ -1,12 +1,17 @@
 # CURRENT STATE — 2026-12-11
 
-M0 IN_PROGRESS; WP03 technical acceptance granted 2026-12-11; protected merge/main CI/GitHub closure verification pending.
+M0 **FORMALLY CLOSED** 2026-12-11; all three work packages ACCEPTED/MERGED.
 
 | Paket | Uygulama / kabul / merge | GitHub |
 |---|---|---|
-| M0-WP01 | COMPLETE / ACCEPTED / MERGED | #1 closed |
-| M0-WP02 + privacy remediation | COMPLETE / ACCEPTED / MERGED | #2 closed; PR #35 merged |
-| M0-WP03 | COMPLETE implementation/evidence; actual Colab Torch CPU/CUDA PASS; technically ACCEPTED 2026-12-11; merge pending | #3 open; PR #42 open |
+| M0-WP01/02 + privacy | COMPLETE / ACCEPTED / MERGED | #1/#2 closed; PR35 merged |
+| M0-WP03 | COMPLETE / ACCEPTED / MERGED | #3 closed; PR42 merged |
+| M1-WP01 | PARTIAL; registry/research/taxonomy implemented, rights/ethics/age decisions pending | #4 open; PR49 open; feat/m1-dataset-registry |
+
+PR42 main `c5482ff3eda340e0de26f33ec0c4c9e44a5e8e8d`, main CI48737207029 SUCCESS.
+M0 milestone CLOSED at2026-12-11T07:34:42Z; [formal proof](reports/M0-CLOSURE.md).
+M1-WP02/M2/train not started. User untracked methodology preserved/unpublished.
+
 
 Foundation [PR #35](https://github.com/Nisa-q/safe-vision/pull/35) squash merge:
 `0c0ea545d4497a1dba1506cf23b7bf2175f298c4`.
@@ -33,8 +38,8 @@ approved=false; recommended3.12 baseline ile actual3.13 uyuşmazlığı kaydedil
 Önceki implementation head
 `35a016bd1bba659c4cbc1528264a466f959f52c9` için [CI47116598478](https://github.com/Nisa-q/safe-vision/actions/runs/47116598478)
 beş iş SUCCESS; [PR #42](https://github.com/Nisa-q/safe-vision/pull/42) final head/checks kaynağıdır.
-[Closure adayı](reports/M0-CLOSURE-CANDIDATE.md) formal kapanış değildir.
-[Research queue / M1-M2 girişleri](research/VERIFICATION-QUEUE.md) hazır; M1/M2 başlamadı.
+[Closure adayı](reports/M0-CLOSURE-CANDIDATE.md) tarihsel hazırlık; [formal closure](reports/M0-CLOSURE.md) gerçek sonuçtur.
+[Research queue / M1-M2 girişleri](research/VERIFICATION-QUEUE.md) hazır; yalnız M1-WP01 yetkili, M2 başlamadı.
 
 Çalışan ürün hâlâ health-only loopback API + izinsiz durum popup’ıdır. AI/capture/
 inpainting/skip/model/data/training/Drive/release yok. Manual Chrome popup smoke
@@ -42,5 +47,35 @@ NOT RUN/non-blocking: önceki native tool policy stop’u tekrarlanmadı; manife
 metni gerçek popup kanıtı sayılmaz. Kaynak kod lisansı/kurum hakları açık.
 
 Önceki iki implementation/remediation raporu tarihsel olarak değişmeden korundu.
-Main ruleset/ci-gate/squash/least privilege korunur. Yeni prompt PR42 squash merge ve
-M0 kapanışını exact head CI/main CI sonrası yetkilendirdi; henüz gerçekleşmiş sayılmaz.
+Main ruleset/ci-gate/squash/least privilege korunur. PR42 squash merge/M0 closure exact head/main CI sonrası gerçekleşti;
+M1 PR kendi kabulü olmadan merge edilmeyecek.
+
+## M1-WP01 ilk uygulama — 9fab149 tarihsel özeti
+
+17 metadata-only aday/27 primary source; JSON registry + stdlib validator + sentetik
+testler ve mevcut docs CI job’unda validator. Hak/etik gate teknik skordan bağımsız;
+unknown=null, tam skor yoksa toplam yok. Hiçbir dataset payload indirilmedi/inspect
+edilmedi. [Audit/decisions](datasets/M1-WP01-AUDIT.md), [rapor](reports/M1-WP01.md).
+Yerel methodology dosyası unchanged/untracked; [governance map](DEVELOPMENT-GOVERNANCE.md).
+M1 PR acceptance pending; #4 açık. M1-WP02/M2/training/Drive/purchase yok.
+
+Dedicated [M1 PR49](https://github.com/Nisa-q/safe-vision/pull/49); implementation
+`fce9c2b5d8a756491b807cc9bfc6a457e57b1376`; exact final-head CI in PR checks.
+
+
+## M1-WP01 review remediation — 2026-12-11
+
+PR49 manager review CHANGES REQUIRED; package remains PARTIAL. Schema2 scoped
+rights/conditions/revocation and trusted-base history CI implemented;17 candidates,
+37 source observations (old27 retained+10 focused observations), no actual grants.
+[Decision brief](datasets/M1-WP01-DECISION-BRIEF.md), [follow-up](datasets/M1-WP01-RIGHTS-FOLLOWUP.md),
+[remediation report](reports/M1-WP01-REVIEW-REMEDIATION.md).7–12/cigarette/physical
+violence (fear alternative) manager proposals, all user/advisor decisions PENDING.
+
+M0 GitHub closure is verified. **Main c5482ff still contains closure-preparation docs**;
+actual closure-report reconciliation lives in this OPEN PR49, not yet merged to main.
+No change to historical M0 evidence. User methodology unchanged/unpublished.
+
+Remediation implementation `0d6fa0ba5039075665f52b42e23ba0cd8454434e`,
+[CI48747609602](https://github.com/Nisa-q/safe-vision/actions/runs/48747609602)
+5 jobs SUCCESS; trusted-base comparison gerçekten PASS. Final doc head checks PR49’da.

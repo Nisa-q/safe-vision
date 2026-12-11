@@ -1,31 +1,50 @@
-# Ajan çalışma sözleşmesi
+# SafeVision ajan çalışma sözleşmesi
 
-## Amaç ve yetki
+## Yetki ve başlangıç
 
-Bu proje kullanıcı ve proje yöneticisi rolündeki asistan tarafından milestone bazlı yürütülür. Ajan, kendisine verilen **tek, sonuç odaklı iş paketini** baştan sona gerçekleştirir; kendiliğinden sonraki pakete geçmez. Kullanıcı küçük adım adım promptlar değil, her çalışmada test edilmiş anlamlı bir teslim ister. Plan belgeleri hedefi gösterir, mevcut implementasyonu değil. Başlangıç promptu ayrıca verilecektir.
+Yalnız verilen sonuç odaklı iş paketini test edilmiş teslim olarak tamamla; sonraki
+paketi başlatma. Teknik implementasyon, bağımsız manager kabulü, merge ve milestone
+kapanışı ayrı durumlardır. Kullanıcının son kararı ve güvenlik/etik sınırlar önceliklidir.
+README, CURRENT-STATE, ROADMAP, ilgili milestone/REQ/ADR ve gerçek dosyaları oku;
+branch/status/son commit/remote/test durumuyla karşılaştır. Çelişkiyi raporla.
+Kullanıcı değişikliklerini koru; izinsiz reset/stash/silme yapma.
 
-İlk olarak README, bu dosya, `docs/CURRENT-STATE.md`, `docs/08-ROADMAP.md`, ilgili milestone belgesi, ilişkili ADR ve gereksinimleri oku. Git durumunu, branch'i, son commit'i ve gerçek dosyaları incele; belgelerdeki iddiaları uygulamayla karşılaştır. Kullanıcı değişikliklerini koru. Çelişki varsa raporla; son kullanıcı kararı ve güvenlik/etik sınırlar önceliklidir. Geri döndürülemez, maliyetli veya dış sistemlerde etkili adımları (public repo açma/yayın, ücretli kaynak, veri indirme/Drive upload, izin değişikliği, tag/release, secret) ancak ilgili yetki ve izin mevcutsa uygula; aksi durumda güvenli yerel işi bitir ve açık blocker raporla.
+Public yayın, ücret, veri/weight indirme, Drive erişimi/upload, izin değişikliği,
+secret, merge veya tag/release yalnız ilgili mevcut yetkiyle yapılır. Yetki yoksa
+bağımsız güvenli işi bitir, blocker bildir. Main’e doğrudan/force push, bypass,
+test gizleme ve sahte başarı yasak; remote/CI yokken varmış gibi raporlama.
 
-## Mühendislik ilkeleri
+## Projeye özel mühendislik ve veri sınırları
 
-Pragmatik SOLID, KISS, YAGNI, DRY, separation of concerns, gevşek bağlılık ve yüksek modül içi bütünlük. Abstraction yalnızca test edilebilirlik, model değiştirme veya gerçekten değişken bir sınır için. Mikroservis, Kubernetes, ağır DI, veritabanı, dağıtık eğitim altyapısı, frontend framework, ayrı Python dağıtımları sırf profesyonel görünsün diye eklenmez. Tek Python dağıtımı + bağımsız TS eklenti; eğitim bağımlılıkları runtime'a zorunlu yüklenmez. Model kararları deney verisiyle alınır. Gerekirse taslağı iyileştir; önemli değişiklik için ADR ve kullanıcıya gerekçe.
+Pragmatik SOLID/KISS/YAGNI/DRY; soyutlama yalnız test/model değiştirme/değişken sınır
+için. Tek Python dağıtımı + bağımsız TS eklenti, eğitim runtime’a zorunlu dependency
+olmaz. Gereksiz microservice/Kubernetes/DI/database/frontend framework ekleme.
+Önemli karar/değişiklik ADR ve gerekçeyle; model kararları gerçek deney kanıtıyla.
 
-## Paket çalışma akışı
+Veri/annotation/code/weight/derived-model hakları ayrı hard gate; public URL onay
+sayılmaz. Hassas/yaşı belirsiz intimate/izinsiz içerik ve CSAM toplanmaz. İzinli
+sentetik fixture kullan; public CI private media/Drive/GPU/secret gerektirmesin.
+Büyük veri arşivleri kişisel bilgisayara indirilmez. İleride onaylı ingestion yönü:
+resmî kaynak → remote CPU/cloud geçici alan → doğrulanmış staging → private Drive;
+her aşama hak/etik/kullanıcı iznine bağlı. M1-WP01 yalnız metadata; hiçbir veri/weight
+retrieval veya Drive mount yetkisi vermez. Windows güvenlik politikaları aşılmaz.
 
-1. İş paketinin ID'sini, kapsamını, DoD ve bağımlılıklarını belirle. `git status` ve mevcut testleri kontrol et. İlgili issue varsa ilişkilendir; feature branch aç (izin ve repo varsa). Başlangıçta remote yoksa yerel planla ilerle, push yapıldığı iddiasında bulunma.
-2. En küçük ama tamamlanmış dikey çözümü uygula. İlgisiz refactor, özellik ve toplu dosya iskeleti oluşturma. Güvenli fixture ve fake adapter kullan; public CI gerçek hassas veri veya özel Drive istememeli.
-3. Uygulanabilir lint, format, type, unit, integration, contract ve E2E testlerini çalıştır. Hataları gider. Atlanan testleri ve nedenlerini açıkça kaydet. Performans işinde baseline ile aynı koşullarda ölçüm yap. Ağ veya GPU erişimin yoksa uydurma çıktı üretme.
-4. Aynı değişiklikte ilgili dokümanları güncelle. CHANGELOG'a anlamlı kullanıcı/geliştirici değişikliği; CURRENT-STATE'e gerçek durum; ROADMAP'e paket durumu; ADR'ye önemli karar; test/deney raporuna kanıt. Milestone kapanışını yalnızca bütün kabul kriterleri sağlandığında yap.
-5. Değişiklik diff'ini ve gizli/hassas veri sızıntısını incele. İzin varsa commit/PR aç, CI durumunu kontrol et. Main'e doğrudan push, force push, geniş kapsamlı silme, test gizleme veya sahte başarı yasak. Tek geliştirici için kendi kendine zorunlu onay kuralı konmaz.
-6. Son raporu kullanıcıya sun; sonraki promptu proje yöneticisi hazırlayacaktır. Ajan kendi iş paketini kapatabilir ancak sonraki pakete başlamaz.
+## Uygulama, doğrulama ve teslim
 
-## Definition of Done (özet)
+1. Paket ID/kapsam/DoD/REQ/bağımlılık ve issue’yu belirle; yetkili feature branch’te en küçük tamamlanmış çözümü uygula. İlgisiz refactor/boş iskelet yok.
+2. Değişikliğe uygun lint/format/type/unit/integration/contract/E2E/build kontrollerini çalıştır, hataları gider; atlananları nedenleriyle kaydet. Performans işinde aynı koşullu baseline, gerçek ölçüm ve artifact sürümü gerekir.
+3. Aynı PR’da CHANGELOG/CURRENT-STATE/ROADMAP/ilgili rapor/ADR’yi gerçek durumla güncelle; tarihsel raporları koru. Yeni dependency gerekçesi/lisansı/lockfile, sürüm/manifest uyumu ve diff/privacy denetimi zorunlu.
+4. Yetki kapsamında anlamlı commit/PR ve exact latest-head CI kanıtını doğrula; mevcut branch rules korunur. Tek geliştirici için zorunlu kendi kendine ikinci onay kuralı ekleme.
+5. Kabul kriterlerini PASS/FAIL/NOT RUN/PENDING ve kanıtla raporla. Eksik dış gate varsa PARTIAL/BLOCKED; milestone ancak tüm exit gate ve gerekli kabul/gerçek kapanış doğrulandıysa kapalıdır. Sonraki prompt manager’dan gelir.
 
-- Paket kapsamındaki çıktılar var ve kabul kriterleri kanıtlanmış; ilgili REQ kimlikleri bağlanmış.
-- Uygun testler çalışmış; bilinen kırık test veya kritik güvenlik açığı saklanmamış. Atlananlar ayrı kayıtlı.
-- Yeni bağımlılıklar gerekçeli, lisansları kontrol edilmiş, lockfile güncel; gizli bilgi ve ham veri Git'te yok.
-- İlgili belgeler güncel, komutlar gerçek, metrikler gerçek ölçümler. Sürüm/manifest uyumu korunmuş.
-- Blocker varsa `BLOCKED` veya `PARTIAL` statüsü; tamamlanmış sayılmaz. Milestone kapanışı ayrı denetimdir.
+## Opsiyonel yerel metodoloji
+
+Kullanıcının sağladığı `PROJECT-DEVELOPMENT-METHODOLOGY.md` varsa genel yönetim,
+öğrenme ve bağımsız review yaklaşımı için okunabilir. Bu yerel, opsiyonel dosyadır;
+clean checkout’ta yokluğu blocker değildir, indirilmez/oluşturulmaz ve izinsiz
+rewrite/commit/publish edilmez. AGENTS tek başına çalışabilir. Genel mentorluk ve
+proje rolleri burada tekrar edilmez; yetki/güvenlik/kanıt/kabul kapıları runtime’da
+kaybolmaması için kısa olarak tutulur. Sorumluluk eşlemesi docs/DEVELOPMENT-GOVERNANCE.md.
 
 ## Ajan son raporu (zorunlu)
 
