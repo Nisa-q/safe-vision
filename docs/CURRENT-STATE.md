@@ -1,5 +1,13 @@
 # CURRENT STATE
 
+M1-WP02 targeted remediation (PR57, still DRAFT/PARTIAL): per-file Python3.13 tooling,
+full no-follow/lstat staging inventory before reads and pinned CPU synthetic notebook
+ready. Core45d8bb5fc122656cf5d8a6362baba501c469fa96 / [CI51772060501](https://github.com/Nisa-q/safe-vision/actions/runs/51772060501)
+5/5 SUCCESS, actual CPython3.13.18 syntax+repeat smoke+index guard PASS. Local3.13
+unavailable; runtime remains3.14.2. [Targeted report](reports/M1-WP02-REVIEW-REMEDIATION.md),
+[user Colab steps](datasets/M1-WP02-COLAB-SMOKE.md). Actual Colab/Drive/real rights still
+PENDING/NOT RUN, no merge. M2 is separately managed; this M1 task makes no M2 file changes.
+
 M0 **FORMALLY CLOSED** 2026-12-11; all three work packages ACCEPTED/MERGED.
 
 | Paket | Uygulama / kabul / merge | GitHub |

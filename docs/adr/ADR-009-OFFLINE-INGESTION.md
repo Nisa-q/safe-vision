@@ -56,3 +56,32 @@ untrusted extraction target. Human/legal authenticity is external, not inferred 
 Real data staging/Drive verification and institutional/ethical approvals are absent:
 M1-WP02 remains PARTIAL. Future rights-approved remote CPU/cloud → verified scratch →
 private Drive transfer needs a separate prompt and user authorization.
+
+## Targeted remediation — Python 3.13 and existing-stage reads
+
+The Python3.14 runtime/distribution decision remains unchanged. The seven offline
+stdlib ingestion scripts (including their registry imports and smoke reporter) have
+per-file Ruff target py313. Parenthesized exception tuples must not be rewritten to
+Python3.14-only syntax. Grammar checks alone are not interpreter proof: the existing
+docs job selects actual Python3.13 AFTER its normal3.14 checks, then requires real
+compilation/synthetic repeat and index guard. Failure still fails required ci-gate;
+no new job, dependency, GPU or Drive credential. Core45d8bb5/CI51772060501 observed
+CPython3.13.18 and actual synthetic PASS. Local3.13 unavailable, not fabricated.
+
+Existing stage verification first inventories the ENTIRE tree with lstat, refusing
+symlinks/junctions and every non-regular/non-directory entry before any manifest/file
+content read. Check expected inventory, THEN manifest bytes and payload hashes.
+No rglob/is_file filtering that could silently omit FIFO/socket entries. POSIX tests
+create actual FIFOs; Windows tests simulate FIFO metadata without bypassing policies.
+Manifest link/junction tests assert read_bytes is not reached. Private single-writer
+and concurrent-mutation limits above remain; this is not a hostile-filesystem sandbox.
+
+A source-only CPU synthetic notebook is now explicitly allowlisted alongside the
+unchanged M0 notebook. Its full SOURCE_COMMIT pins45d8bb5fc122656cf5d8a6362baba501c469fa96;
+exact fetch/checkout mismatch or unavailable revision stops, never falls back to main.
+The script owns all smoke logic; notebook is a thin bootstrap, validated safe report
+display and browser JSON download. Report v1 contains only allowlisted source hashes,
+revision/dirty state, actual Python, fixed checks/counts/artifact hashes and false real
+data/Drive/training-ready flags; no raw filenames/paths/errors or device/user metadata.
+Public source fetching is not dataset/model retrieval. Actual Colab run remains
+NOT RUN until the user executes it; CI3.13 is not Colab/Drive evidence.

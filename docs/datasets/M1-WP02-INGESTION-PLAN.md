@@ -1,5 +1,10 @@
 # M1-WP02 — Kontrollü ingestion ve manuel inceleme planı
 
+Targeted readiness update: existing-stage type checks now precede every manifest
+read; actual Python3.13.18 CI smoke PASS. [CPU-only pinned notebook steps](M1-WP02-COLAB-SMOKE.md)
+and [review report](../reports/M1-WP02-REVIEW-REMEDIATION.md) supersede the earlier
+absence of a notebook/3.13 proof. Actual Colab/Drive and real ingestion remain NOT RUN.
+
 **PARTIAL.** Bu teslim yalnız çevrimdışı güvenlik altyapısı ve sentetik smoke'tur.
 Kullanıcı araştırma yönü7–12 yaş, sigara/CigDet ve fiziksel şiddet-kavga/UBI-Fights/VID
 olarak onaylıdır; danışman, nihai dataset/taxonomy, sağlayıcı/kurum ve etik kararları

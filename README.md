@@ -236,7 +236,7 @@ npm run build
 npm run verify:build
 ```
 
-The foundation currently has **161 backend tests and 2 extension tests**. The real-process
+The foundation currently has **176 backend tests and 2 extension tests**. The real-process
 privacy regression checks a synthetic failure's response, stdout/stderr, recovery and child
 cleanup. These are software checks, not AI accuracy or safety-efficacy measurements.
 

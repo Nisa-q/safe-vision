@@ -9,7 +9,10 @@ from pathlib import Path
 from typing import Any, cast
 
 ROOT = Path(__file__).resolve().parents[1]
-APPROVED = ("ml/notebooks/00_environment_check.ipynb",)
+APPROVED = (
+    "ml/notebooks/00_environment_check.ipynb",
+    "ml/notebooks/01_synthetic_ingestion_smoke.ipynb",
+)
 PATTERNS = {
     "credential pattern": (
         r"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[A-Z0-9]{16}|"

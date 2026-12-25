@@ -64,6 +64,7 @@ token*.json
 .ipynb_checkpoints/
 *.ipynb
 !/ml/notebooks/00_environment_check.ipynb
+!/ml/notebooks/01_synthetic_ingestion_smoke.ipynb
 ml/notebooks/outputs/
 ml/artifacts/
 training-runs/

@@ -97,3 +97,13 @@ packages, nvidia (status/driver_version/driver_cuda_max/devices name+VRAM), torc
 training_stack_approved=false). Unknown measurements are null; smoke is PASS/FAIL/NOT RUN
 with a fixed safe code and device. No usernames, hostnames, IPs, device UUIDs, file paths,
 Drive identifiers or environment-variable dumps belong in the report.
+
+## M1-WP02 offline ingestion compatibility evidence
+
+Runtime Python3.14.2 is unchanged. Seven shared stdlib ingestion/registry scripts use
+per-file Python3.13 formatter targets. Core45d8bb5 / [CI51772060501](https://github.com/Nisa-q/safe-vision/actions/runs/51772060501)
+actually selected CPython3.13.18, compiled the import graph and passed synthetic repeat
+smoke/index guard. Local3.13 unavailable; actual Colab smoke NOT RUN. This is separate
+from M0's frozen GPU evidence and does not approve a model/training stack or Drive.
+The output-free [CPU ingestion notebook](../ml/notebooks/01_synthetic_ingestion_smoke.ipynb)
+pins the tested core SHA; [user steps](datasets/M1-WP02-COLAB-SMOKE.md).

@@ -100,3 +100,12 @@ budgets, wrong SHA256, CRC/truncation and empty archives. Deterministic manifest
 idempotent repeat, changed/extra file detection, no overwrite and failure cleanup tested.
 Git index integration force-adds an ignored synthetic payload and must fail; unavailable
 index fails closed. No real media/network/Drive/GPU is required. [WP02 evidence](reports/M1-WP02.md).
+
+WP02 targeted regressions reject manifest symlink/junction and extra special files
+BEFORE manifest read. POSIX CI creates real FIFOs at manifest/root/payload locations;
+Windows uses controlled metadata fixtures (no native FIFO claim). Typed read traps
+prove no manifest read on rejection. Existing valid repeat/foreign-file/tamper checks
+remain. Full offline import graph parses with3.13 grammar AND is compiled/executed
+by actual CPython3.13 in required docs CI. Python3.14 backend tests remain separate.
+Safe report allowlist/extra private fields/exception omission, CPU-only pinned notebook,
+explicit notebook inventory and source-only privacy rules tested. [Remediation](reports/M1-WP02-REVIEW-REMEDIATION.md).

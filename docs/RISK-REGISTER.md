@@ -1,5 +1,11 @@
 # Risk register
 
+WP02 review mitigates two verified defects:3.14-only exception formatting in shared
+tools (per-file3.13 targets + actual interpreter CI) and existing-manifest read before
+full type inventory (lstat/no-follow before read, native POSIX FIFO regressions).
+Actual Colab/Drive compatibility/access, human rights/ethics and concurrent mutation
+risks remain OPEN. Runtime Python3.14 and M2 ownership are unchanged.
+
 WP02 safety preparation: parser attacks mitigated by bounded ZIP path/type/CRC/size
 checks, expected archive SHA256, private temporary extraction and immutable manifest
 verification. No claim of hostile-concurrent-writer/crash durability or full DLP.

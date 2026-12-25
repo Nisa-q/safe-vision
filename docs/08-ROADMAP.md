@@ -87,6 +87,11 @@ başlayabilir. Gerçek veri/Drive kanıtı olmadan WP02 de PARTIAL; WP03/M2/mode
 
 ## M1-WP02 kontrollü başlangıç
 
+Targeted review: Python3.13-compatible offline scripts and existing-stage metadata-before-read
+fixes implemented; actual3.13.18 CI smoke PASS. Pinned CPU notebook prepared, actual
+Colab/Drive still NOT RUN, WP02 PARTIAL, PR57 DRAFT/unmerged. [Evidence](reports/M1-WP02-REVIEW-REMEDIATION.md).
+M2 parallel workspace is separately managed; no M2 implementation is part of this task.
+
 PR49 squash main9af1cf3 ve gerçek main CI51767424798 beş iş SUCCESS sonrası issue5
 altında codex/m1-wp02-safe-ingestion açıldı. WP02 offline preflight/hash/safe ZIP/
 staging/manifest/Git guard/sentetik smoke uygulanmış; gerçek hak/Drive/ingestion

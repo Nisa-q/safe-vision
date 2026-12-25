@@ -1,5 +1,11 @@
 # Known limitations
 
+WP02 remediation has actual CPython3.13.18 CI syntax/synthetic evidence, but local3.13
+and actual Colab synthetic run are NOT RUN. Existing-stage special/link rejection
+now precedes manifest reads; concurrent filesystem mutation remains outside scope.
+Pinned source notebook is prepared, not executed Colab evidence. No Drive/real data
+permission, no full WP02 acceptance or merge. [Report](reports/M1-WP02-REVIEW-REMEDIATION.md).
+
 WP02 is PARTIAL: only offline preflight/safe ZIP/staging/index guard and generated
 smoke implemented. Real media/Drive/Colab ingestion not executed; no downloader,
 decoder, annotation audit, dedup/split or training-ready promotion. ZIP only, conservative
