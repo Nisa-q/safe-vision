@@ -56,7 +56,10 @@ M1-WP01 existing docs job additionally runs `python scripts/check_dataset_regist
 
 
 Registry docs job also checks --base-ref from event PR-base/main-before SHA with
-fetch-depth0 and persist-credentials=false. When main lacks registry, pinned reviewed
-9fab149 seed+canonical digest is used, never arbitrary PR-controlled baseline data.
+fetch-depth0 and persist-credentials=false. When main lacks registry, committed
+datasets/registry/history/reviewed-v1.json is checked against the pinned canonical
+digest; its source commit9fab149 need not exist after squash/branch deletion.
+Missing/malformed/altered seed fails, never skips history. A base with registry uses
+that Git snapshot. First main push uses event.before with the same durable seed.
 Only Git JSON is read; base code not executed. Manual dispatch compares current
 snapshot; no claim it audits earlier history. [Contract](../datasets/registry/README.md).

@@ -188,10 +188,12 @@ def validate_rights(record: dict[str, Any], document: dict[str, Any], path: str)
                 )
                 refs(entry["evidence"], nonempty=True, readable=True)
             if target is not None:
+                # Only pending conditions may be undated. Their date is unknown,
+                # not a lower bound invented for the later human decision.
+                prior_date = prior[target]["date"]
                 require(
                     entry["date"] is not None
-                    and prior[target]["date"] is not None
-                    and entry["date"] >= prior[target]["date"],
+                    and (prior_date is None or entry["date"] >= prior_date),
                     path,
                     "supersession needs chronological decision",
                 )

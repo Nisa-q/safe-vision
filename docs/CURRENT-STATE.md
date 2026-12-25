@@ -79,3 +79,20 @@ No change to historical M0 evidence. User methodology unchanged/unpublished.
 Remediation implementation `0d6fa0ba5039075665f52b42e23ba0cd8454434e`,
 [CI48747609602](https://github.com/Nisa-q/safe-vision/actions/runs/48747609602)
 5 jobs SUCCESS; trusted-base comparison gerçekten PASS. Final doc head checks PR49’da.
+
+## M1-WP01 limited final review remediation
+
+Başlangıç head9de874e remote PR49 ile doğrulandı. Null-date pending condition artık
+tarih uydurmadan append-only satisfied/revoked insan kararıyla supersede edilebilir;
+known-date chronology/reviewer/evidence/ethics gate'leri korunur. Bootstrap kalıcı
+digest-pinned v1 metadata dosyasından okunur; squash + deleted branch + clean clone
+regresyonu gerçek CLI ile PASS, eski feature object gerekli değil. Eksik baseline
+fail-closed. Yerel 112 backend (58 registry/history) +2 extension test PASS.
+[Final rapor](reports/M1-WP01-FINAL-REVIEW-REMEDIATION.md); exact latest-head CI PR49
+checks/teslimde doğrulanacak, önceki CI yeni değişikliklerin kanıtı sayılmaz.
+
+M1/M4/M7 için offline SAM annotation/instance segmentation, ayrı vs shared-backbone
+multitask ve incremental vs joint fine-tuning yalnız PROPOSED deney planlarıdır.
+17 gerçek adayın metadata/izinleri, karar özeti/provider taslakları değişmedi;
+hak/etik/yaş/kategori ve bağımsız manager kabulü PENDING, M1-WP01 PARTIAL.
+PR49 açık/unmerged, issue4 açık; M1-WP02/M2 veya eğitim başlatılmadı.

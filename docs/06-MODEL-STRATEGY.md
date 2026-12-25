@@ -39,3 +39,25 @@ Required metadata: model_id/version, task, architecture, upstream repo/commit/ch
 ## M0-WP03 compatibility incelemesi
 
 [Exact version/source matrix](ENVIRONMENT-COMPATIBILITY.md) metadata/doküman düzeyinde PyTorch/Torchvision/NumPy/OpenCV/ONNX/ORT/OpenVINO ve YOLOX/Ultralytics/MobileSAM/LaMa/ProPainter adaylarını inceler. Wheel bulunması model kabulü değildir; model/weight indirilmedi, final mimari seçilmedi. Legacy ortam, export/provider ve lisans riskleri actual task smoke ile sonraki paketlerde doğrulanacak.
+
+## Gelecek araştırma alternatifleri — PROPOSED, uygulanmadı
+
+Kullanıcıyla değerlendirilen aşağıdaki alternatifler kesin mimari/model kararı değildir.
+Yalnız yetkili M1/M4/M7 deney paketlerinde, veri/annotation/code/weight/derived-model
+hakları, etik ve kategori kararı sonrasında değerlendirilecek; bu WP01 eğitimi veya
+implementasyonu başlatmaz. Ayrıntılı giriş/kanıt kuyruğu:
+[verification queue](research/VERIFICATION-QUEUE.md#gelecek-m1m4m7-deney-kuyruğu--proposed).
+
+| Aşama | Araştırma alternatifi ve karşılaştırma | Ön koşul / beklenen kanıt |
+|---|---|---|
+| M1 annotation planı; M4 object deneyi | Offline SAM ile bbox→mask aday annotation üretimi + insan kalite kontrolü; runtime'da SAM çalıştırmayan hafif instance segmentation alternatifi | Bbox, mask ve türetilmiş annotation hakları ayrı; küçük nesne/kenar/örtüşme QC, provenance ve sürümlü annotation. Üretilen maskeler otomatik ground truth değildir; bağımsız insan maskeleriyle değerlendirme |
+| M4 object baseline; M7 temporal karşılaştırma | Ayrı object segmentation + temporal event detection baseline ile shared-backbone multi-task learning | Eşleştirilmiş/grouped split, frame/pixel ve zaman etiketleri, ortak değerlendirme protokolü. Önce ayrı baseline; paylaşımın kalite/maliyet ve negative transfer etkisini ölçmeden backbone kararı yok |
+| M1 etiket kapsam audit; M4/M7 fine-tuning deneyi | Incremental fine-tuning versus joint fine-tuning | Eski “negatifler” yeni sınıflar için bilinmeyen/etiketsiz olabilir: re-annotation bütçesi ve kapsam kontrolü; yanlış background etiketi üretme. Aynı grouped holdout üzerinde eski/yeni sınıf metrikleri ve catastrophic forgetting değerlendirmesi |
+
+Deney planında mask IoU/Dice, small-object recall/AP ve temporal coverage görev bazında
+raporlanacak; uygulanmayan metrik N/A gerekçesiyle ayrılacak. Aynı donanım, input,
+resolution/clip length, split ve bütçeyle latency P50/P95, FPS, CPU, peak RAM ve
+eğitim maliyeti (GPU türü/süre, run sayısı ve varsa gerçek ücret) karşılaştırılacak.
+Offline annotation/QC maliyeti ile runtime inference maliyeti ayrı kaydedilecek.
+Eski sınıf performans değişimi unutma ölçütüdür; aynı frozen holdout korunacak,
+test üzerinde tuning yapılmayacak. Hiçbir sayı henüz ölçülmedi; model/weight seçilmedi.

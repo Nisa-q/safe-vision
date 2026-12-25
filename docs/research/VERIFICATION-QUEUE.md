@@ -35,3 +35,21 @@ REQ izleri [01](../01-REQUIREMENTS.md), akademik yöntem [14](../14-RESEARCH-MET
 M0 formally CLOSED (PR42/main CI48737207029); [WP01 audit](../datasets/M1-WP01-AUDIT.md)
 rights/ethics/age kararlarını PENDING tutar. Actual sample/size/dedup/group/split
 kanıtları ayrı yetkili WP02/03 bekler; tablo tarihsel araştırma görevlerini korur.
+
+## Gelecek M1/M4/M7 deney kuyruğu — PROPOSED
+
+Bu kayıtlar kullanıcıyla değerlendirilen araştırma alternatifleridir; mimari kabul,
+veri/model indirme veya yeni WP başlatma yetkisi vermez. [Model stratejisi](../06-MODEL-STRATEGY.md)
+karşılaştırmaların gerekçesini tutar. Yaş/kategori kararı kullanıcı/danışman bekliyor.
+
+| ID / aşama | Soru | Giriş kapısı ve beklenen deney kanıtı |
+|---|---|---|
+| Q-MASK / M1 plan, M4 deney | Offline SAM bbox→mask + QC, runtime SAM gerektirmeyen instance segmentation için kullanılabilir mi? | Media/annotation/weight/derived annotation hakları; bağımsız insan maskeli kontrol subset'i; mask IoU/Dice, small-object recall/AP, annotation hata analizi, QC süresi ve eğitim maliyeti. Pseudo-mask'i bağımsız ground truth olarak kullanma |
+| Q-MULTITASK / M4 baseline, M7 karşılaştırma | Ayrı object segmentation + temporal event detection ile shared-backbone multi-task learning farkı? | Önce ayrı baseline, izinli pixel/frame/interval etiketleri ve grouped split. Object mask/small-object metrikleri + temporal coverage; task interference/negative transfer, latency P50/P95, FPS, CPU, peak RAM ve eğitim maliyeti |
+| Q-FINETUNE / M1 label audit, M4/M7 deney | Incremental fine-tuning mi joint fine-tuning mi; eski sınıflar unutuluyor mu? | Eski negatiflerin yeni sınıflar için re-annotation ihtiyacını ve bilinmeyen etiketleri audit et; hak/bütçe onayı; aynı frozen grouped holdout'ta eski/yeni sınıf skorları, catastrophic forgetting farkı, aynı kalite/runtime/maliyet metrikleri |
+
+Karşılaştırma koşulları (donanım, resolution/clip length, split, seed, run bütçesi)
+eşitlenir ve kaydedilir. Offline annotation/QC ile runtime maliyeti ayrılır;
+GPU türü/süre/run sayısı/varsa gerçek ücret raporlanır, ücretsiz kota garanti sayılmaz.
+Göreve uygulanmayan metrik N/A gerekçelidir. M1-WP01 metadata-only kalır; mevcut
+17 adayın izinleri PENDING/restricted, hiçbir deney/model implementasyonu başlamadı.

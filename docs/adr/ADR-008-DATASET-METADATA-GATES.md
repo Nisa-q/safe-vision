@@ -45,7 +45,7 @@ Durable tests allow future legitimate scoped grants instead of requiring reviewe
 
 Existing docs CI compares current data against event PR-base SHA/main-before, full Git
 history fetch, argv-only data reads. With no registry in current main, use exact reviewed
-9fab149 seed+canonical digest. Keep source entries/associations and decision/condition/
+reviewed v1 seed+canonical digest (durable file decision below). Keep source entries/associations and decision/condition/
 revision prefixes. Assessment changes require base-digest-linked notes; prior ethics/
 permission values stay in trusted Git. Manual dispatch is snapshot-only. This is bounded
 base-relative preservation, not a signed/tamper-proof complete history framework.
@@ -54,3 +54,23 @@ Alternatives: all-rights blanket gate is overrestrictive; unconstrained free-tex
 are unsafe. Chosen explicit scope table + conditions is small enough for current needs.
 No dependency/DB/provenance service added; schema migration and meaningful tests required.
 Independent manager acceptance remains pending, PR49 OPEN; no actual dataset permission.
+
+## Final review remediation — nullable pending dates and squash-safe seed
+
+An initial pending condition can be undated: null means no recorded decision date.
+Superseding entries must be dated, no later than checked_at and nondecreasing against
+any known prior date. Unknown prior date imposes no fabricated date; immutable prefix,
+same-operation coverage, human reviewer/readable evidence for satisfied/revoked and
+ethical approval requirements remain. Requiring dates on all existing pending entries
+was rejected: it would invent dates or require rewriting already accepted metadata.
+
+The old bootstrap Git object dependency is superseded by the committed metadata-only
+`datasets/registry/history/reviewed-v1.json`, canonically pinned to the SAME SHA256
+cc049f61fb372018fa7da2bc55b75e1ddcb057146c7f6fee927689f7242cbcf0. 9fab149 remains
+historical provenance only. PR base/main-before without registry reads this seed from
+the checkout and verifies integrity; a base with registry always uses that Git snapshot.
+Missing base/seed, malformed seed or changed digest fails. No special feature fetch,
+retained branch/tag, workflow privilege change or fail-open path. A single frozen
+legacy snapshot costs duplication but is simpler than permanent refs/services and
+survives squash/deletion/clean clone. Code/hash changes still need independent review;
+this is not a signed audit ledger or proof of legal authorization.

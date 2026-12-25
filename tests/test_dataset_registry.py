@@ -2,13 +2,17 @@
 
 import copy
 import json
+import shutil
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
 import pytest
 
 from scripts.check_dataset_registry import (
+    BOOTSTRAP_DIGEST,
+    BOOTSTRAP_PATH,
     DEFAULT,
     WEIGHTS,
     RegistryError,
@@ -548,11 +552,223 @@ def test_git_trusted_base_and_bootstrap_data_only(
     seeded = git("rev-parse", "HEAD")
     previous, selected = baseline_from_git(seeded, repo=tmp_path)
     assert previous == registry and selected == seeded
-    monkeypatch.setattr(checker, "BOOTSTRAP_REF", seeded)
+    seed = tmp_path / BOOTSTRAP_PATH
+    seed.parent.mkdir(parents=True)
+    seed.write_text(json.dumps(registry), encoding="utf-8")
     monkeypatch.setattr(checker, "BOOTSTRAP_DIGEST", fingerprint(registry))
     previous, selected = baseline_from_git(empty_base, repo=tmp_path)
-    assert previous == registry and selected == seeded
+    assert previous == registry and selected == BOOTSTRAP_PATH
+    seed.write_text("{}", encoding="utf-8")
+    with pytest.raises(RegistryError, match="identity mismatch"):
+        baseline_from_git(empty_base, repo=tmp_path)
+    seed.unlink()
+    with pytest.raises(FileNotFoundError):
+        baseline_from_git(empty_base, repo=tmp_path)
     with pytest.raises(RegistryError, match="full trusted"):
         baseline_from_git("HEAD;unsafe", repo=tmp_path)
     with pytest.raises(RegistryError, match="unavailable"):
         baseline_from_git("0" * 40, repo=tmp_path)
+
+
+def pending_condition() -> dict[str, Any]:
+    return {
+        "id": "synthetic-pending",
+        "status": "pending",
+        "reviewer": None,
+        "date": None,
+        "evidence": [],
+        "supersedes": None,
+        "operations": ["retrieval"],
+        "requirement": "Fictitious consent condition; no human decision yet.",
+    }
+
+
+@pytest.mark.parametrize("status", ["satisfied", "revoked"])
+def test_undated_pending_can_be_superseded_without_rewriting_history(
+    registry: dict[str, Any], status: str
+) -> None:
+    registry["records"][0]["rights"]["condition_checks"] = [pending_condition()]
+    validate_registry(registry)
+    current = copy.deepcopy(registry)
+    entry = current["records"][0]
+    check = {
+        **pending_condition(),
+        "id": "synthetic-human-decision",
+        "status": status,
+        "reviewer": "synthetic-reviewer",
+        "date": "2026-12-11",
+        "evidence": ["synthetic-doc"],
+        "supersedes": "synthetic-pending",
+    }
+    entry["rights"]["condition_checks"].append(check)
+    if status == "satisfied":
+        approve_fixture(current)
+        entry["rights"]["permissions"]["retrieval"] = "conditional"
+    revision(registry, current)
+    validate_transition(registry, current)
+    assert entry["rights"]["condition_checks"][0] == pending_condition()
+    if status == "satisfied":
+        assert approved_operations(entry) == SCOPES["private_cloud_pilot"]
+        entry["ethics"]["status"] = "pending"
+        with pytest.raises(RegistryError, match="ethical approval"):
+            validate_registry(current)
+    else:
+        assert approved_operations(entry) == set()
+        approve_fixture(current)
+        with pytest.raises(RegistryError, match="unfulfilled"):
+            validate_registry(current)
+
+
+@pytest.mark.parametrize("status", ["satisfied", "revoked"])
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("date", None),
+        ("date", "2026-12-12"),
+        ("reviewer", None),
+        ("evidence", []),
+        ("evidence", ["unrecognized-source"]),
+    ],
+)
+def test_undated_pending_successor_requires_valid_human_evidence(
+    registry: dict[str, Any], status: str, field: str, value: Any
+) -> None:
+    successor = {
+        **pending_condition(),
+        "id": "synthetic-successor",
+        "status": status,
+        "reviewer": "synthetic-reviewer",
+        "date": "2026-12-11",
+        "evidence": ["synthetic-doc"],
+        "supersedes": "synthetic-pending",
+    }
+    successor[field] = value
+    registry["records"][0]["rights"]["condition_checks"] = [pending_condition(), successor]
+    with pytest.raises(RegistryError):
+        validate_registry(registry)
+
+
+def test_condition_supersession_preserves_known_dates_and_operations(
+    registry: dict[str, Any],
+) -> None:
+    pending = pending_condition()
+    successor = {**pending, "id": "dated-pending", "supersedes": pending["id"]}
+    checks = [pending, successor]
+    registry["records"][0]["rights"]["condition_checks"] = checks
+    with pytest.raises(RegistryError, match="chronological"):
+        validate_registry(registry)
+    successor["date"] = "2026-12-11"
+    validate_registry(registry)
+    last = {**successor, "id": "last", "supersedes": successor["id"], "date": "2026-12-10"}
+    checks.append(last)
+    with pytest.raises(RegistryError, match="chronological"):
+        validate_registry(registry)
+    last["date"] = "2026-12-11"
+    last["operations"] = ["inspection"]
+    with pytest.raises(RegistryError, match="cannot drop operations"):
+        validate_registry(registry)
+
+
+def test_clean_clone_squash_deleted_branch_history_gate(tmp_path: Path) -> None:
+    """Exercise the actual CLI with no feature commits/refs available in the clone."""
+    origin = tmp_path / "origin"
+    origin.mkdir()
+
+    def git(*args: str, repo: Path = origin) -> str:
+        result = subprocess.run(
+            ["git", *args], cwd=repo, text=True, encoding="utf-8", capture_output=True, check=False
+        )
+        assert result.returncode == 0, result.stdout + result.stderr
+        return result.stdout.strip()
+
+    def commit(message: str) -> None:
+        git(
+            "-c",
+            "user.name=Synthetic",
+            "-c",
+            "user.email=synthetic@example.invalid",
+            "commit",
+            "--quiet",
+            "-m",
+            message,
+        )
+
+    git("init", "--quiet", "--initial-branch=main")
+    (origin / "note.txt").write_text("Synthetic Git lifecycle; metadata only.")
+    git("add", ".")
+    commit("base without registry")
+    base = git("rev-parse", "HEAD")
+    git("checkout", "--quiet", "-b", "feature")
+    root = DEFAULT.parents[2]
+    paths = [
+        "datasets/registry/candidates.json",
+        BOOTSTRAP_PATH,
+        "scripts/check_dataset_registry.py",
+        "scripts/dataset_rights.py",
+        "scripts/registry_validation.py",
+    ]
+    for name in paths:
+        destination = origin / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root / name, destination)
+    git("add", ".")
+    commit("feature registry and durable seed")
+    feature = git("rev-parse", "HEAD")
+    # PR CI before squash: trusted main base contains no registry.
+    previous, selected = baseline_from_git(base, repo=origin)
+    assert selected == BOOTSTRAP_PATH and fingerprint(previous) == BOOTSTRAP_DIGEST
+    validate_transition(previous, load_registry(origin / paths[0]))
+    git("checkout", "--quiet", "main")
+    git("merge", "--squash", "feature")
+    commit("squashed registry")
+    git("branch", "-D", "feature")
+    clone = tmp_path / "clean-clone"
+    git(
+        "clone",
+        "--quiet",
+        "--no-local",
+        "--single-branch",
+        "--branch",
+        "main",
+        str(origin),
+        str(clone),
+    )
+    for unavailable in (feature, "9fab1490ed07b454965afcbc07cca2f25ae32f5e"):
+        assert (
+            subprocess.run(
+                ["git", "cat-file", "-e", unavailable + "^{commit}"],
+                cwd=clone,
+                capture_output=True,
+                check=False,
+            ).returncode
+            != 0
+        )
+    assert "feature" not in git("branch", "-a", repo=clone)
+
+    def cli(ref: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [sys.executable, "scripts/check_dataset_registry.py", "--base-ref", ref],
+            cwd=clone,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+
+    # First main push uses pre-squash event.before; next pushes use the v2 Git snapshot.
+    for ref in (base, git("rev-parse", "HEAD", repo=clone)):
+        result = cli(ref)
+        assert result.returncode == 0, result.stdout + result.stderr
+        assert "Base-relative history PASS" in result.stdout
+    seed = clone / BOOTSTRAP_PATH
+    seed.write_text("{}", encoding="utf-8")
+    result = cli(base)
+    assert result.returncode == 1 and "identity mismatch" in result.stdout
+    seed.write_text('{"malformed":', encoding="utf-8")
+    result = cli(base)
+    assert result.returncode == 1 and "history PASS" not in result.stdout
+    assert not result.stderr
+    seed.unlink()
+    result = cli(base)
+    assert result.returncode == 1 and "history PASS" not in result.stdout
+    assert not result.stderr  # Safe CLI failure; no raw metadata/traceback.

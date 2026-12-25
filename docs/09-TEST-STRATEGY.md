@@ -76,5 +76,14 @@ History tests exercise source retention/associations, immutable decision/conditi
 revision prefixes, explicit supersession and base-digest notes. Temporary local Git
 repositories test trusted-base selection, absent-registry bootstrap and fail-closed
 missing refs, no network/media. Existing docs CI uses full history and event PR-base
-SHA, pinned reviewed9fab149 legacy seed when main lacks a registry. See [contract](../datasets/registry/README.md)
+SHA, digest-pinned durable reviewed-v1.json seed when main lacks a registry. See [contract](../datasets/registry/README.md)
 for manual-dispatch/base-relative limits; no complete audit-history claim.
+
+Final review regression scope: undated pending→dated satisfied/revoked retains the
+original condition; missing/future human dates, reviewer/evidence, operation changes,
+known-date regression and absent ethical approval fail. Temporary local Git repos run
+real squash + branch deletion + --no-local clean clone: feature commits must be absent,
+while the actual CLI passes for PR base/first-main-before and later v2 base. Missing or
+altered seed fails closed. No remote data/network/GPU is used by these tests.
+Local final review: 112 backend tests (58 registry/history), 2 extension tests PASS;
+commands/environment and limitations in [final review report](reports/M1-WP01-FINAL-REVIEW-REMEDIATION.md).

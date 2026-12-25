@@ -354,7 +354,7 @@ def load_registry(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_pairs)
 
 
-BOOTSTRAP_REF = "9fab1490ed07b454965afcbc07cca2f25ae32f5e"
+BOOTSTRAP_PATH = "datasets/registry/history/reviewed-v1.json"
 BOOTSTRAP_DIGEST = "cc049f61fb372018fa7da2bc55b75e1ddcb057146c7f6fee927689f7242cbcf0"
 REGISTRY_PATH = "datasets/registry/candidates.json"
 
@@ -465,13 +465,13 @@ def baseline_from_git(ref: str, repo: Path = ROOT) -> tuple[Any, str]:
         return result.stdout
 
     git("cat-file", "-e", ref + "^{commit}")
-    selected = ref
     if not git("ls-tree", "--name-only", ref, "--", REGISTRY_PATH).strip():
-        selected = BOOTSTRAP_REF
-    document = json.loads(git("show", selected + ":" + REGISTRY_PATH))
-    if selected == BOOTSTRAP_REF:
+        # Durable reviewed metadata, independent of deleted/squashed feature history.
+        # The pinned canonical digest still rejects any altered or substituted seed.
+        document = load_registry(repo / BOOTSTRAP_PATH)
         require(fingerprint(document) == BOOTSTRAP_DIGEST, "history", "bootstrap identity mismatch")
-    return document, selected
+        return document, BOOTSTRAP_PATH
+    return json.loads(git("show", ref + ":" + REGISTRY_PATH)), ref
 
 
 def main() -> int:

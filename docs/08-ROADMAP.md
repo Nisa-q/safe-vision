@@ -67,3 +67,9 @@ rights/ethics/age decisions pending, merge yok.
 M1-WP01 review remediation remains in PR49; no merge/full acceptance. Manager-proposed
 7–12/cigarette/physical-violence or fear alternative await user/advisor/rights/ethics
 review. Final category gate remains M1-WP04 after permitted audit; WP02/M2 not started.
+
+Limited final review: pending-date supersession and squash-safe digest-pinned v1 seed
+implemented/tested in same PR49; [evidence](reports/M1-WP01-FINAL-REVIEW-REMEDIATION.md).
+M1/M4/M7 research alternatives recorded in model strategy/verification queue only;
+no architecture selection or experiment execution. Package remains PARTIAL, manager
+acceptance and real rights/ethics/age/category decisions pending.

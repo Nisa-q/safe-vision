@@ -51,3 +51,6 @@ M1-WP01 review: [decision brief](datasets/M1-WP01-DECISION-BRIEF.md),
 [focused rights follow-up](datasets/M1-WP01-RIGHTS-FOLLOWUP.md),
 [unsent inquiries](datasets/PROVIDER-INQUIRY-DRAFTS.md),
 [remediation evidence](reports/M1-WP01-REVIEW-REMEDIATION.md).
+
+[Limited final review remediation](reports/M1-WP01-FINAL-REVIEW-REMEDIATION.md)
+records pending-date and squash-safe bootstrap regressions; prior reports remain historical.

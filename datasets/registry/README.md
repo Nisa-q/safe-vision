@@ -46,6 +46,14 @@ until explicitly resolved. Scopes outside active grants are not authorized, even
 source declares them permitted. WP01 still rejects all dataset lifecycle promotion.
 All actual decisions are empty; positive approval examples/tests are fictitious.
 
+Condition date contract: an initial pending check may have `date=null` (no recorded
+decision date). Every superseding entry needs a valid ISO date no later than
+`checked_at`; it must be at least the prior date when that date is known. A null
+prior date adds no invented lower bound. Satisfied/revoked entries still require
+human reviewer and readable evidence. Known dates cannot regress to null or an
+earlier date. Supersession retains operations and the immutable original entry;
+an unresolved/revoked active condition cannot authorize an operation.
+
 Publication of metrics is distinct from reproduction of media. Derived-model use and
 weight distribution do not follow automatically from permission to inspect/train. Private
 cloud storage is distinct from processing. Commercial/nonacademic purpose is outside
@@ -77,10 +85,15 @@ For main pushes it uses event.before; manual dispatch’s current SHA is a snaps
 not a retrospective audit. The SHA must be40 lowercase hex characters, and Git data is
 read with argv-only subprocess calls, never executed. Missing commits fail, not skip.
 
-PR49’s c5482ff base has no registry. Only for an absent base registry, use the reviewed
-v1 seed `9fab1490ed07b454965afcbc07cca2f25ae32f5e`, canonical JSON SHA256
+PR49’s c5482ff base has no registry. Only for an absent base registry, use the durable
+[reviewed v1 metadata seed](history/reviewed-v1.json), canonical JSON SHA256
 `cc049f61fb372018fa7da2bc55b75e1ddcb057146c7f6fee927689f7242cbcf0`.
-Unknown legacy snapshots fail. No duplicate full snapshot/framework is added.
+This exact historical metadata was reviewed at 9fab149; that commit is provenance,
+not a Git object dependency. The seed survives squash merge/feature branch deletion.
+Missing, malformed or digest-mismatched seed fails; no fallback to current data or
+skipping comparison. An unavailable trusted base SHA still fails. Once the base has
+a registry, its actual Git snapshot takes precedence; the seed cannot override it.
+One frozen legacy metadata copy is the only added snapshot; no archive/media is included.
 
 Against that base, existing dataset IDs/releases and source associations remain;
 source entries cannot be edited/deleted (append a superseding source). v2 decision,

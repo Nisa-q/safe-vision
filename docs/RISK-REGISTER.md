@@ -72,6 +72,14 @@ P1 blanket rights approval and temporary reviewer=None test invariant corrected:
 operation-specific gates, fulfilled license conditions and scoped human evidence;
 revoked/restricted grants cannot authorize. Rights/ethics/age still PENDING; no risk
 closed by schema alone. P2 base-relative history enforced in PR CI, with explicit
-9fab149 bootstrap while main lacks registry; omitted facts/workflow edits/human
+digest-pinned durable v1 bootstrap while main lacks registry; omitted facts/workflow edits/human
 identity and unmerged intermediate histories still require review. LIRIS EULA
 institutional/access/publication and per-film license risks documented separately.
+
+Final review: null-date pending transition bug corrected without inventing historical
+dates or relaxing human/ethical gates. Squash/deleted-feature bootstrap availability
+risk mitigated by committed hash-verified metadata seed, tested in a clean clone with
+no feature objects. Missing/corrupt seed or missing trusted base fails closed; code/hash
+changes and legal authenticity still require review. Research-only M1/M4/M7 proposals
+add annotation QC, re-annotation of old negatives, negative transfer/catastrophic
+forgetting and compute-budget risks; no model choice/training or new permission.

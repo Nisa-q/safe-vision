@@ -60,3 +60,12 @@ manager despite agent fetch failure. LIRIS unsigned collection EULA plus per-fil
 rights unresolved. History gate compares trusted base/seed, not every unmerged PR
 intermediate commit; authentication of legal/human claims remains external review.
 M0 external closure verified; main closure-preparation docs reconciled only in openPR49.
+
+Final review supersedes the feature-object dependency: fallback is now a committed
+digest-pinned v1 metadata seed. This survives squash/branch deletion; unavailable
+trusted bases, missing or corrupt seeds still fail rather than waive history.
+Null pending dates mean unknown decision date; later human decisions must be dated,
+and known prior dates remain chronological. This does not authenticate human claims.
+Offline SAM/instance segmentation, shared-backbone multi-task and incremental/joint
+fine-tuning are only M1/M4/M7 research alternatives. No mask quality, forgetting,
+latency/FPS/CPU/RAM or training-cost results exist yet; no model is approved.
