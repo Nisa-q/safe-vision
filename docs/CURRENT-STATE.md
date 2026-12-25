@@ -6,7 +6,7 @@ M0 **FORMALLY CLOSED** 2026-12-11; all three work packages ACCEPTED/MERGED.
 |---|---|---|
 | M0-WP01/02 + privacy | COMPLETE / ACCEPTED / MERGED | #1/#2 closed; PR35 merged |
 | M0-WP03 | COMPLETE / ACCEPTED / MERGED | #3 closed; PR42 merged |
-| M1-WP01 | PARTIAL; registry/research/taxonomy implemented, rights/ethics/age decisions pending | #4 open; PR49 open; feat/m1-dataset-registry |
+| M1-WP01 | PARTIAL; technical scope ACCEPTED; user research preferences approved; advisor/rights/ethics pending | #4 open; PR49 controlled squash merge authorized after fresh CI |
 
 PR42 main `c5482ff3eda340e0de26f33ec0c4c9e44a5e8e8d`, main CI48737207029 SUCCESS.
 M0 milestone CLOSED at2026-12-11T07:34:42Z; [formal proof](reports/M0-CLOSURE.md).
@@ -96,3 +96,18 @@ multitask ve incremental vs joint fine-tuning yalnız PROPOSED deney planlarıd�
 17 gerçek adayın metadata/izinleri, karar özeti/provider taslakları değişmedi;
 hak/etik/yaş/kategori ve bağımsız manager kabulü PENDING, M1-WP01 PARTIAL.
 PR49 açık/unmerged, issue4 açık; M1-WP02/M2 veya eğitim başlatılmadı.
+
+## Güncel manager kabulü ve kullanıcı kararları (önceki pending önerileri supersede eder)
+
+Manager dfd1d93554c1b7f1cdaf21f71ab5e2cf0ebe20e8 ve CI51766106068'i bağımsız
+inceleyerek son tarih geçişleri/squash-safe bootstrap dahil teknik kapsamı ACCEPTED
+olarak bildirdi. Kullanıcı7–12 yaş, sigara ve fiziksel şiddet/kavga araştırma yönünü;
+CigDet birincil nesne, UBI-Fights/VID olay adaylarını onayladı. Bunlar dataset kullanım,
+etik, danışman veya nihai taxonomy onayı değildir.17 adayda gerçek grant yok.
+[Karar ayrımı](datasets/M1-WP01-DECISION-BRIEF.md).
+
+Bu commit yalnız kabul/karar kayıtlarını günceller; teknik implementasyon değişmez.
+PR49 için tüm kontroller ve yeni head CI sonrası squash merge yetkili; main CI PASS
+olmadan WP02 başlamaz. Issue4 ve M1 milestone açık, WP01 PARTIAL kalır. Issue5 için
+ayrı branch'te yalnız sentetik/offline ingestion hazırlığı bağımsız olarak yetkili;
+gerçek retrieval/Drive erişimi/mesaj/eğitim veya WP03/M2/model yetkisi yoktur.

@@ -1,21 +1,24 @@
 # M1-WP01 — Kullanıcı/danışman karar özeti
 
-2026-12-11. **Bunlar proje yöneticisi önerileridir; alınmış kullanıcı kararları değil.**
-M1-WP01 PARTIAL, PR49 açık. Aşağıdaki tüm seçim ve izin kararları PENDING.
+**Güncel kullanıcı kararı:** araştırma yaş grubu7–12, ilk nesne sigara, ilk olay
+fiziksel şiddet/kavga. CigDet birincil nesne adayı; UBI-Fights ve VID olay adayları.
+Bu tercihler kullanıcı tarafından onaylandı; nihai dataset/taxonomy, akademik danışman,
+sağlayıcı hakları veya etik onayı değildir. Danışman ve sağlayıcı/kurum kararları PENDING.
+M1-WP01 teknik kapsamı bağımsız manager tarafından ACCEPTED; bütünsel paket PARTIAL.
 Şu anda dataset/annotation payload indirme/görme, Drive, satın alma veya eğitim yok.
 
-## Önerilen sınırlı başlangıç
+## Kullanıcının onayladığı araştırma yönü ve bekleyen kapılar
 
 | Öneri | Teknik avantaj | Sınır / ek kanıt | Karar sahibi |
 |---|---|---|---|
-| Araştırma yaş aralığı7–12 | Tek araştırma profili politika değerlendirmesini daraltır | Resmî klinik uygunluk veya RTÜK eşlemesi değil; yaş/bağlam kriterleri açıkça yazılmalı | Kullanıcı + akademik danışman |
-| İlk nesne: cigarette detection | CigDet v1 küçük, localization bbox etiketi var | Negative/consent/source hakları açık; person-smoking etiketi cigarette box değil; REMOVE için gerçek maske gerekir | Kullanıcı/danışman kategori; sağlayıcı haklar |
-| İlk sahne: physical violence | UBI frame labels; VID canlandırılmış alternatif | İzin/consent/secondary processing ve gerçek event sınırları doğrulanmalı; spor/şakalaşma zor negatif | Kullanıcı/danışman scope; sağlayıcı/kurum izin |
-| Alternatif: frightening-scene localization | LIRIS2018 begin/end fear annotation | Subjektif/yaşa bağlı affect; koleksiyon EULA + her film lisansı; cloud/model hakkı açık | Kullanıcı/danışman tercih; kurum yetkilisi ve sağlayıcı |
+| Kullanıcı ONAYLI: araştırma yaş aralığı7–12 | Tek araştırma profili politika değerlendirmesini daraltır | Danışman/yaş-bağlam kriterleri PENDING; klinik uygunluk veya RTÜK eşlemesi değil | Kullanıcı tercihi kaydedildi; danışman değerlendirmesi bekliyor |
+| Kullanıcı ONAYLI: ilk nesne sigara; CigDet birincil aday | Localization bbox etiketli aday | Nihai dataset, negatif/consent/source hakları PENDING; person-smoking etiketi cigarette box değil; REMOVE için maske gerekir | Kullanıcı yönü kaydedildi; danışman ve sağlayıcı hakları bekliyor |
+| Kullanıcı ONAYLI: ilk olay fiziksel şiddet/kavga; UBI-Fights ve VID aday | UBI frame labels; VID canlandırılmış alternatif | Nihai dataset, izin/consent/secondary processing ve event sınırları PENDING; spor/şakalaşma zor negatif | Kullanıcı yönü kaydedildi; danışman ve sağlayıcı/kurum onayı bekliyor |
+| Tarihsel alternatif: frightening-scene localization | LIRIS2018 begin/end fear annotation | Seçilen ilk olay değil; ileride kapsam kararı olmadan eklenmez; EULA/per-film hakları açık | Yeni kullanıcı/danışman kararı gerekir |
 | Nötr/sentetik teknik baseline | Pipeline testinde hassas medya gerektirmez | Harm detection başarısı veya psikolojik etki kanıtı değil | Mevcut test kapsamı; yeni media ayrıca izinli |
 
-İlk scene için violence **veya** fear seçeneği değerlendirilsin; iki ayrı büyük görev
-kendiliğinden scope’a eklenmesin. Nihai kategori kararı **M1-WP04**, izinli veri
+İlk olay araştırma yönü fiziksel şiddet/kavga olarak seçildi; fear ek görev değildir.
+Nihai dataset/taxonomy ve akademik kapsam kararı **M1-WP04**, izinli veri
 incelemesinden sonra. Şimdiki seçim yalnız pilot araştırma yönüdür, canonical class
 ID, detector/model ailesi veya koruma politikası onayı değildir.
 
@@ -48,8 +51,8 @@ human grant oluşturulmadı. WP01’de izin kaydı olsa bile data lifecycle iler
 
 ## Kullanıcının Yapması Gereken Manuel İşlemler
 
-- Bu özeti danışmanla değerlendirip yaş/nesne/sahne önerilerine cevap verin; otomatik
-kabul veya varsayılan onay yok. Kararlar PENDING kalabilir.
+- Onayladığınız yaş/nesne/olay yönünü danışmanla değerlendirin; kullanıcı tercihi
+yeniden onay beklemiyor. Akademik kapsam, nihai taxonomy, hak ve etik kapıları PENDING.
 - Gerekli görülürse [sağlayıcı taslaklarını](PROVIDER-INQUIRY-DRAFTS.md) kişi/kurum ve
 amaç açısından gözden geçirin. Bunlar gönderilmedi; göndermek için ayrı talimat gerekir.
 - Kurumun etik/izin ve imza yetkisini netleştirin. Şimdilik indirme, account/mount,

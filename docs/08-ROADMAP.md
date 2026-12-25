@@ -73,3 +73,13 @@ implemented/tested in same PR49; [evidence](reports/M1-WP01-FINAL-REVIEW-REMEDIA
 M1/M4/M7 research alternatives recorded in model strategy/verification queue only;
 no architecture selection or experiment execution. Package remains PARTIAL, manager
 acceptance and real rights/ethics/age/category decisions pending.
+
+## Güncel kullanıcı/manager kararı
+
+M1-WP01 teknik kapsamı (dfd1d935, CI51766106068) bağımsız manager tarafından ACCEPTED.
+Bütünsel WP01 PARTIAL; issue4 ve M1 milestone açık kalacak. Kullanıcı araştırma yönü
+7–12 yaş, sigara (CigDet birincil aday), fiziksel şiddet/kavga (UBI-Fights/VID aday)
+olarak ONAYLI. Danışman, nihai dataset/taxonomy ve sağlayıcı/etik izinler PENDING.
+PR49 squash merge yalnız güncel head CI PASS sonrası; gerçek main CI PASS olursa
+issue5/M1-WP02 ayrı branch'te yalnız offline/sentetik güvenli ingestion hazırlığı
+başlayabilir. Gerçek veri/Drive kanıtı olmadan WP02 de PARTIAL; WP03/M2/model başlamaz.
