@@ -3,6 +3,7 @@
 import copy
 import hashlib
 import json
+import os
 import stat
 import struct
 import subprocess
@@ -436,3 +437,70 @@ def test_index_guard_unavailable_fails_closed(monkeypatch: pytest.MonkeyPatch) -
 
     monkeypatch.setattr(check_data_git.subprocess, "run", unavailable)
     assert check_data_git.main() == 1
+
+
+@pytest.mark.parametrize("location", ["manifest.json", "payload/extra-fifo", "extra-fifo"])
+def test_existing_special_file_rejected_before_any_manifest_read(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, location: str
+) -> None:
+    root = tmp_path / "stage"
+    first = synthetic_smoke(root)
+    destination = root / first["archive_sha256"]
+    manifest = destination / "manifest.json"
+    bad = destination / location
+    if bad.exists():
+        bad.unlink()
+    mkfifo = getattr(os, "mkfifo", None)
+    if callable(mkfifo):
+        mkfifo(bad)  # Actual FIFO regression on POSIX CI; never open it.
+    else:
+        bad.touch()
+        original_lstat = Path.lstat
+
+        def lstat(path: Path) -> os.stat_result:
+            if path == bad:
+                return os.stat_result((stat.S_IFIFO | 0o600, 0, 0, 1, 0, 0, 0, 0, 0, 0))
+            return original_lstat(path)
+
+        monkeypatch.setattr(Path, "lstat", lstat)
+    original_read = Path.read_bytes
+
+    def read_bytes(path: Path) -> bytes:
+        assert path != manifest, "Manifest must not be read before the full inventory is safe."
+        return original_read(path)
+
+    monkeypatch.setattr(Path, "read_bytes", read_bytes)
+    with pytest.raises(IngestionError, match="special file"):
+        synthetic_smoke(root)
+    assert not list(root.glob(".pending-*"))
+
+
+@pytest.mark.parametrize("link_kind", ["symlink", "junction"])
+def test_manifest_link_rejected_without_read(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, link_kind: str
+) -> None:
+    root = tmp_path / "stage"
+    first = synthetic_smoke(root)
+    manifest = root / first["archive_sha256"] / "manifest.json"
+    if link_kind == "symlink" and os.name != "nt":
+        outside = tmp_path / "outside.txt"
+        outside.write_text("SYNTHETIC_PRIVATE_SENTINEL")
+        manifest.unlink()
+        manifest.symlink_to(outside)
+    else:
+        attribute = "is_symlink" if link_kind == "symlink" else "is_junction"
+        original_check = getattr(Path, attribute)
+
+        def linked(path: Path) -> bool:
+            return path == manifest or original_check(path)
+
+        monkeypatch.setattr(Path, attribute, linked)
+    original_read = Path.read_bytes
+
+    def read_bytes(path: Path) -> bytes:
+        assert path != manifest, "Do not follow or read linked manifests."
+        return original_read(path)
+
+    monkeypatch.setattr(Path, "read_bytes", read_bytes)
+    with pytest.raises(IngestionError, match="Symlink/junction"):
+        synthetic_smoke(root)

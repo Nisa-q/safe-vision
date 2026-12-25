@@ -34,6 +34,13 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.ruff.per-file-target-version]
 "scripts/environment_check.py" = "py311"
 "scripts/check_notebooks.py" = "py311"
+"scripts/ingestion.py" = "py313"
+"scripts/ingest_dataset.py" = "py313"
+"scripts/check_data_git.py" = "py313"
+"scripts/check_dataset_registry.py" = "py313"
+"scripts/dataset_rights.py" = "py313"
+"scripts/registry_validation.py" = "py313"
+"scripts/ingestion_smoke_check.py" = "py313"
 "ml/notebooks/*.ipynb" = "py311"
 
 [tool.pyright]

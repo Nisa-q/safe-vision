@@ -170,24 +170,40 @@ def _json_bytes(value: Any) -> bytes:
 
 def _verify_existing(destination: Path, expected: dict[str, Any]) -> None:
     _no_links(destination)
-    require(destination.is_dir(), "Staging destination collision.")
+    require(stat.S_ISDIR(destination.lstat().st_mode), "Staging destination collision.")
+    # Inventory metadata without following links or opening any file. Even an
+    # unrelated FIFO/socket must be rejected before the manifest is read.
+    pending = [destination]
+    files: list[str] = []
+    count = 0
+    while pending:
+        directory = pending.pop()
+        for path in directory.iterdir():
+            count += 1
+            require(
+                count <= expected["limits"]["members"] * 201 + 2,
+                "Existing stage inventory exceeds budget.",
+            )
+            _no_links(path)
+            mode = path.lstat().st_mode
+            require(
+                stat.S_ISDIR(mode) or stat.S_ISREG(mode),
+                "Existing stage special file is forbidden.",
+            )
+            if stat.S_ISDIR(mode):
+                pending.append(path)
+            else:
+                files.append(path.relative_to(destination).as_posix())
+    require(
+        sorted(files)
+        == sorted(["manifest.json", *("payload/" + f["path"] for f in expected["files"])]),
+        "Unexpected files in existing stage.",
+    )
     require(
         (destination / "manifest.json").read_bytes() == _json_bytes(expected),
         "Existing manifest differs; refusing overwrite.",
     )
     data = destination / "payload"
-    all_files = sorted(
-        p.relative_to(destination).as_posix() for p in destination.rglob("*") if p.is_file()
-    )
-    require(
-        all_files
-        == sorted(["manifest.json", *("payload/" + f["path"] for f in expected["files"])]),
-        "Unexpected files in existing stage.",
-    )
-    actual = sorted(p.relative_to(data).as_posix() for p in data.rglob("*") if p.is_file())
-    require(actual == [f["path"] for f in expected["files"]], "Existing stage file list differs.")
-    for path in destination.rglob("*"):
-        _no_links(path)
     for entry in expected["files"]:
         path = data / entry["path"]
         require(path.stat().st_size == entry["bytes"], "Existing stage size mismatch.")
@@ -292,7 +308,7 @@ def stage_dataset(
         )
     except IngestionError:
         raise
-    except OSError, ValueError, RuntimeError, EOFError, zipfile.BadZipFile:
+    except (OSError, ValueError, RuntimeError, EOFError, zipfile.BadZipFile):
         raise IngestionError("Staging failed; raw input and paths omitted.") from None
 
 

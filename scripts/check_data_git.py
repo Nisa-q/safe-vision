@@ -57,7 +57,7 @@ def main() -> int:
         if result.returncode:
             raise ValueError("Unavailable index")
         paths = result.stdout.decode("utf-8", errors="strict").split("\0")
-    except OSError, subprocess.SubprocessError, ValueError:
+    except (OSError, subprocess.SubprocessError, ValueError):
         print("Git index unavailable; payload guard failed closed.")
         return 1
     count = sum(prohibited(path) for path in paths if path)
