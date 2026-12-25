@@ -1,5 +1,13 @@
 # Known limitations
 
+WP02 is PARTIAL: only offline preflight/safe ZIP/staging/index guard and generated
+smoke implemented. Real media/Drive/Colab ingestion not executed; no downloader,
+decoder, annotation audit, dedup/split or training-ready promotion. ZIP only, conservative
+portable names and small prototype limits; private single-writer scratch required.
+Git guard is path/extension based, not full content DLP. [Detailed limits](adr/ADR-009-OFFLINE-INGESTION.md).
+WP01 technical acceptance/PR49 merge and main CI PASS do not close its rights/ethics/
+advisor gates; user research preferences approved, final dataset/taxonomy still pending.
+
 3 Aralık 2026 — health-only runtime ve durum popup’ı var; AI model veya filtreleme yok.
 
 - Browser access to third-party/DRM content, raw source concealment and future frame availability unverified. Not all sites supported; live skip impossible without future data.

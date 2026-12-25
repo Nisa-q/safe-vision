@@ -1,5 +1,13 @@
 # Risk register
 
+WP02 safety preparation: parser attacks mitigated by bounded ZIP path/type/CRC/size
+checks, expected archive SHA256, private temporary extraction and immutable manifest
+verification. No claim of hostile-concurrent-writer/crash durability or full DLP.
+Actual rights/ethics/consent, source grouping/label quality, quota and Drive proof remain
+OPEN; no risk closes because a synthetic smoke passed. Owner developer for parser/index
+tests; user/provider/institution/advisor for external decisions. TAR/RAR/7z, real Colab
+execution, media decode/annotation audit and transfer remain unsupported/NOT RUN.
+
 Open risks as of 3 Dec 2026. Probability/impact qualitative initial estimates; evidence updates each WP. Owner `developer` = user/authorized agent; `advisor` = academic approval; `manager` = planning/review. No risk declared closed without evidence.
 
 | ID | Risk | Likelihood / impact | Mitigation and fallback | Gate / owner |

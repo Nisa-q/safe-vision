@@ -1,4 +1,4 @@
-# CURRENT STATE — 2026-12-11
+# CURRENT STATE
 
 M0 **FORMALLY CLOSED** 2026-12-11; all three work packages ACCEPTED/MERGED.
 
@@ -6,11 +6,33 @@ M0 **FORMALLY CLOSED** 2026-12-11; all three work packages ACCEPTED/MERGED.
 |---|---|---|
 | M0-WP01/02 + privacy | COMPLETE / ACCEPTED / MERGED | #1/#2 closed; PR35 merged |
 | M0-WP03 | COMPLETE / ACCEPTED / MERGED | #3 closed; PR42 merged |
-| M1-WP01 | PARTIAL; technical scope ACCEPTED; user research preferences approved; advisor/rights/ethics pending | #4 open; PR49 controlled squash merge authorized after fresh CI |
+| M1-WP01 | PARTIAL; technical scope ACCEPTED/MERGED; user research preferences approved; advisor/rights/ethics pending | #4 OPEN; PR49 squash MERGED |
+| M1-WP02 | PARTIAL; independently authorized offline/synthetic preparation implemented; real rights/Drive/staging evidence absent | #5 OPEN; codex/m1-wp02-safe-ingestion; PR/CI in delivery |
 
 PR42 main `c5482ff3eda340e0de26f33ec0c4c9e44a5e8e8d`, main CI48737207029 SUCCESS.
 M0 milestone CLOSED at2026-12-11T07:34:42Z; [formal proof](reports/M0-CLOSURE.md).
-M1-WP02/M2/train not started. User untracked methodology preserved/unpublished.
+M1-WP02 limited offline preparation started only after successful main CI. M1-WP03/M2/model/train
+not started. User untracked methodology preserved/unpublished.
+
+## Güncel merge ve kontrollü WP02 kanıtı
+
+PR49 son karar head01828aaf56ee4e2d5fe6663fa19cbb83881d9a83 için
+[CI51767142495](https://github.com/Nisa-q/safe-vision/actions/runs/51767142495)5/5 SUCCESS
+sonrası squash merge yapıldı: main9af1cf371b9d404e3dd08e93588e8d09deb5066e.
+[Gerçek main push CI51767424798](https://github.com/Nisa-q/safe-vision/actions/runs/51767424798)
+5/5 SUCCESS; ilk main push'ta kalıcı v1 seed history PASS logu doğrulandı.
+Ruleset/squash-only değişmedi; issue4 ve M1 milestone OPEN. M0 CLOSED reconciliation
+artık main'de; önceki aşağıdaki preparation/openPR kayıtları tarihseldir.
+
+WP02 issue5 için ayrı codex branch'te offline scoped preflight, SHA256, bounded safe ZIP,
+atomik/content-addressed staging+manifest, Git index payload guard ve self-generated
+sentetik smoke var. Gerçek CLI yalnız preflight/synthetic-smoke sunar.17 adayda
+gerçek grant yok; registry/karar özeti/provider taslakları değiştirilmedi.
+[Plan ve manuel adımlar](datasets/M1-WP02-INGESTION-PLAN.md), [ADR009](adr/ADR-009-OFFLINE-INGESTION.md),
+[teslim](reports/M1-WP02.md). DVC deferred; yeni dependency yok. No download/Drive/OAuth/
+mesaj/satın alma/eğitim. WP02 PARTIAL, bağımsız teslim kabulü ve gerçek dış kapılar bekliyor.
+
+Aşağıdaki eski durumlar tarihsel ilerleme kaydıdır; güncel durum yukarıdaki tablo ve kanıttır.
 
 
 Foundation [PR #35](https://github.com/Nisa-q/safe-vision/pull/35) squash merge:

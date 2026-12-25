@@ -57,6 +57,7 @@ held-out evaluation and treatment of negative results.
 | Locked tooling, lint/type/tests, CI gate | Implemented and tested | Linux/Windows backend, extension and documentation CI |
 | Colab readiness and ML compatibility | Preflight CLI, sanitized notebook and source-based matrix implemented | Actual Colab Torch CPU/CUDA smoke PASS on T4 (2026-12-11); M0 accepted and formally closed |
 | Dataset candidate registry | Implemented metadata/rights/taxonomy validation | [M1-WP01 PARTIAL](docs/reports/M1-WP01.md); no dataset downloaded or rights approved |
+| Offline ingestion preparation | Scoped preflight, bounded ZIP/hash/staging, generated smoke and Git payload guard | [M1-WP02 PARTIAL](docs/reports/M1-WP02.md); real data/Drive access not performed |
 | Browser capture and protected playback | Planned feasibility work | M2, followed by M9 integration |
 | Detection, segmentation and tracking | Planned research | Data/rights audit and model evaluation first |
 | Inpainting and scene intervention | Planned/experimental | Quality, timing, safety and licensing gates |
@@ -235,7 +236,7 @@ npm run build
 npm run verify:build
 ```
 
-The foundation currently has **112 backend tests and 2 extension tests**. The real-process
+The foundation currently has **161 backend tests and 2 extension tests**. The real-process
 privacy regression checks a synthetic failure's response, stdout/stderr, recovery and child
 cleanup. These are software checks, not AI accuracy or safety-efficacy measurements.
 
@@ -252,7 +253,7 @@ publishing and Chrome Web Store distribution are not implemented or authorized b
 
 | Milestone | Research/engineering focus |
 |---|---|
-| M0 | Foundation merged; Colab readiness implementation, actual GPU proof and closure review pending |
+| M0 | Formally CLOSED; foundation and Colab readiness accepted/merged with actual GPU proof |
 | M1–M2 | Data rights/taxonomy and browser video feasibility |
 | M3–M5 | Neutral baseline, detection training, segmentation and tracking |
 | M6–M8 | Inpainting, scene intelligence and adaptive intervention policy |

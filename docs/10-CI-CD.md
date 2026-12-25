@@ -63,3 +63,9 @@ Missing/malformed/altered seed fails, never skips history. A base with registry 
 that Git snapshot. First main push uses event.before with the same durable seed.
 Only Git JSON is read; base code not executed. Manual dispatch compares current
 snapshot; no claim it audits earlier history. [Contract](../datasets/registry/README.md).
+
+WP02 adds `python scripts/check_data_git.py` to the same docs job: reject indexed
+payload roots/extensions, including force-added ignored files. No new workflow,
+secret, network/data/Drive/GPU or permission requirement. Synthetic archive/ingestion
+tests run within the existing backend pytest matrix. Guard limitations and real-data
+authorization boundaries: [ADR009](adr/ADR-009-OFFLINE-INGESTION.md).

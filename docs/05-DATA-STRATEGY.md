@@ -2,7 +2,7 @@
 
 ## Ön koşullar
 
-Hiçbir dataset henüz indirilmiş, denetlenmiş veya onaylanmış değildir. [Aday kataloğu](datasets/CANDIDATE-CATALOG.md) araştırma kuyruğu; sigara/çıplaklık önceden seçilmez. Önce zarar/yaş/bağlam [taksonomisi](research/CONTENT-TAXONOMY.md), sonra teknik işleme ve veri uygunluğu. Etik/lisans hard gate; erişim başarısı tek başına izin değildir. Hassas, yaşı belirsiz, izinsiz görüntüler, çocukların cinsel istismarına ilişkin hiçbir veri kullanılmaz, indirilmez, paylaşılmaz. Etik açıdan uygun ve doğrulanmış yetişkin kaynağı bile danışman ve saklama/işleme izni olmadan hassas veri hattına girmez. Tercih izinli canlandırma ve nötr/sentetik fixture. Kısıtlı veri için başvuru gerekiyorsa kullanıcı/danışman onayı; korumaları aşma yok.
+Hiçbir dataset henüz indirilmiş, denetlenmiş veya onaylanmış değildir. [Aday kataloğu](datasets/CANDIDATE-CATALOG.md) araştırma kuyruğu; kullanıcı sigara ve fiziksel şiddet/kavga araştırma yönünü seçti, nihai dataset/taxonomy ve danışman/hak/etik kapıları açık. Önce zarar/yaş/bağlam [taksonomisi](research/CONTENT-TAXONOMY.md), sonra teknik işleme ve veri uygunluğu. Etik/lisans hard gate; erişim başarısı tek başına izin değildir. Hassas, yaşı belirsiz, izinsiz görüntüler, çocukların cinsel istismarına ilişkin hiçbir veri kullanılmaz, indirilmez, paylaşılmaz. Etik açıdan uygun ve doğrulanmış yetişkin kaynağı bile danışman ve saklama/işleme izni olmadan hassas veri hattına girmez. Tercih izinli canlandırma ve nötr/sentetik fixture. Kısıtlı veri için başvuru gerekiyorsa kullanıcı/danışman onayı; korumaları aşma yok.
 
 ## Storage ve versioning
 
@@ -67,3 +67,12 @@ or unfulfilled conditions always block their own operations. Human scoped ethics
 purpose/reviewer/date/evidence and limitations required; no actual approval granted.
 WP01 still cannot download/validate/freeze/promote data. Source/decision history is
 base-relative with explicit supersession/revision notes, not an independent full ledger.
+
+
+## M1-WP02 uygulanmış offline sınır
+
+[Kontrollü plan ve manuel adımlar](datasets/M1-WP02-INGESTION-PLAN.md),
+[ADR009](adr/ADR-009-OFFLINE-INGESTION.md) ve [rapor](reports/M1-WP02.md):
+stdlib scoped preflight, SHA256/bounded ZIP, staging manifest ve Git payload guard
+uygulanmış; DVC deferred. Gerçek download/Drive/annotation audit/canonical/split
+yok, WP02 PARTIAL. Yukarıdaki storage/lifecycle tam akışı halen ileri plan.

@@ -76,6 +76,7 @@ jobs:
       - run: python scripts/check_docs.py
       - run: python scripts/check_notebooks.py
       - run: python scripts/check_dataset_registry.py
+      - run: python scripts/check_data_git.py
       - name: Compare registry with trusted base
         env:
           REGISTRY_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}

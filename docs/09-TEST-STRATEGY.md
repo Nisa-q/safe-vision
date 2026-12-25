@@ -87,3 +87,16 @@ while the actual CLI passes for PR base/first-main-before and later v2 base. Mis
 altered seed fails closed. No remote data/network/GPU is used by these tests.
 Local final review: 112 backend tests (58 registry/history), 2 extension tests PASS;
 commands/environment and limitations in [final review report](reports/M1-WP01-FINAL-REVIEW-REMEDIATION.md).
+
+## M1-WP02 offline safety regressions
+
+Registry preflight before payload I/O, separate execution authorization, conservative
+cloud-operation scope and outside-Git real staging are tested with fictitious grants.
+All actual candidates remain governed by their real active permissions; no temporary
+all-reviewers-null test invariant. Generated ZIP fixtures exercise traversal/absolute/
+Windows paths, symlinks/special/reparse files, duplicates/case aliases, file-directory
+collisions, encryption, unsupported compression, archive/member/total/count/ratio
+budgets, wrong SHA256, CRC/truncation and empty archives. Deterministic manifests,
+idempotent repeat, changed/extra file detection, no overwrite and failure cleanup tested.
+Git index integration force-adds an ignored synthetic payload and must fail; unavailable
+index fails closed. No real media/network/Drive/GPU is required. [WP02 evidence](reports/M1-WP02.md).
