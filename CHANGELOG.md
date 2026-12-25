@@ -5,6 +5,8 @@ Keep a Changelog ve SemVer esas alınır; anlamlı değişiklikler burada, her c
 ## [Unreleased]
 
 ### Added
+- M1-WP01: metadata-only dataset registry, stdlib rights/lifecycle/history validation and synthetic tests in existing CI; primary-source audit, provisional taxonomy/shortlists and remote-only ingestion direction. Human rights/ethics/age decisions remain pending.
+- Standalone project AGENTS rules separated from optional private local methodology; before/after responsibility map, no publication of user file.
 - M0-WP03: stdlib environment preflight, conditional tiny Torch CPU/CUDA smoke, sanitized pinned-source Colab notebook and notebook privacy/output validation in existing CI.
 - Official-source compatibility matrix, runtime/training isolation ADR, research verification queue and M0 closure candidate.
 - 2026-12-11: actual free Colab T4 CPU/CUDA tensor smoke PASS, sanitized JSON evidence; no dependency install, paid service or Drive mount. WP03 evidence complete; manager/M0 acceptance pending.
@@ -17,10 +19,14 @@ Keep a Changelog ve SemVer esas alınır; anlamlı değişiklikler burada, her c
 - Ajan çalışma/raporlama sözleşmesi ve dokümantasyon şablonları.
 
 ### Changed
+- M1-WP01 technical implementation independently accepted; user research preferences recorded as7–12, cigarette/CigDet and physical violence/fighting with UBI-Fights/VID candidates. Advisor, final dataset/taxonomy, rights and ethics decisions remain pending; package PARTIAL. Controlled PR49 squash merge/main CI and synthetic-only WP02 preparation authorized separately.
+- 2026-12-11: M0 accepted and formally closed after protected PR42 squash merge and successful main CI; issue3/milestone closure verified. Historical evidence preserved.
 - Comprehensive English repository introduction with explicitly planned architecture, capability states, research context and verified startup commands.
 - Project manager acceptance of M0-WP01/WP02 and privacy remediation recorded separately from pending foundation merge and M0 closure.
 
 ### Fixed
+- M1-WP01 final review: append-only human supersession of undated pending conditions; durable digest-pinned reviewed v1 metadata seed survives squash/deleted-branch clean clones, with fail-closed regression coverage. Future M1/M4/M7 model/annotation/fine-tuning comparisons documented as proposals only; no dataset permissions or execution granted.
+- M1-WP01 review: scope-specific rights/conditions/revocation instead of all-six blanket approval; durable approval fixtures and trusted-base source/decision-history CI. Focused provider follow-up and PENDING decision brief; no data access or approval granted.
 - M0-WP02 review P1: sanitized 500 yanıtına karşın Uvicorn exception traceback’inin stderr’e hassas ayrıntı yazması; default runtime log sink sanitization ve gerçek süreç privacy/recovery regresyonu.
 - Paket uygulaması, proje yöneticisi kabulü ve merge durumlarının ayrılması; #2 remediation review için yeniden open. [Odaklı rapor](docs/reports/M0-WP02-REVIEW-REMEDIATION.md).
 

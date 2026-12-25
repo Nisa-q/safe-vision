@@ -40,3 +40,32 @@ bulmaz. ML matrix metadata/doküman seviyesidir, actual candidate install değil
 Python3.13, önerilen araştırma baseline3.12’den farklıdır; training_stack_approved=false.
 Inspection-only profile değişken Colab preinstalled ortamını lock etmez.
 M0 formal closure ve WP03 PR merge final review bekler. [Rapor](reports/M0-WP03.md).
+
+## M1-WP01 sınırları — 2026-12-11
+
+Registry17 aday metadata düzeyinde; hiçbir usable/unique/size/quality/file access
+ölçülmedi, candidate approval yok. Scores annotation/practicality null, total null;
+shortlist final sınıf/rank değil. Source code/dataset/annotation/weights/model hakları
+ayrı. Danışman/user rights/ethics/yaş kararı PENDING, bu nedenle paket PARTIAL.
+M0 artık [formally closed](reports/M0-CLOSURE.md); manual Chrome NOT RUN/non-blocking
+ve source/institution rights açık. M1-WP02/Drive/ingest uygulanmadı.
+
+
+## Review remediation limits
+
+Scoped approval is future-record consistency, not user authorization to execute this
+WP01. All actual grants remain empty, lifecycle unchanged. Provider-page reading is
+not payload verification; VID terms remain unavailable to this tool, UBI read by
+manager despite agent fetch failure. LIRIS unsigned collection EULA plus per-film
+rights unresolved. History gate compares trusted base/seed, not every unmerged PR
+intermediate commit; authentication of legal/human claims remains external review.
+M0 external closure verified; main closure-preparation docs reconciled only in openPR49.
+
+Final review supersedes the feature-object dependency: fallback is now a committed
+digest-pinned v1 metadata seed. This survives squash/branch deletion; unavailable
+trusted bases, missing or corrupt seeds still fail rather than waive history.
+Null pending dates mean unknown decision date; later human decisions must be dated,
+and known prior dates remain chronological. This does not authenticate human claims.
+Offline SAM/instance segmentation, shared-backbone multi-task and incremental/joint
+fine-tuning are only M1/M4/M7 research alternatives. No mask quality, forgetting,
+latency/FPS/CPU/RAM or training-cost results exist yet; no model is approved.

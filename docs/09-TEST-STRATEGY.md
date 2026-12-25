@@ -62,3 +62,28 @@ yeni workflow ve tarayıcı otomasyon framework’ü eklenmedi.
 ## M0-WP03 test sınırı
 
 Environment/schema/missing optional package ve fake NVIDIA/Torch API testleri deterministiktir; fake GPU PASS actual GPU kanıtı değildir. Gerçek yerel stdlib CPU smoke ayrı raporlanır, actual Colab GPU NOT RUN ise açık kalır. Notebook validator temiz kaynak, outputs/count/attachment/metadata/credential/path/embedded-content negatifleri ve Git ignore sınırlarını test eder. Shared script grammar py311 AST ile kontrol edilir; bu gerçek3.11/3.12 execution yerine geçmez. [Rapor](reports/M0-WP03.md).
+
+
+## M1-WP01 scoped-rights/history regressions
+
+Synthetic metadata tests permit valid limited grants with optional redistribution
+prohibited, but reject missing required retrieval/cloud rights, unfulfilled conditions,
+missing human evidence/purpose/ethical scope and attempted readiness. Superseded
+restricted/revoked grants no longer authorize anything. Committed-data tests assert
+scope consistency/lifecycle, not reviewer=None for all time.
+
+History tests exercise source retention/associations, immutable decision/condition/
+revision prefixes, explicit supersession and base-digest notes. Temporary local Git
+repositories test trusted-base selection, absent-registry bootstrap and fail-closed
+missing refs, no network/media. Existing docs CI uses full history and event PR-base
+SHA, digest-pinned durable reviewed-v1.json seed when main lacks a registry. See [contract](../datasets/registry/README.md)
+for manual-dispatch/base-relative limits; no complete audit-history claim.
+
+Final review regression scope: undated pending→dated satisfied/revoked retains the
+original condition; missing/future human dates, reviewer/evidence, operation changes,
+known-date regression and absent ethical approval fail. Temporary local Git repos run
+real squash + branch deletion + --no-local clean clone: feature commits must be absent,
+while the actual CLI passes for PR base/first-main-before and later v2 base. Missing or
+altered seed fails closed. No remote data/network/GPU is used by these tests.
+Local final review: 112 backend tests (58 registry/history), 2 extension tests PASS;
+commands/environment and limitations in [final review report](reports/M1-WP01-FINAL-REVIEW-REMEDIATION.md).

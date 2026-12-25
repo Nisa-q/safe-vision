@@ -48,3 +48,19 @@ Bu bağlantılar önceki sohbet araştırmalarından derlenmiştir. Bu belge haz
 - https://addons.mozilla.org/tr/firefox/addon/censr/ ; https://addons.mozilla.org/en-US/firefox/addon/deniedpixels/
 
 Dataset kaynakları [katalog](../datasets/CANDIDATE-CATALOG.md). Raporlarda checked_at, source_type (paper/code/product claim), exact version and verification evidence yazın. Yeni çıkan çalışma adaylarını (özellikle 2026) doğrulanmadan tezde gerçek kabul etmeyin.
+
+## M1-WP01 doğrulanan kaynaklar — 2026-12-11
+
+Önceki kuyruk toplu olarak doğrulanmış değildir. Yeni [audit](../datasets/M1-WP01-AUDIT.md)
+ve [registry sources](../../datasets/registry/candidates.json) her kullanılan primary
+kaynağın adı, yayın tarihi (bilinmiyorsa null), URL, checked_at ve erişim sonucunu içerir.
+Mahi vd.2024 VID (DOI10.1016/j.dib.2024.110875); Ahmed vd.2023 MOB
+(arXiv2305.15551) /2024 MMOB; Edstedt vd.2021 VidHarm (arXiv2106.08323);
+Kuznetsova vd. OpenImages V4 (arXiv1811.00982); Lin vd.2014 COCO
+(arXiv1405.0312); Pont-Tuset vd.2017 DAVIS original paper; Cheng vd. RWF2000
+(ICPR DOI10.1109/ICPR48806.2021.9412502) resmî README citation; Wu vd.ECCV2020
+XD-Violence resmî project page kullanıldı. Makale/repo/terms lisansları birbirinin
+media haklarını tamamlamaz. Sayılar provider-reported, sample/file inspection yok.
+UBI official indexed page okunabildi fakat direct fetch başarısız; VID repository DOI
+ve MetaHarm/AVA direct fetch başarısızlığı actual dataset erişimsizliği kanıtı değil,
+bu araçla erişim doğrulanamadığını gösterir. Mirror/özel link denemesi yapılmadı.

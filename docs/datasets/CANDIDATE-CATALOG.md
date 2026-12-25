@@ -1,5 +1,16 @@
 # Aday dataset ve hazır model kataloğu
 
+## Güncel M1-WP01 denetimi — 2026-12-11
+
+[17 aday/37 kaynak gözlemiyle metadata denetimi (önceki27 +10 takip), hak tablosu ve koşullu kısa liste](M1-WP01-AUDIT.md),
+[machine-readable registry](../../datasets/registry/candidates.json) ve
+[şema/validator kullanımı](../../datasets/registry/README.md) güncel normatif kayıttır.
+Hiçbir aday download/validated/training-ready değildir; hak/etik kararları açık.
+Aşağıdaki katalog eski araştırma kuyruğunu korur. Aşağıdaki eski sayılar/license
+beyanları, güncel audit satırı veya açık deferred kararı olmadan doğrulanmış sayılmaz.
+
+## Önceki araştırma kuyruğu (tarihsel, onaysız)
+
 Durum: **REGISTERED / doğrulama bekliyor**. Sayılar önceki araştırmada kaynakların bildirdiği miktarlar; unique, kullanılabilir veya güncel erişim sayısı değildir. `CC` beyanları bağımsız hak doğrulaması değil. Linkler ve lisanslar M1'de yeniden denetlenmeli. Güvenilirliği kanıtlanmamış kaynak veya hassas kategori otomatik indirilmez.
 
 ## A. Nesne ve bölge

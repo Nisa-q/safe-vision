@@ -14,11 +14,13 @@ Published count vs actual files, unique, positives/negatives by class, corrupt/m
 
 | Criterion | Weight | Score 0–5 / evidence |
 |---|---:|---|
-| quality/diversity | 25 | TBD |
-| annotations | 25 | TBD |
-| access | 15 | TBD |
-| purpose | 15 | TBD |
-| hardware | 10 | TBD |
-| label cost | 10 | TBD |
+| annotation quality | 30 | null until evidence |
+| project/domain suitability | 30 | null until evidence |
+| diversity | 20 | null until evidence |
+| quantity | 10 | null until evidence |
+| access/storage practicality | 10 | null until evidence |
+
+[Anchors and current audit](M1-WP01-AUDIT.md); unknown remains null and total is
+null if any component unknown. Rights and ethics independent hard gates, never weights.
 
 Total /100, rights/ethics pass separate. Approved use (train/val/test only), constraints, rejected reasons, remaining work, owner/date. Training-ready only if frozen manifest and real audit evidence. Source citation and checked_at. Link issue/WP and safe report.
