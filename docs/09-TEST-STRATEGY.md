@@ -1,5 +1,28 @@
 # 09 — Test stratejisi ve kalite kapıları
 
+## CigDet activation regression coverage
+
+Actual recorded owner/manager scope PASS is tested without real data I/O. General
+ethics rules retain negative tests; another dataset/version/scope, missing/distorted
+role evidence, incomplete controls, revoked/prohibited permissions and concrete
+mandatory barriers fail. Other16 records unchanged, external ethics remains pending/
+UNDETERMINED. Actual metadata/annotation class mapping tests prevent class0 assumption.
+DAG tests cover successful/failed reruns, all descendants, setup-before-import reset
+and early cell failures. Existing preparation regressions retained. Real Colab/widgets
+not run; actual3.13 required CI remains own-fixture plus metadata-only preflight.
+
+
+## CigDet inspection tests
+
+35 existing new pilot tests preserved: own PNG decoder/YOLO quality, missing/empty/
+invalid labels, duplicate/leakage flags, preview integrity, separate review events,
+registry-gate-before-I/O, official source/size/checksum/redirect rejection and bounded
+streaming. Five notebook contracts add pinned source, privacy/12-stage source,
+failed-gate skip behavior, verified raw reuse and explicit inventory tracking. No real CigDet fixture,
+OAuth/Drive/network payload or fabricated human approval in public CI. Actual3.13
+own-image decoder smoke supplements3.14 tests; real Colab/widget/real-data NOT RUN.
+
+
 Güncel entegrasyon:247 backend/33 extension regression suite; runtime kaynakları
 accepted da62203 ile aynı. Loaded-MV3 popup smoke kullanıcı/manager kanıtıyla PASS;
 ajan rerun değildir. [Kabul kaydı](reports/M2-WP01-ACCEPTANCE-INTEGRATION.md).

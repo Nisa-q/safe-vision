@@ -26,6 +26,18 @@ SCOPES = {
     "derived_model_distribution": {"derived_model_use", "derived_model_distribution"},
     "raw_media_redistribution": {"raw_media_redistribution"},
 }
+CIGDET_REVIEW_BASIS = "cigdet-private-inspection-v1"
+CIGDET_CONTROLS = {
+    "remote_cpu_only",
+    "private_personal_drive",
+    "no_reidentification",
+    "no_training",
+    "no_publication",
+    "no_shared_outputs",
+    "stop_concrete_external_barrier",
+    "minimize_identifiable_content",
+    "pilot_only_retention",
+}
 DIMENSIONS = set[str]().union(*SCOPES.values())
 LEGACY_DIMENSIONS = {
     "download",
@@ -129,7 +141,83 @@ def validate_rights(record: dict[str, Any], document: dict[str, Any], path: str)
                 if condition
                 else {"purpose", "scopes", "limitations", "conditions_reviewed"}
             )
+            project_basis = not condition and ("review_basis" in entry or "project_review" in entry)
+            if project_basis:
+                extra |= {"review_basis", "project_review"}
             fields(entry, common | extra, path)
+            if project_basis:
+                require(entry["review_basis"] == CIGDET_REVIEW_BASIS, path, "unknown review basis")
+                require(
+                    record["id"] == "cigdet-v1"
+                    and record["version"] == "1"
+                    and entry["scopes"] == ["private_cloud_pilot"],
+                    path,
+                    "project review is only CigDet v1 private inspection",
+                )
+                require(
+                    rights["layers"]["media"] == "CC-BY-4.0"
+                    and rights["layers"]["annotation"] == "CC-BY-4.0",
+                    path,
+                    "project review requires the verified declared license",
+                )
+                project = entry["project_review"]
+                fields(
+                    project,
+                    {
+                        "institution_status",
+                        "owner_authority",
+                        "manager_authority",
+                        "assessment",
+                        "controls",
+                        "mandatory_blocks",
+                    },
+                    path,
+                )
+                require(
+                    project["institution_status"] == "UNDETERMINED",
+                    path,
+                    "internal review cannot manufacture external ethics status",
+                )
+                for key in ("owner_authority", "manager_authority", "assessment"):
+                    text(project[key], path)
+                    refs([project[key]], nonempty=True, readable=True)
+                    require(
+                        sources[project[key]]["kind"] == "decision_record",
+                        path,
+                        "license/docs cannot substitute an owner/manager assessment decision",
+                    )
+                    require(project[key] in entry["evidence"], path, "review evidence omitted")
+                require(
+                    len(
+                        {
+                            project["owner_authority"],
+                            project["manager_authority"],
+                            project["assessment"],
+                        }
+                    )
+                    == 3,
+                    path,
+                    "review roles need distinct records",
+                )
+                strings(project["controls"], path)
+                require(
+                    set(project["controls"]) == CIGDET_CONTROLS,
+                    path,
+                    "inspection controls cannot be removed or expanded",
+                )
+                strings(project["mandatory_blocks"], path, nonempty=False)
+                require(
+                    set(project["mandatory_blocks"]) <= DIMENSIONS, path, "unknown blocker scope"
+                )
+                require(
+                    any(
+                        sources[key]["url"] == "https://data.mendeley.com/datasets/6hyrr8typ7/1"
+                        and sources[key]["result"] == "read"
+                        for key in entry["evidence"]
+                    ),
+                    path,
+                    "missing official CigDet license observation",
+                )
             text(entry["id"], path)
             require(entry["id"] not in prior, path, "duplicate decision/condition ID")
             target = entry["supersedes"]
@@ -236,11 +324,23 @@ def validate_rights(record: dict[str, Any], document: dict[str, Any], path: str)
         if entry["status"] != "approved":
             continue
         require(entry["conditions_reviewed"], path, "license conditions not reviewed")
-        require(
-            ethics["status"] == "approved" and operations <= set(ethics["operations"]),
-            path,
-            "required operation lacks ethical approval",
-        )
+        if entry.get("review_basis") == CIGDET_REVIEW_BASIS:
+            require(
+                ethics["status"] == "pending",
+                path,
+                "external decision needs its own ordinary reviewed scope",
+            )
+            require(
+                not set(entry["project_review"]["mandatory_blocks"]) & operations,
+                path,
+                "concrete required external barrier blocks the operation",
+            )
+        else:
+            require(
+                ethics["status"] == "approved" and operations <= set(ethics["operations"]),
+                path,
+                "required operation lacks ethical approval",
+            )
         for operation in operations:
             permission = rights["permissions"][operation]
             require(

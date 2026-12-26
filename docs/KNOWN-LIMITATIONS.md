@@ -1,5 +1,24 @@
 # Known limitations
 
+## CigDet activation limits
+
+Manager risk-review activates only the four recorded inspection operations; it is
+not institution approval or confirmation of all person/asset/cloud legal rights.
+Actual Colab/payload/viewer still NOT RUN. Class-name metadata formats are a strict
+safe subset; absent/conflicting mapping gives null cigarette count. Source module
+cache mismatch requires session restart. No detector identifies privacy-sensitive
+content automatically; concrete concerns stop further relevant processing.
+
+
+## Real CigDet inspection not yet executed
+
+CPU notebook/tools are prepared; real image counts/instances/quality, Drive, Colab
+and interactive widget operation NOT RUN. Reported557/446/111 remain publisher claims.
+Internal scoped gate still stops, external institution requirement undetermined.
+Unknown archive/API layout fails closed. Preview max2048px; near hash/partial audit
+is not full annotation validation. No masks/models/training or readiness promotion.
+
+
 Güncel kabul: M2-WP01 COMPLETE/ACCEPTED ve kullanıcı/manager loaded-MV3 popup smoke
 PASS; önceki NOT RUN kayıtları tarihseldir. Ajan yeni popup testi koşmadı.
 M1-WP03 synthetic subset ACCEPTED/MERGED; full PARTIAL ve gerçek gate'ler açık.

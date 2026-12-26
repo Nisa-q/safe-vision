@@ -1,5 +1,23 @@
 # Changelog
 
+## CigDet manager review and inspection activation
+
+- Recorded real narrow owner/manager risk-review evidence for CigDet v1; general
+  gates and16 other candidates unchanged, external institution status UNDETERMINED.
+- Verified class metadata+annotation ID mapping; unconfirmed cigarette counts stay null.
+- Notebook dependent-state invalidation on reruns/setup failures, updated pinned source.
+- No real payload/Drive/model/training execution; full M1-WP02/03 remains PARTIAL.
+
+
+## M1 CigDet private inspection preparation
+
+- Gated remote-only CPU Colab notebook, automatic private Drive layout, image/YOLO
+  quality/dedup triage and private annotation viewer/review events; no real data run.
+- Preserve35 pilot tests; add notebook contracts and explicit source-only inventory.
+- Pillow13 decoder dev lock/3.13 CI; owner authority/license/institution applicability
+  separated, scope policy proposal pending; no actual rights/ethics grant.
+
+
 ## M1-WP03 synthetic preparation
 
 - Version1 synthetic canonical YOLO bbox conversion, coverage/negative rules, exact

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "work_package": "M1-WP02/03 CigDet activation",
+  "status": "PARTIAL",
+  "accepted_preparation_head": "09c4d57c65c60906b4d30b5aa85a1cea740deb26",
+  "implementation_source_commit": "9e72505d6a3a8f027f2d056ceebcac8140f0bf19",
+  "scope_preflight": "PASS",
+  "registry_sha256": "d59aa7b0109b01ed54c128f066ef07b37da78eaba9d59c41dc1c3818d825d0f0",
+  "approved_operations": [
+    "cloud_processing",
+    "cloud_storage",
+    "inspection",
+    "retrieval"
+  ],
+  "review_basis": "cigdet-private-inspection-v1",
+  "institution_ethics": "UNDETERMINED",
+  "legacy_external_ethics": "pending",
+  "capstone_institution": "Karabuk University Software Engineering",
+  "tubitak2209a": "application_prepared_award_unconfirmed",
+  "cloud_account": "personal_google",
+  "actual_colab": "NOT RUN",
+  "actual_drive": "NOT RUN",
+  "real_data_accessed": false,
+  "training_ready": false,
+  "real_class_mapping": "NOT RUN",
+  "local_tests": {
+    "python": "3.14.2",
+    "backend_passed": 322,
+    "extension_passed": 33
+  },
+  "canonical_schema": 1,
+  "inspection_summary_schema": 2,
+  "registry_schema": 2
+}

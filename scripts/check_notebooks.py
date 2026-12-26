@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 APPROVED = (
     "ml/notebooks/00_environment_check.ipynb",
     "ml/notebooks/01_synthetic_ingestion_smoke.ipynb",
+    "ml/notebooks/02_cigdet_inspection_pilot.ipynb",
 )
 PATTERNS = {
     "credential pattern": (

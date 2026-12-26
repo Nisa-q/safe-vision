@@ -1,5 +1,25 @@
 # CURRENT STATE — 2026-12-26
 
+## Current CigDet inspection activation
+
+Manager accepted PR60/09c4d57/CI52014427432 technical preparation and the narrow internal
+risk-review policy. Recorded four CigDet v1 private operations;16 other candidates
+unchanged. Institution ethics UNDETERMINED, legacy external ethics record pending;
+no institutional approval/exemption. [Activation report](reports/M1-CIGDET-ACTIVATION.md),
+[actual authority](datasets/CIGDET-INSPECTION-AUTHORIZATION.md),
+[institution/privacy assessment](datasets/CIGDET-INSTITUTION-PRIVACY-ASSESSMENT.md).
+
+KBÜ Software Engineering capstone,2209-A application prepared/award unconfirmed,
+personal Google account. Private cloud is not anonymity or an assumed compliant
+cross-border basis; concrete external barriers stop the relevant operation.
+Notebook pinned source9e72505d6a3a8f027f2d056ceebcac8140f0bf19; class metadata+annotation
+ID validation required for a cigarette count, otherwise null. Reruns invalidate all
+dependent results, including setup/import failure. [Current user steps](datasets/CIGDET-COLAB-INSPECTION.md).
+Actual Colab/Drive/data inspection NOT RUN; full WP02/03 PARTIAL, training_ready=false.
+PR60 remains DRAFT/unmerged. No M2 worktree/branch operation or next package.
+
+## Historical project progress below
+
 ## Güncel kabul ve entegrasyon
 
 M2-WP01 **COMPLETE / ACCEPTED**: manager accepted da62203 ve CI51967179070;

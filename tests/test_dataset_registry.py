@@ -140,7 +140,17 @@ def test_committed_registry_contract() -> None:
     assert all(entry["lifecycle"]["training_ready"] is False for entry in data["records"])
     for entry in data["records"]:
         approved = approved_operations(entry)
-        assert approved <= set(entry["ethics"]["operations"])
+        project = [
+            d
+            for d in entry["rights"]["decisions"]
+            if d.get("review_basis") == "cigdet-private-inspection-v1" and d["status"] == "approved"
+        ]
+        if project:
+            assert entry["id"] == "cigdet-v1" and approved == SCOPES["private_cloud_pilot"]
+            assert entry["ethics"]["status"] == "pending"
+            assert project[-1]["project_review"]["institution_status"] == "UNDETERMINED"
+        else:
+            assert approved <= set(entry["ethics"]["operations"])
         assert bool(approved) == (entry["rights"]["status"] == "limited_approval")
 
 

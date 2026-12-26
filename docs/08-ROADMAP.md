@@ -1,5 +1,23 @@
 # 08 — Master roadmap
 
+## CigDet manager activation (same issues5/6)
+
+Internal limited risk-review policy accepted and recorded; only CigDet v1 private
+inspection operations activate. External institution ethics UNDETERMINED; no
+training/publication/model scope. Class mapping evidence and notebook rerun invalidation
+added. [Activation](reports/M1-CIGDET-ACTIVATION.md); real Colab/Drive/data NOT RUN,
+WP02/03 PARTIAL, training_ready=false. Prior proposal-pending text below is historical.
+
+
+## Current M1 real inspection preparation
+
+M1-WP02/03 limited CigDet inspection preparation continues existing issues5/6;
+no new synthetic package/M1-WP04. [Pilot](reports/M1-CIGDET-INSPECTION-PILOT.md)
+PARTIAL: owner scope authorized, CC BY4 confirmed; internal gate policy proposal
+pending, institutional requirement not established, actual Colab/Drive/data NOT RUN.
+Accepted synthetic subset remains ACCEPTED/MERGED, real training_ready=false.
+
+
 ## Kabul/entegrasyon — 2026-12-26
 
 M2-WP01 COMPLETE/ACCEPTED; native capture ve kullanıcı/manager loaded-MV3 smoke PASS.

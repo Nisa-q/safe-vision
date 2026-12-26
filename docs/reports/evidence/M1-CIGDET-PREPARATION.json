@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "work_package": "M1-WP02/03 CigDet inspection pilot preparation",
+  "status": "PARTIAL",
+  "real_colab": "NOT RUN",
+  "real_drive": "NOT RUN",
+  "real_dataset_inspection": "NOT RUN",
+  "real_data_accessed": false,
+  "training_ready": false,
+  "manual_review_complete": false,
+  "observed_dataset_statistics": null,
+  "inspection_implementation_commit": "cbeb0fa893f31d363e9a6dbef85af2d55a29f4d5",
+  "source_access": {
+    "official_metadata_http_status": 403,
+    "payload_requested": false,
+    "normal_manual_official_record_supported": true,
+    "automatic_bypass": false
+  },
+  "rights": {
+    "declared_license": "CC-BY-4.0",
+    "owner_limited_private_execution_authorized": true,
+    "external_ethics_document_provided": false,
+    "external_requirement": "UNDETERMINED",
+    "project_gate": "PENDING",
+    "scope_policy_proposal": "PROPOSED_NOT_APPLIED"
+  },
+  "local_checks": {
+    "python": "3.14.2",
+    "pillow": "13.0.0",
+    "backend_tests_passed": 287,
+    "pilot_tests_preserved": 35,
+    "notebook_contract_tests_passed": 5,
+    "extension_tests_passed": 33,
+    "new_decoder_smoke": "own_fixture_PASS_not_real_data"
+  }
+}
