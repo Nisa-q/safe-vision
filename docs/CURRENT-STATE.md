@@ -1,4 +1,63 @@
-# CURRENT STATE
+# CURRENT STATE — 2026-12-26
+
+## Güncel kabul ve entegrasyon
+
+M2-WP01 **COMPLETE / ACCEPTED**: manager accepted da62203 ve CI51967179070;
+native kontrollü/lifecycle/CORS/CC0 online PASS. Kullanıcı-loaded MV3 popup smoke
+manager tarafından PASS doğrulandı; ajan rerun değildir, kişisel görüntü yayımlanmadı.
+[Kabul/entegrasyon kaydı](reports/M2-WP01-ACCEPTANCE-INTEGRATION.md).
+PR58 için yalnız main uzlaştırma/belge/ADR değişiklikleri ve başarılı son CI
+sonrasında korumalı squash merge yetkili. M2 milestone OPEN; WP02 ancak merge ve
+yeni main push CI PASS sonrasında ayrı branch'te başlayabilir; WP03 yetkili değil.
+
+Main54d2b81 (PR59) ve CI51968946428 SUCCESS doğrulandı. M1-WP03 synthetic technical
+subset ACCEPTED/MERGED; full WP03 PARTIAL/training_ready=false; M1 gerçek hak/etik/
+advisor/Drive/veri gate'leri açık. M1 ADR-010 korunur, M2 HTML5 ADR'si ADR-011'e
+taşındı. Aşağıdaki eski PARTIAL/NOT RUN/draft durumları tarihsel snapshot'lardır.
+
+## M2-WP01 targeted review — güncel teslim
+
+Genel WP01 **PARTIAL** kalır. Manager önceki head6e3a9fb kontrollü capture
+kanıtını bağımsız doğruladı. CORS probe artık beklenmeyen kareyi hemen FAIL yapar;
+decoded veri sonrası red eksikliği de FAIL, gerçekten decoded kare yoksa NOT RUN.
+13 yeni regresyon ile33 extension testi; main uzlaştırması sonrası176 backend
+testi PASS. Native Chrome'da kontrollü/lifecycle, gerçek CORS reddi ve yalnız
+yetkili CC0 Wikimedia Bumblebee dosyasından1920×1080/35 kare capture PASS.
+[Güncel review raporu](reports/M2-WP01-TARGETED-REVIEW.md),
+[native kanıt](reports/evidence/M2-WP01-NATIVE-REVIEW-2026-12-26.json).
+Tek online dosya sonucu diğer platformlara genellenmez. Yeni review manager kabulü
+PENDING; PR58 draft/unmerged, issue8/M2 milestone açık; WP02/03 başlamadı.
+Loaded-MV3 smoke kullanıcı adımı olarak NOT RUN, başka extension yüklemesi değiştirilmedi.
+
+PR57'nin main `d59c57c3493a1fa72a60b8a307733fc7868f7bce` squash merge'i
+doğrulandı; bu main yalnız M2 branch'ine normal `d74ec85` merge commit'iyle alındı.
+M1-WP02 teknik hazırlığı ACCEPTED/MERGED, gerçek kullanıcı CPU-Colab kanıtı PASS;
+genel paket PARTIAL, rights/ethics/advisor/Drive/gerçek ingestion gate'leri açık.
+Aşağıdaki eski draft/unmerged/M2 NOT RUN ifadeleri bu güncel kayıttan önceki
+snapshot'lardır. M1 worktree, M1-WP03 geliştirmesi ve898d değiştirilmedi.
+
+## Güncel M2-WP01 teslimi — önceki M2 plan kayıtlarını supersede eder
+
+M0 CLOSED. Kullanıcı/proje sahibi/manager kararıyla M2, M1 veri/model işlerinden
+bağımsız paralel yürütülür; M1 kapanışı ön koşul değildir. M1 ayrı çalışma alanında
+devam eder; aşağıdaki M1 kayıtları bu branch'in9af1cf3 tabanından gelen tarihsel
+snapshot'tır, paralel M1 durumunu geriye götürmez. M1 worktree/PR57 ve898d değişmedi.
+
+M2-WP01 **PARTIAL**: HTML5 rVFC/Canvas modülü, sessiz kontrollü fixture, gerçek
+in-app Chromium'da üçer yöntem ölçümü, lifecycle ve gerçek CORS taint reddi PASS.
+İzinli gerçek üçüncü taraf online kaynak ve manager kabulü PENDING. Extension
+manifest'i sıfır izinli MV3 olarak kaldı; otomatik site injection/transport/model yok.
+Raw görünüm protection değildir. [Rapor](reports/M2-WP01.md),
+[kanıt](reports/evidence/M2-WP01-BROWSER-2026-12-26.json),
+[Chrome adımları](testing/M2-WP01-MANUAL.md),
+[ADR-011](adr/ADR-011-HTML5-CAPTURE-SPIKE.md).
+[Draft PR58](https://github.com/Nisa-q/safe-vision/pull/58); implementation2331f70.
+Son CI ref'i rapor ve PR açıklamasında; merge/issue8 kapanışı yapılmaz.
+M2 milestone açık, M2-WP02/WP03 başlamadı. Önceki “M2 yetkisiz/başlamadı” ifadeleri
+2026-12-26 öncesindeki kararları anlatır.
+
+## M1 kayıtları — main üzerinden uzlaştırılmıştır
+
 
 ## Current M1-WP03 synthetic delivery - 2026-12-26
 

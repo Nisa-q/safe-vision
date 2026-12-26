@@ -14,6 +14,12 @@ Keep a Changelog ve SemVer esas alınır; anlamlı değişiklikler burada, her c
 ## [Unreleased]
 
 ### Added
+- M2-WP01: local HTML5 rVFC/Canvas capture spike, labeled rAF comparison, bounded
+  lifecycle/error handling, synthetic browser harness and capture regressions.
+  Real Chromium repeated metrics/lifecycle and CORS taint rejection evidence;
+  Turkish manual guide and ADR-011. Permitted third-party online source NOT RUN,
+  manager acceptance pending; package PARTIAL, no filtering/protected playback.
+
 - M1-WP02: verified actual user CPU-only Colab report archived unchanged, seven pinned GitHub source hashes checked; synthetic/Colab technical preparation COMPLETE while real rights/ethics/Drive/ingestion and full package remain pending/PARTIAL. WP03 synthetic canonical/dedup/split/annotation technical plan prepared only, not implemented.
 - M1-WP02 controlled offline preparation: scoped rights/ethics preflight before payload I/O, SHA256, bounded ZIP extraction, atomic content-addressed staging/manifests, generated geometric smoke and indexed-payload CI guard. Private Drive/Colab/manual sample-audit plans and rights checklist; DVC deferred, no new dependency. WP02 PARTIAL; real access/Drive/permissions absent.
 - M1-WP01: metadata-only dataset registry, stdlib rights/lifecycle/history validation and synthetic tests in existing CI; primary-source audit, provisional taxonomy/shortlists and remote-only ingestion direction. Human rights/ethics/age decisions remain pending.
@@ -30,12 +36,20 @@ Keep a Changelog ve SemVer esas alınır; anlamlı değişiklikler burada, her c
 - Ajan çalışma/raporlama sözleşmesi ve dokümantasyon şablonları.
 
 ### Changed
+- M2-WP01 COMPLETE/ACCEPTED including user/manager-supplied loaded-MV3 popup smoke
+  PASS; no agent rerun or personal screenshot publication. Accepted M1-WP03 main
+  integrated, preserving its canonical ADR-010; M2 capture ADR renumbered ADR-011.
 - M1-WP01 technical implementation independently accepted; user research preferences recorded as7–12, cigarette/CigDet and physical violence/fighting with UBI-Fights/VID candidates. Advisor, final dataset/taxonomy, rights and ethics decisions remain pending; package PARTIAL. Controlled PR49 squash merge/main CI and synthetic-only WP02 preparation authorized separately.
 - 2026-12-11: M0 accepted and formally closed after protected PR42 squash merge and successful main CI; issue3/milestone closure verified. Historical evidence preserved.
 - Comprehensive English repository introduction with explicitly planned architecture, capability states, research context and verified startup commands.
 - Project manager acceptance of M0-WP01/WP02 and privacy remediation recorded separately from pending foundation merge and M0 closure.
 
 ### Fixed
+- M2-WP01 targeted review: unexpected CORS frame delivery fails immediately;
+  timeout after decoded data without expected denial is FAIL, no decoded data is
+  NOT RUN. Added 13 mock probe regressions and native Chrome controlled/CORS/CC0
+  online-file evidence. Main PR57 reconciled without changing M1 source or rights.
+  General WP01 remains PARTIAL; loaded-MV3 smoke and manager review remain open.
 - M1-WP02 review: offline ingestion tools and registry imports pinned to Python3.13 syntax with real3.13 CI smoke; existing staging links/special files rejected before manifest reads. CPU-only pinned-source synthetic notebook and safe JSON report prepared; actual Colab/Drive execution and permissions still pending.
 - M1-WP01 final review: append-only human supersession of undated pending conditions; durable digest-pinned reviewed v1 metadata seed survives squash/deleted-branch clean clones, with fail-closed regression coverage. Future M1/M4/M7 model/annotation/fine-tuning comparisons documented as proposals only; no dataset permissions or execution granted.
 - M1-WP01 review: scope-specific rights/conditions/revocation instead of all-six blanket approval; durable approval fixtures and trusted-base source/decision-history CI. Focused provider follow-up and PENDING decision brief; no data access or approval granted.

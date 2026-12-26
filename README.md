@@ -12,14 +12,28 @@ viewer to upload a video file.
 
 > **Current capability:** synthetic-only canonical annotation/dedup/grouped split tooling,
 > a tested local health service, a Chrome Manifest V3 status popup,
-> engineering checks and CI. **AI filtering, video capture, protected playback, trained
+> engineering checks and CI, plus a controlled HTML5 capture research spike.
+> **AI filtering, protected playback, trained
 > models and scene skipping are not implemented.** This is a research foundation, not a
 > validated child-protection product. Repository descriptions and architecture diagrams
 > describe research goals, not shipped filtering capabilities.
 
+M2-WP01 adds opt-in rVFC/Canvas capture on a separate research page, without extension
+permissions or automatic site injection. Controlled real Chromium capture/lifecycle and
+CORS rejection were measured. Targeted review also verified native Chrome capture
+from one specifically authorized CC0 Wikimedia video using normal HTML5/CORS.
+This single-file result does not establish support for YouTube or other platforms.
+Raw video is visible and unfiltered. See the [current report](docs/reports/M2-WP01-TARGETED-REVIEW.md) and
+[Turkish Chrome/manual guide](docs/testing/M2-WP01-MANUAL.md). M2 runs independently
+alongside M1; M1 closure is not a prerequisite. M2-WP02/03 have not started.
+
 [WP03 synthetic preparation](docs/reports/M1-WP03.md) remains PARTIAL overall: real
 rights/ethics/Drive/ingestion/readiness pending. PR57 technical subset accepted/merged.
 No production filtering or model capability added.
+
+PR59's synthetic M1-WP03 technical subset is also ACCEPTED/MERGED; full WP03 remains
+PARTIAL. M2-WP01 is COMPLETE/ACCEPTED including the user/manager-verified loaded-MV3
+popup smoke. [Integration record](docs/reports/M2-WP01-ACCEPTANCE-INTEGRATION.md).
 
 ## Why this project exists
 
@@ -58,12 +72,13 @@ held-out evaluation and treatment of negative results.
 |---|---|---|
 | Local FastAPI process health | Implemented and tested | GET /health; loopback-only startup |
 | Safe runtime exception logging | Implemented and tested | Real Uvicorn stdout/stderr and recovery regression |
-| MV3 popup stating protection is unavailable | Implemented; DOM/build tested | Manual Chrome popup smoke remains NOT RUN |
+| MV3 popup stating protection is unavailable | Implemented; DOM/build and user-loaded Chrome smoke PASS | Manager verified supplied popup evidence; no filtering claim |
 | Locked tooling, lint/type/tests, CI gate | Implemented and tested | Linux/Windows backend, extension and documentation CI |
 | Colab readiness and ML compatibility | Preflight CLI, sanitized notebook and source-based matrix implemented | Actual Colab Torch CPU/CUDA smoke PASS on T4 (2026-12-11); M0 accepted and formally closed |
 | Dataset candidate registry | Implemented metadata/rights/taxonomy validation | [M1-WP01 PARTIAL](docs/reports/M1-WP01.md); no dataset downloaded or rights approved |
 | Offline ingestion preparation | Synthetic technical preparation COMPLETE, including verified user CPU-Colab3.13.18 smoke | [M1-WP02 PARTIAL](docs/reports/M1-WP02-COLAB-EVIDENCE-ACCEPTANCE.md); real rights/ethics/Drive/ingestion still pending |
-| Browser capture and protected playback | Planned feasibility work | M2, followed by M9 integration |
+| HTML5 capture research | M2-WP01 COMPLETE/ACCEPTED, controlled/native and one authorized online file PASS | [Acceptance record](docs/reports/M2-WP01-ACCEPTANCE-INTEGRATION.md); M2 milestone remains open |
+| Protected playback and online integration | Planned feasibility work | M2 remaining gates, followed by M9 integration |
 | Detection, segmentation and tracking | Planned research | Data/rights audit and model evaluation first |
 | Inpainting and scene intervention | Planned/experimental | Quality, timing, safety and licensing gates |
 | Real-time performance or child-protection efficacy | Unverified | No measured benchmark or efficacy evidence |
@@ -99,8 +114,8 @@ flowchart LR
   Validate --> Playback
 ```
 
-The implemented runtime currently serves health requests only; the extension currently
-shows prototype status only. Future capture must respect media rights, browser restrictions
+The implemented runtime currently serves health requests only; the extension popup
+shows prototype status. Capture research runs separately. Online capture must respect media rights, browser restrictions
 and user consent. The policy and output gate must reject unavailable, incomplete or stale
 analysis rather than silently presenting untreated frames as protected.
 [Architecture](docs/02-ARCHITECTURE.md), [contracts](docs/03-MODULE-CONTRACTS.md) and
@@ -123,7 +138,7 @@ behavior cannot eliminate model false negatives or prove that a video is safe.
 | Area | Working foundation | Future candidates — not selected dependencies |
 |---|---|---|
 | Backend | Python 3.14.2, uv, FastAPI, Uvicorn | ONNX Runtime/OpenVINO and model adapters, subject to evidence |
-| Extension | Manifest V3, strict TypeScript, esbuild, npm | Capture/transport/player after feasibility |
+| Extension | Manifest V3, strict TypeScript, esbuild, npm, controlled HTML5 capture | Online capture/transport/player after feasibility |
 | Quality | pytest, Ruff, Pyright; Vitest, ESLint, Prettier | Targeted contract/E2E/model tests as implemented |
 | CI | GitHub Actions, standard hosted CPU runners, required ci-gate | No GPU training inside public CI |
 | Training | Colab-first strategy; preparation is M0-WP03 | PyTorch and task-specific tools after compatibility review |
@@ -131,7 +146,7 @@ behavior cannot eliminate model false negatives or prove that a video is safe.
 
 ```text
 .github/                 CI, Dependabot and issue/PR templates
-apps/extension/          MV3 popup, source assets, tests, build and npm lockfile
+apps/extension/          MV3 popup, capture research, source assets, tests and build
 src/safevision/          Health-only API and local runtime entry point
 tests/                   Backend, runtime-log, CI-gate and documentation tests
 scripts/                 Health smoke, environment preflight and notebook/docs validation
@@ -143,8 +158,8 @@ pyproject.toml           Single Python src-layout distribution
 uv.lock                  Locked lightweight runtime and development dependencies
 ```
 
-This is the current source layout, not the full future directory proposal. Training,
-detection and capture modules are not created merely as empty placeholders.
+This is the current source layout, not the full future directory proposal. Future training
+and detection modules are not created merely as empty placeholders.
 
 ## Getting started
 
@@ -189,7 +204,8 @@ In Chrome, open `chrome://extensions`, enable Developer mode and use **Load unpa
 select `apps/extension/dist`. Open SafeVision from the extensions menu. The popup should say
 **“Protection is unavailable”** and **“AI filtering is not implemented. Videos are not
 filtered.”** No Chrome access permissions are declared. The manifest description alone is
-not proof that the popup works; manual popup/network/console verification remains NOT RUN.
+not proof that the popup works. The user-loaded popup smoke was verified by the
+manager; this was supplied evidence, not a new agent-run browser test.
 Do not use this prototype as protection for a child.
 
 ## Colab, data and model lifecycle — planned research workflow
@@ -241,7 +257,7 @@ npm run build
 npm run verify:build
 ```
 
-The foundation currently has **247 backend tests and 2 extension tests**. The real-process
+This branch has **247 backend tests and 33 extension tests**. The real-process
 privacy regression checks a synthetic failure's response, stdout/stderr, recovery and child
 cleanup. These are software checks, not AI accuracy or safety-efficacy measurements.
 

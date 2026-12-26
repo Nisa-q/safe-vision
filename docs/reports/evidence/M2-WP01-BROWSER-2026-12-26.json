@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "workPackage": "M2-WP01",
+  "date": "2026-12-26",
+  "execution": "Real in-app Chromium UI, loopback HTTP; browser APIs not mocked",
+  "status": "PASS",
+  "fixture": "silent-geometric-v1",
+  "fixtureSha256": "10782746b7aa265f4eed520dad58c2842df9ca9e8706a43f194f2671020ba659",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "host": {"platform": "win32", "release": "10.0.26300", "cpu": "12th Gen Intel(R) Core(TM) i5-1240P", "logicalCpus": 16, "totalMemoryBytes": 16890716160},
+  "unmeasuredEnvironment": ["power mode", "GPU acceleration", "browser process memory", "thermal/background load"],
+  "width": 320,
+  "height": 180,
+  "codec": "vp8/webm",
+  "runs": [
+    {"mode":"auto","repeat":1,"callbacks":66,"warmupCallbacks":5,"samples":61,"intervalMs":3581.2999999970198,"callbackFps":16.75369279313376,"processingMeanMs":1.4098360658180518,"processingMedianMs":1.2999999970197678,"processingP95Ms":2.2999999970197678,"invalidFrames":0,"nonIncreasingTimestamps":0,"coloredFrames":66,"maxMediaClockDeltaSeconds":0.02200000000000002},
+    {"mode":"auto","repeat":2,"callbacks":66,"warmupCallbacks":5,"samples":61,"intervalMs":3585.7999999970198,"callbackFps":16.73266774500805,"processingMeanMs":1.519672129486428,"processingMedianMs":1.4000000059604645,"processingP95Ms":2.7000000029802322,"invalidFrames":0,"nonIncreasingTimestamps":0,"coloredFrames":66,"maxMediaClockDeltaSeconds":0.020099999999999785},
+    {"mode":"auto","repeat":3,"callbacks":66,"warmupCallbacks":5,"samples":61,"intervalMs":3597.2999999970198,"callbackFps":16.67917604871701,"processingMeanMs":1.500000000732844,"processingMedianMs":1.4000000059604645,"processingP95Ms":2.5,"invalidFrames":0,"nonIncreasingTimestamps":0,"coloredFrames":66,"maxMediaClockDeltaSeconds":0.022699999999999942},
+    {"mode":"animation-frame","repeat":1,"callbacks":236,"warmupCallbacks":5,"samples":231,"intervalMs":3835.800000011921,"callbackFps":59.961416132041606,"processingMeanMs":1.0709956710859811,"processingMedianMs":1,"processingP95Ms":1.9000000059604645,"invalidFrames":0,"nonIncreasingTimestamps":0,"coloredFrames":236,"maxMediaClockDeltaSeconds":0},
+    {"mode":"animation-frame","repeat":2,"callbacks":236,"warmupCallbacks":5,"samples":231,"intervalMs":3833.199999988079,"callbackFps":60.00208702930066,"processingMeanMs":0.9458874454358955,"processingMedianMs":0.8999999910593033,"processingP95Ms":1.7000000029802322,"invalidFrames":0,"nonIncreasingTimestamps":0,"coloredFrames":236,"maxMediaClockDeltaSeconds":0},
+    {"mode":"animation-frame","repeat":3,"callbacks":236,"warmupCallbacks":5,"samples":231,"intervalMs":3832.7999999970198,"callbackFps":60.00834898773191,"processingMeanMs":0.9454545455448555,"processingMedianMs":0.7999999970197678,"processingP95Ms":2,"invalidFrames":0,"nonIncreasingTimestamps":0,"coloredFrames":236,"maxMediaClockDeltaSeconds":0}
+  ],
+  "lifecycle": {"pause":"PASS","resume":"PASS","seek":"PASS","stop":"PASS","removal":"PASS","sourceChange":"PASS","errors":["SOURCE_REMOVED","SOURCE_CHANGED"]},
+  "cors": {"check":"cross-origin-video-canvas","status":"PASS","error":"CANVAS_BLOCKED","deliveredFrames":0,"fixtureSha256":"f83fc3a2a15c3fa848f213b87892ce311b33c4872db6c1b46d2f5d407b696617","origins":"127.0.0.1 vs localhost, port 8767, no CORS headers"},
+  "onlineSource": "NOT RUN: no specifically authorized third-party online source",
+  "nativeChrome": "Additional preliminary single rVFC observation only; final six trials ran in in-app Chromium",
+  "mv3LoadedExtensionSmoke": "NOT RUN: existing loaded extension worktree not changed",
+  "notes": ["Callback FPS excludes five warm-up callbacks; (samples - 1) / first-to-last sample wall time.", "Animation-frame callbacks can read identical decoded pixels with different currentTime; this is not unique video FPS.", "Processing time covers drawImage + getImageData and canvas resize only, excluding consumer, fixture generation, decode and rendering.", "Media clock delta compares two browser media clocks, not independent ground-truth PTS or audio sync.", "Same Blob reused for six comparisons; geometry deterministic, MediaRecorder timing/encoded bytes not deterministic across fixture generations.", "No captured frames stored or uploaded. Only the generated CORS fixture was intentionally saved locally; no media committed.", "Final benchmark Blob was ephemeral; hash and generation recipe preserved, not media bytes. Earlier CORS fixture remains ignored locally."]
+}

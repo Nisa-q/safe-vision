@@ -1,5 +1,30 @@
 # Known limitations
 
+Güncel kabul: M2-WP01 COMPLETE/ACCEPTED ve kullanıcı/manager loaded-MV3 popup smoke
+PASS; önceki NOT RUN kayıtları tarihseldir. Ajan yeni popup testi koşmadı.
+M1-WP03 synthetic subset ACCEPTED/MERGED; full PARTIAL ve gerçek gate'ler açık.
+M2 milestone/korumalı oynatım/diğer platformlar tamamlanmış değildir.
+[Kabul kaydı](reports/M2-WP01-ACCEPTANCE-INTEGRATION.md).
+
+## Targeted M2 review sonrası güncel sınır
+
+Native Chrome kontrollü/CORS ve tek yetkili CC0 Wikimedia dosyasında1920×1080/35
+kare capture PASS; [review](reports/M2-WP01-TARGETED-REVIEW.md). Diğer online
+platformlar, DRM/iframe, A/V drift ve güvenli oynatım doğrulanmadı. Kısa online
+örnek sürdürülebilir performans kanıtı değildir. Loaded-MV3 smoke NOT RUN; M1'in
+mevcut Colab PASS/teknik kabul/PR57 merge ve açık hak/etik/veri gate'leri korunur.
+Aşağıdaki online NOT RUN ve PR57 unmerged ifadeleri tarihsel snapshot'lardır.
+
+## Güncel M2-WP01 sınırı — 2026-12-26
+
+Kontrollü320×180 HTML5 capture/lifecycle ve gerçek CORS reddi ölçüldü;
+[rapor](reports/M2-WP01.md). Üçüncü taraf online kaynak, MV3 yüklenmiş extension,
+DRM, iframe/shadow-root, yüksek çözünürlük, ses/A/V drift ve güvenli oynatım
+doğrulanmadı. rAF60 callback/sn unique kare oranı değildir. Model/filtreleme yok.
+Windows Application Control yerel standart Pyright başlatıcısını engelledi;
+ilke değiştirilmedi, CI typecheck kanıtı ayrı alınır. M1 paralel devam eder;
+aşağıdaki eski durum ifadeleri tarihsel kayıtlardır, M1'i geriye götürmez.
+
 ## WP03 synthetic limits
 
 Bounded own P3 square fixtures only; real training_ready=false. No real importer,

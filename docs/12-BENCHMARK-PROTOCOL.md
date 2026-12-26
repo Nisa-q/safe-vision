@@ -1,6 +1,19 @@
 # 12 — Benchmark ve performans protokolü
 
-No measurements yet. Reference CPU Intel i5-1240P, RAM 16 GB per application; actual M0 inventory. Colab GPU for training and optional inference comparative experiments; do not conflate different hardware with algorithm gains. Report exact OS, CPU/GPU, threads, RAM/VRAM, power mode, versions, commit/model hash, resolution, codec, FPS, clip/source IDs (sanitized), warm-up, duration, concurrency and config. Same input/hardware across comparisons; no claims beyond tested environment.
+Targeted M2 review ek kanıtı: [native Chrome](reports/evidence/M2-WP01-NATIVE-REVIEW-2026-12-26.json).
+Yeni kontrollü Blob ile üçer koşu ve tek CC0 online orijinal1920×1080 dosyada
+35 callback/30 metrik örneği. Online örnek penceresi898.7ms; sürdürülebilir
+throughput/speedup veya başka platformlara genelleme yapılmaz. Önceki in-app
+fixture hash'i farklıdır; iki koşu arasındaki fark optimizasyon kazancı sayılmaz.
+
+M2-WP01 controlled capture micro-measurements now exist; no AI/E2E benchmark.
+[Actual metrics and limits](reports/M2-WP01.md),
+[JSON evidence](reports/evidence/M2-WP01-BROWSER-2026-12-26.json).
+Three repeats per method, five warm-up callbacks, same in-memory Blob,320×180 VP8.
+Callback FPS is distinct from unique decoded video throughput; rAF can reread pixels.
+Power/GPU/RSS/thermal state unmeasured; no statistical or target-product performance claim.
+
+Reference CPU Intel i5-1240P, RAM 16 GB per application; actual M0 inventory. Colab GPU for training and optional inference comparative experiments; do not conflate different hardware with algorithm gains. Report exact OS, CPU/GPU, threads, RAM/VRAM, power mode, versions, commit/model hash, resolution, codec, FPS, clip/source IDs (sanitized), warm-up, duration, concurrency and config. Same input/hardware across comparisons; no claims beyond tested environment.
 
 ## Measurements
 

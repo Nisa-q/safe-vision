@@ -9,4 +9,7 @@ Decisions preserve rationale and alternatives. Accepted = plan choice, not imple
 - [ADR-008 metadata registry and hard gates](ADR-008-DATASET-METADATA-GATES.md).
 - [ADR-009 bounded offline ingestion / DVC deferred](ADR-009-OFFLINE-INGESTION.md).
 
+
+- [ADR-011 HTML5 capture spike boundary](ADR-011-HTML5-CAPTURE-SPIKE.md).
+
 - [ADR-010 synthetic canonical, dedup and connected splits](ADR-010-SYNTHETIC-CANONICAL-DATA.md).

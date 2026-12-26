@@ -1,0 +1,27 @@
+{
+  "note": "Hashes of actual source/build used for final browser validation; commit reference in delivery report.",
+  "schemaVersion": 1,
+  "baseCommit": "9af1cf371b9d404e3dd08e93588e8d09deb5066e",
+  "artifacts": [
+    {
+      "path": "apps/extension/src/capture.ts",
+      "sha256": "ba3d627167b58875fad45fcd1aad8ae091c76abe25064e70121520fd5bb8dcfb"
+    },
+    {
+      "path": "apps/extension/src/capture-browser-checks.ts",
+      "sha256": "9e89f03dec06c68a5b9589f1a372a65f44c553d36f03c1d4fe9f3fd7be23abb7"
+    },
+    {
+      "path": "apps/extension/src/capture-spike.ts",
+      "sha256": "b4fe45c69239f37d5ae23cfb65336e5ef23d6831b7d8031681caa8b7e6cff375"
+    },
+    {
+      "path": "apps/extension/dist/capture.js",
+      "sha256": "6f7165fdc53c6c0ab4a7b68526b6a3e13ffe63aae0539e04fb3c8337f9b61a73"
+    },
+    {
+      "path": "apps/extension/dist/capture-spike.js",
+      "sha256": "bca5122ca6196658889cd9c64b33975fd8f49f1e2d112be4506fc0a9ab067d42"
+    }
+  ]
+}

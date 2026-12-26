@@ -1,5 +1,37 @@
 # 08 — Master roadmap
 
+## Kabul/entegrasyon — 2026-12-26
+
+M2-WP01 COMPLETE/ACCEPTED; native capture ve kullanıcı/manager loaded-MV3 smoke PASS.
+[Kayıt](reports/M2-WP01-ACCEPTANCE-INTEGRATION.md). M2 milestone OPEN. WP02 ayrı
+branch'e yalnız PR58 protected squash ve yeni main CI PASS sonrasında geçer.
+M1-WP03 synthetic subset ACCEPTED/MERGED (PR59/main54d2b81, CI51968946428 SUCCESS),
+whole WP03 PARTIAL/training_ready=false; hak/etik/Drive/veri gate'leri açık.
+M1 ADR-010 ve kabul edilmiş kanıtlar korunur, M2 ADR-011 olur. Eski pending/draft
+kayıtları bu güncel karardan önceki durumu anlatır.
+
+## Targeted M2 review — 2026-12-26
+
+M2-WP01 PARTIAL: CORS sonuç düzeltmesi ve native Chrome kontrollü/CORS/tek izinli
+Wikimedia online testleri PASS; [review](reports/M2-WP01-TARGETED-REVIEW.md).
+Genel paket/bağımsız kabul ve M2 exit gate'leri açık; WP02/03 başlamadı.
+Main d59c57c (PR57 merged, M1-WP02 teknik ACCEPTED/MERGED, actual CPU-Colab PASS)
+M2 branch'ine uzlaştırıldı. M1'in tüm hak/etik/gerçek veri gate'leri korunur;
+aşağıdaki eski no-merge/online NOT RUN kayıtları tarihsel ilerleme kaydıdır.
+M1-WP03 bu iş kapsamında başlatılmaz veya yeniden değerlendirilmez.
+
+## Güncel M2 kararı — 2026-12-25
+
+M0 CLOSED; M1 paralel devam eder. Kullanıcı/manager M2-WP01'i M1 kapanışından
+bağımsız yetkilendirdi. **M2-WP01 PARTIAL**: kontrollü HTML5 rVFC/Canvas,
+üçer gerçek browser ölçümü/lifecycle ve gerçek CORS hata testi PASS; izinli gerçek
+online kaynak ve bağımsız kabul açık. [Rapor](reports/M2-WP01.md).
+M2-WP02/03 PLANNED ve başlamadı; M2 milestone/release kapatılmadı.
+Paralel M1 belgeleri merge sırasında korunmalıdır; aşağıdaki tarihli “M2 başlamaz”
+kayıtları güncel yetki değildir. M1 klasörü/PR57 bu pakette değiştirilmedi.
+
+## Tarihsel plan ve karar kayıtları
+
 ## Current controlled M1-WP03 subset - 2026-12-26
 
 PR57 technical subset ACCEPTED/MERGED at maind59c57c; mainCI51928934831 5/5 SUCCESS.

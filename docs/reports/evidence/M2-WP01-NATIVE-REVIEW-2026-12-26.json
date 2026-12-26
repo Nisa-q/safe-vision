@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "workPackage": "M2-WP01 targeted review",
+  "date": "2026-12-26",
+  "execution": "Native Google Chrome UI via Windows accessibility; real browser APIs, not mocks",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "controlled": {
+    "status": "PASS",
+    "fixture": "silent-geometric-v1",
+    "fixtureSha256": "546aef57f37dfdaad48cc8758f92fea52296355304b5446a425d857c4a63e795",
+    "width": 320, "height": 180, "codec": "vp8/webm",
+    "runs": [
+      {"mode":"auto","repeat":1,"callbacks":70,"warmupCallbacks":5,"samples":65,"intervalMs":3483.7999999970198,"callbackFps":18.37074458925735,"processingMeanMs":0.6523076926286404,"processingMedianMs":0.6000000089406967,"processingP95Ms":1.0999999940395355,"invalidFrames":0,"nonIncreasingTimestamps":0,"coloredFrames":70,"maxMediaClockDeltaSeconds":0.023300000000000015},
+      {"mode":"auto","repeat":2,"callbacks":70,"warmupCallbacks":5,"samples":65,"intervalMs":3483.4000000059605,"callbackFps":18.372854108023912,"processingMeanMs":0.6369230751807873,"processingMedianMs":0.6000000089406967,"processingP95Ms":1.0999999940395355,"invalidFrames":0,"nonIncreasingTimestamps":0,"coloredFrames":70,"maxMediaClockDeltaSeconds":0.02300000000000013},
+      {"mode":"auto","repeat":3,"callbacks":70,"warmupCallbacks":5,"samples":65,"intervalMs":3483.7000000029802,"callbackFps":18.371271923513863,"processingMeanMs":0.641538461125814,"processingMedianMs":0.5999999940395355,"processingP95Ms":1,"invalidFrames":0,"nonIncreasingTimestamps":0,"coloredFrames":70,"maxMediaClockDeltaSeconds":0.0233000000000001},
+      {"mode":"animation-frame","repeat":1,"callbacks":233,"warmupCallbacks":5,"samples":228,"intervalMs":3783.7000000029802,"callbackFps":59.99418558549071,"processingMeanMs":0.4447368418699817,"processingMedianMs":0.4000000059604645,"processingP95Ms":0.800000011920929,"invalidFrames":0,"nonIncreasingTimestamps":0,"coloredFrames":233,"maxMediaClockDeltaSeconds":0},
+      {"mode":"animation-frame","repeat":2,"callbacks":233,"warmupCallbacks":5,"samples":228,"intervalMs":3784,"callbackFps":59.989429175475685,"processingMeanMs":0.40701754404264584,"processingMedianMs":0.3999999910593033,"processingP95Ms":0.7000000029802322,"invalidFrames":0,"nonIncreasingTimestamps":0,"coloredFrames":233,"maxMediaClockDeltaSeconds":0},
+      {"mode":"animation-frame","repeat":3,"callbacks":233,"warmupCallbacks":5,"samples":228,"intervalMs":3783.9000000059605,"callbackFps":59.991014561601105,"processingMeanMs":0.44736842085656364,"processingMedianMs":0.4000000059604645,"processingP95Ms":1,"invalidFrames":0,"nonIncreasingTimestamps":0,"coloredFrames":233,"maxMediaClockDeltaSeconds":0}
+    ],
+    "lifecycle": {"pause":"PASS","resume":"PASS","seek":"PASS","stop":"PASS","removal":"PASS","sourceChange":"PASS","errors":["SOURCE_REMOVED","SOURCE_CHANGED"]}
+  },
+  "cors": {
+    "check":"cross-origin-video-canvas", "status":"PASS", "reason":"EXPECTED_CANVAS_DENIAL",
+    "error":"CANVAS_BLOCKED", "deliveredFrames":0, "decodedFrameReady":true,
+    "fixtureSha256":"f83fc3a2a15c3fa848f213b87892ce311b33c4872db6c1b46d2f5d407b696617",
+    "origins":"127.0.0.1 vs localhost, port 8767, no CORS response grant"
+  },
+  "online": {
+    "check":"permitted-online-video", "status":"PASS", "reason":"NORMAL_HTML5_CORS_CAPTURE",
+    "source":"commons-bumblebee-on-flowers", "license":"CC0-1.0", "crossOrigin":"anonymous", "muted":true,
+    "frames":35, "samples":30, "warmupCallbacks":5, "width":1920, "height":1080,
+    "firstMediaTime":0.007, "lastMediaTime":0.99, "timestampSource":"mediaTime",
+    "intervalMs":898.7000000029802, "callbackFps":32.268832758321835,
+    "processingMeanMs":30.0566666662693, "processingP95Ms":49.400000005960464
+  },
+  "onlineSourceVerification": {
+    "page":"https://commons.wikimedia.org/wiki/File:Bumblebee_on_flowers.webm",
+    "descriptionRevision":"https://commons.wikimedia.org/w/index.php?title=File:Bumblebee_on_flowers.webm&oldid=838077370",
+    "file":"https://upload.wikimedia.org/wikipedia/commons/0/04/Bumblebee_on_flowers.webm",
+    "declaredSource":"Own work", "creator":"Роман Рябенко", "license":"CC0-1.0",
+    "licenseReference":"https://creativecommons.org/publicdomain/zero/1.0/",
+    "terms":"https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+    "publishedMetadataSha1":"bcd84650efe1f3ecf22b37590bf7ffb094711202",
+    "checksumNote":"Published source metadata, not a locally computed hash of a downloaded video",
+    "headRequestUtc":"2026-12-26T09:44:21Z", "headHttpStatus":200,
+    "contentType":"video/webm", "contentLength":2805838, "acceptRanges":"bytes",
+    "accessControlAllowOrigin":"*", "headRequestOrigin":"http://127.0.0.1:8767",
+    "mediaSavedByApplication":false, "capturedFramesSavedOrUploaded":false
+  },
+  "mv3LoadedBuildSmoke":"NOT RUN; existing extension not reloaded or repointed",
+  "notes":[
+    "Online trial is one short permitted-file feasibility check, not a sustained performance benchmark or evidence for YouTube/other platforms.",
+    "Native controlled trials reuse one in-memory Blob; its bytes differ from the prior in-app run, so timing differences are not optimization gains.",
+    "Controlled suite's separate-button NOT RUN fields are local to that suite; CORS and online were executed separately and are recorded above.",
+    "No media/image artifacts, cookies, IP addresses, raw response headers or private browser identifiers archived.",
+    "Browser-managed network/cache behavior was not disabled; the application does not save or upload media."
+  ]
+}

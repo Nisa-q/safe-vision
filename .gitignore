@@ -12,6 +12,7 @@ htmlcov/
 build/
 dist/
 node_modules/
+.npm-cache/
 coverage/
 .env
 .env.*

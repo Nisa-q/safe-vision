@@ -21,7 +21,14 @@ for (const field of [
   assert.equal(manifest[field], undefined, `Unexpected privilege: ${field}`);
 }
 assert.equal(manifest.action.default_popup, 'popup.html');
-for (const file of ['popup.html', 'popup.js', 'popup.css']) {
+for (const file of [
+  'popup.html',
+  'popup.js',
+  'popup.css',
+  'capture-spike.html',
+  'capture-spike.js',
+  'capture.js',
+]) {
   await access(new URL(`./dist/${file}`, import.meta.url));
 }
 const html = await readFile(

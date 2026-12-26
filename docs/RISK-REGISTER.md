@@ -106,3 +106,35 @@ no feature objects. Missing/corrupt seed or missing trusted base fails closed; c
 changes and legal authenticity still require review. Research-only M1/M4/M7 proposals
 add annotation QC, re-annotation of old negatives, negative transfer/catastrophic
 forgetting and compute-budget risks; no model choice/training or new permission.
+
+## M2-WP01 — 2026-12-26
+
+R01/R17: controlled HTML5/rVFC capture and cross-origin Canvas rejection tested in
+real Chromium. Permitted third-party online source NOT RUN; platform support and
+access/rights remain open. Trigger: taint/encrypted/source change; capture stops,
+no permission escalation or DRM bypass. Owner: developer evidence, manager scope.
+R03/R16: measured only 320x180 capture micro-cost/callback FPS; no AI/E2E/audio
+synchronization proof. rAF callbacks can repeat decoded pixels; cannot claim60 video FPS.
+R11/R12: no capture transport/storage/logging; zero-permission manifest unchanged.
+Only a self-generated silent test fixture saved locally for the CORS check; no
+media committed. Pixel limit and single callback bound memory but browser decoder
+resource use and hostile-media safety remain unverified.
+R24: source visible and no analysis/concealment. Explicit research/unprotected
+warning required; protected child-safe use unsupported. Mitigation: separate
+research page, no automatic injection. Residual: this spike is never child protection.
+R25: local Pyright launcher blocked by Windows Application Control. No policy
+change or test bypass; exact-head standard CI result required. Manager review and
+online authorization remain open. [Evidence](reports/M2-WP01.md).
+
+## M2-WP01 targeted review — 2026-12-26
+
+CORS probe timeout could classify unexpected readable frames as NOT RUN. Fixed:
+first delivered frame immediately FAIL, decoded source without expected denial at
+timeout FAIL; no decoded source may be NOT RUN. Nine mocked CORS lifecycle/result
+regressions and four bounded online-probe regressions pass. R01/R17 now have one
+expressly authorized CC0 Wikimedia file tested via normal HTML5 anonymous CORS in
+native Chrome. Other platforms/access/DRM remain unverified; no bypass or fallback.
+R03/R16 remain open: short1080p sample is not sustained throughput/A-V evidence.
+R24 raw view remains unprotected; loaded-MV3 smoke and independent review pending.
+M1 actual Colab/technical acceptance/PR57 merge and rights gates preserved after
+main d59c57c import. No M1-WP03 work performed. [Review](reports/M2-WP01-TARGETED-REVIEW.md).

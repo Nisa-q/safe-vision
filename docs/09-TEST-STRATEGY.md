@@ -1,5 +1,27 @@
 # 09 — Test stratejisi ve kalite kapıları
 
+Güncel entegrasyon:247 backend/33 extension regression suite; runtime kaynakları
+accepted da62203 ile aynı. Loaded-MV3 popup smoke kullanıcı/manager kanıtıyla PASS;
+ajan rerun değildir. [Kabul kaydı](reports/M2-WP01-ACCEPTANCE-INTEGRATION.md).
+Bu popup kabulü gelecekteki WP02 loaded-extension capture testinin yerine geçmez.
+
+M2 targeted review:13 yeni mock probe regression ile33 extension test. CORS
+denial/no-decoded timeout/decoded-but-no-denial/unexpected-frame/error/cancel
+sonuçları ve bounded tek-source online probe test edilir. Native Chrome
+kontrollü/lifecycle/CORS ve bir izinli online dosya PASS kanıtı ayrıdır:
+[review](reports/M2-WP01-TARGETED-REVIEW.md),
+[JSON](reports/evidence/M2-WP01-NATIVE-REVIEW-2026-12-26.json).
+Bu browser koşuları public CI'da çalıştırılmaz; CI yeni unit/build ve main'den
+gelen176 backend regresyonunu korur. Loaded-MV3 smoke hâlâ NOT RUN.
+
+M2-WP01:18 mock capture unit testi +2 mevcut popup testi; gerçek browser kanıtı
+ayrıdır. In-app Chromium'da aynı üretilmiş video ile üçer rVFC/rAF ölçümü,
+pause/resume/seek/stop/kaldırma/kaynak değişimi ve ayrı hostname video için gerçek
+CANVAS_BLOCKED/0 frame sonucu kaydedildi. CI Vitest/build çalıştırır; bu gerçek
+browser testleri CI'da koşuyor diye sunulmaz. [Rapor](reports/M2-WP01.md),
+[kanıt](reports/evidence/M2-WP01-BROWSER-2026-12-26.json),
+[manuel rehber](testing/M2-WP01-MANUAL.md). Online kaynak/MV3 yükleme smoke NOT RUN.
+
 ## M1-WP03 synthetic canonical verification
 
 Former WP03 plan-only entry is historical. New unit/contract negatives cover YOLO
