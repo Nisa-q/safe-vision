@@ -1,6 +1,6 @@
 # ADR-010 — HTML5 capture araştırma sınırı
 
-Date: 2026-12-25. Status: IMPLEMENTED SPIKE; bağımsız manager kabulü PENDING.
+Date: 2026-12-26. Status: IMPLEMENTED SPIKE; bağımsız manager kabulü PENDING.
 Requirements: REQ-07/08/09/11/16/17. Issue: [#8](https://github.com/Nisa-q/safe-vision/issues/8).
 
 M2-WP01, M0 kapanışından sonra M1 ile paralel yürütülür. M1 kapanışı ön koşul
@@ -45,7 +45,7 @@ Alternatifler: polling callback'i decoder/compositor zamanını vermez; doğruda
 tabCapture izin/yaşam döngüsü kapsamını büyütür; backend transport bu paket dışıdır.
 [Rapor](../reports/M2-WP01.md), [manuel test](../testing/M2-WP01-MANUAL.md).
 
-Teknik referanslar (2026-12-25 okundu):
+Teknik referanslar (2026-12-26 okundu):
 [rVFC](https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement/requestVideoFrameCallback),
 [tainted canvas](https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/CORS_enabled_image).
 API belgeleri uygulamanın platform desteği kanıtı değildir.

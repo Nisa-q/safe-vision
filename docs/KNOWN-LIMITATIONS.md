@@ -1,6 +1,6 @@
 # Known limitations
 
-## Güncel M2-WP01 sınırı — 2026-12-25
+## Güncel M2-WP01 sınırı — 2026-12-26
 
 Kontrollü320×180 HTML5 capture/lifecycle ve gerçek CORS reddi ölçüldü;
 [rapor](reports/M2-WP01.md). Üçüncü taraf online kaynak, MV3 yüklenmiş extension,

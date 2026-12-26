@@ -1,4 +1,4 @@
-# CURRENT STATE — 2026-12-25
+# CURRENT STATE — 2026-12-26
 
 ## Güncel M2-WP01 teslimi — önceki M2 plan kayıtlarını supersede eder
 
@@ -12,12 +12,13 @@ in-app Chromium'da üçer yöntem ölçümü, lifecycle ve gerçek CORS taint re
 İzinli gerçek üçüncü taraf online kaynak ve manager kabulü PENDING. Extension
 manifest'i sıfır izinli MV3 olarak kaldı; otomatik site injection/transport/model yok.
 Raw görünüm protection değildir. [Rapor](reports/M2-WP01.md),
-[kanıt](reports/evidence/M2-WP01-BROWSER-2026-12-25.json),
+[kanıt](reports/evidence/M2-WP01-BROWSER-2026-12-26.json),
 [Chrome adımları](testing/M2-WP01-MANUAL.md),
 [ADR-010](adr/ADR-010-HTML5-CAPTURE-SPIKE.md).
-Draft PR/son CI ref'i rapor ve PR açıklamasında; merge/issue8 kapanışı yapılmaz.
+[Draft PR58](https://github.com/Nisa-q/safe-vision/pull/58); implementation2331f70.
+Son CI ref'i rapor ve PR açıklamasında; merge/issue8 kapanışı yapılmaz.
 M2 milestone açık, M2-WP02/WP03 başlamadı. Önceki “M2 yetkisiz/başlamadı” ifadeleri
-2026-12-25 öncesindeki kararları anlatır.
+2026-12-26 öncesindeki kararları anlatır.
 
 ## Önceki durum ve kanıt kayıtları — korunmuştur
 

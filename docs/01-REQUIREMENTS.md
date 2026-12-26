@@ -48,7 +48,7 @@ REQ-01/02/15 → issue4 → JSON registry/stdlib validator + synthetic tests;
 review matrix. Human approval, actual access/sample counts/sizes/freeze/training-ready
 NOT RUN/PENDING. Veri lifecycle’ın ileri kabulü bu metadata tesliminden çıkarılmaz.
 
-## M2-WP01 izlenebilirlik — 2026-12-25
+## M2-WP01 izlenebilirlik — 2026-12-26
 
 REQ-07/08/11/16/17 → issue8 → rVFC/Canvas seçilmiş light-DOM video modülü,
 18 mock capture regresyonu ve ayrı gerçek Chromium üçer koşu/lifecycle/CORS kanıtı.

@@ -84,7 +84,7 @@ changes and legal authenticity still require review. Research-only M1/M4/M7 prop
 add annotation QC, re-annotation of old negatives, negative transfer/catastrophic
 forgetting and compute-budget risks; no model choice/training or new permission.
 
-## M2-WP01 — 2026-12-25
+## M2-WP01 — 2026-12-26
 
 R01/R17: controlled HTML5/rVFC capture and cross-origin Canvas rejection tested in
 real Chromium. Permitted third-party online source NOT RUN; platform support and

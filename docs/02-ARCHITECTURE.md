@@ -1,6 +1,6 @@
 # 02 — Sistem mimarisi
 
-2026-12-25 uygulama farkı: [M2-WP01](reports/M2-WP01.md) bağımsız TS HTML5
+2026-12-26 uygulama farkı: [M2-WP01](reports/M2-WP01.md) bağımsız TS HTML5
 capture modülü ve ayrı araştırma sayfası ekler. Popup/manifest sıfır izinli kalır;
 content script, transport ve korumalı output yoktur. Yalnız kontrollü light-DOM
 video ve CORS hata davranışı gerçek browser'da kanıtlandı; tam pipeline hâlâ plan.

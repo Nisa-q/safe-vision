@@ -2,7 +2,7 @@
 
 M2-WP01 controlled capture micro-measurements now exist; no AI/E2E benchmark.
 [Actual metrics and limits](reports/M2-WP01.md),
-[JSON evidence](reports/evidence/M2-WP01-BROWSER-2026-12-25.json).
+[JSON evidence](reports/evidence/M2-WP01-BROWSER-2026-12-26.json).
 Three repeats per method, five warm-up callbacks, same in-memory Blob,320×180 VP8.
 Callback FPS is distinct from unique decoded video throughput; rAF can reread pixels.
 Power/GPU/RSS/thermal state unmeasured; no statistical or target-product performance claim.
