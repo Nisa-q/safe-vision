@@ -3,16 +3,14 @@
 WP02 review mitigates two verified defects:3.14-only exception formatting in shared
 tools (per-file3.13 targets + actual interpreter CI) and existing-manifest read before
 full type inventory (lstat/no-follow before read, native POSIX FIFO regressions).
-Actual Colab/Drive compatibility/access, human rights/ethics and concurrent mutation
-risks remain OPEN. Runtime Python3.14 and M2 ownership are unchanged.
+One actual CPU-only Colab3.13.18 synthetic run is now verified against seven pinned source hashes. Future Colab compatibility/quota, Drive access, human rights/ethics and concurrent mutation risks remain OPEN; this is no model-stack or real-ingestion approval. Runtime Python3.14 and M2 ownership are unchanged.
 
 WP02 safety preparation: parser attacks mitigated by bounded ZIP path/type/CRC/size
 checks, expected archive SHA256, private temporary extraction and immutable manifest
 verification. No claim of hostile-concurrent-writer/crash durability or full DLP.
 Actual rights/ethics/consent, source grouping/label quality, quota and Drive proof remain
 OPEN; no risk closes because a synthetic smoke passed. Owner developer for parser/index
-tests; user/provider/institution/advisor for external decisions. TAR/RAR/7z, real Colab
-execution, media decode/annotation audit and transfer remain unsupported/NOT RUN.
+tests; user/provider/institution/advisor for external decisions. TAR/RAR/7z, real-media decode/annotation audit and transfer remain unsupported/NOT RUN. Actual CPU-only Colab synthetic execution is separately PASS; [proof](reports/evidence/M1-WP02-COLAB-SYNTHETIC.json).
 
 Open risks as of 3 Dec 2026. Probability/impact qualitative initial estimates; evidence updates each WP. Owner `developer` = user/authorized agent; `advisor` = academic approval; `manager` = planning/review. No risk declared closed without evidence.
 

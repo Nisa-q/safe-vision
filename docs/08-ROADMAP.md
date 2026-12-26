@@ -88,8 +88,7 @@ başlayabilir. Gerçek veri/Drive kanıtı olmadan WP02 de PARTIAL; WP03/M2/mode
 ## M1-WP02 kontrollü başlangıç
 
 Targeted review: Python3.13-compatible offline scripts and existing-stage metadata-before-read
-fixes implemented; actual3.13.18 CI smoke PASS. Pinned CPU notebook prepared, actual
-Colab/Drive still NOT RUN, WP02 PARTIAL, PR57 DRAFT/unmerged. [Evidence](reports/M1-WP02-REVIEW-REMEDIATION.md).
+fixes implemented; actual3.13.18 CI smoke PASS. Pinned CPU notebook executed by user: actual Colab PASS, seven source hashes verified. Drive/real ingestion NOT RUN, rights/ethics PENDING, WP02 PARTIAL, PR57 DRAFT/unmerged. [Evidence](reports/M1-WP02-REVIEW-REMEDIATION.md).
 M2 parallel workspace is separately managed; no M2 implementation is part of this task.
 
 PR49 squash main9af1cf3 ve gerçek main CI51767424798 beş iş SUCCESS sonrası issue5
@@ -98,3 +97,8 @@ staging/manifest/Git guard/sentetik smoke uygulanmış; gerçek hak/Drive/ingest
 kanıtları eksik, PARTIAL. [Teslim](reports/M1-WP02.md), [manuel plan](datasets/M1-WP02-INGESTION-PLAN.md).
 Issue4/M1 milestone OPEN, WP01 PARTIAL. User research directions approved, advisor/
 final taxonomy/rights/ethics pending. WP03/M2/model/training not started.
+
+
+## M1-WP02 Colab evidence accepted / WP03 plan only
+
+Synthetic/CPU-Colab technical preparation COMPLETE: [actual JSON](reports/evidence/M1-WP02-COLAB-SYNTHETIC.json), Python3.13.18, clean pinned source45d8bb5,7/7 hashes match GitHub. Whole WP02 remains PARTIAL; real rights/ethics PENDING, Drive and real ingestion NOT RUN; no merge. [Evidence acceptance](reports/M1-WP02-COLAB-EVIDENCE-ACCEPTANCE.md). [Next synthetic canonical/dedup/grouped split/annotation plan](datasets/M1-WP03-SYNTHETIC-TECHNICAL-PLAN.md) is PROPOSED/NOT STARTED, not authorization to implement WP03. M2 is managed independently.

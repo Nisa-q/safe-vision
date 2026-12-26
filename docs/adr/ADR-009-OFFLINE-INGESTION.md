@@ -83,5 +83,9 @@ The script owns all smoke logic; notebook is a thin bootstrap, validated safe re
 display and browser JSON download. Report v1 contains only allowlisted source hashes,
 revision/dirty state, actual Python, fixed checks/counts/artifact hashes and false real
 data/Drive/training-ready flags; no raw filenames/paths/errors or device/user metadata.
-Public source fetching is not dataset/model retrieval. Actual Colab run remains
-NOT RUN until the user executes it; CI3.13 is not Colab/Drive evidence.
+Public source fetching is not dataset/model retrieval. The earlier Colab NOT RUN state is superseded by the user-executed CPU-only JSON evidence below; CI3.13 itself is still not Colab/Drive evidence.
+
+
+## Actual CPU-Colab evidence acceptance
+
+User supplied the real report and manager independently verified it. Existing validator PASS; seven SHA256 values match full pinned GitHub bytes and local Git objects at45d8bb5fc122656cf5d8a6362baba501c469fa96. Original safe JSON is archived unchanged at [M1-WP02-COLAB-SYNTHETIC.json](../reports/evidence/M1-WP02-COLAB-SYNTHETIC.json). Source clean, Python3.13.18, all three checks PASS; real_data_accessed/drive_accessed/training_ready=false. Synthetic/Colab technical preparation COMPLETE; full WP02 PARTIAL. No runtime, architecture, dependency or authorization change; real rights/ethics/Drive/ingestion gates remain independent.

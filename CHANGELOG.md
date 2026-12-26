@@ -5,6 +5,7 @@ Keep a Changelog ve SemVer esas alınır; anlamlı değişiklikler burada, her c
 ## [Unreleased]
 
 ### Added
+- M1-WP02: verified actual user CPU-only Colab report archived unchanged, seven pinned GitHub source hashes checked; synthetic/Colab technical preparation COMPLETE while real rights/ethics/Drive/ingestion and full package remain pending/PARTIAL. WP03 synthetic canonical/dedup/split/annotation technical plan prepared only, not implemented.
 - M1-WP02 controlled offline preparation: scoped rights/ethics preflight before payload I/O, SHA256, bounded ZIP extraction, atomic content-addressed staging/manifests, generated geometric smoke and indexed-payload CI guard. Private Drive/Colab/manual sample-audit plans and rights checklist; DVC deferred, no new dependency. WP02 PARTIAL; real access/Drive/permissions absent.
 - M1-WP01: metadata-only dataset registry, stdlib rights/lifecycle/history validation and synthetic tests in existing CI; primary-source audit, provisional taxonomy/shortlists and remote-only ingestion direction. Human rights/ethics/age decisions remain pending.
 - Standalone project AGENTS rules separated from optional private local methodology; before/after responsibility map, no publication of user file.

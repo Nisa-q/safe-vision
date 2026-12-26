@@ -109,3 +109,6 @@ remain. Full offline import graph parses with3.13 grammar AND is compiled/execut
 by actual CPython3.13 in required docs CI. Python3.14 backend tests remain separate.
 Safe report allowlist/extra private fields/exception omission, CPU-only pinned notebook,
 explicit notebook inventory and source-only privacy rules tested. [Remediation](reports/M1-WP02-REVIEW-REMEDIATION.md).
+
+
+Actual WP02 CPU-Colab user evidence is archived after existing report validation and exact seven-file SHA256 comparison to pinned GitHub bytes/local Git blobs. This is separate from CI/local smoke. [Acceptance evidence](reports/M1-WP02-COLAB-EVIDENCE-ACCEPTANCE.md); original historical test reports remain unchanged. WP03 synthetic test protocol is a plan only, no implementation.

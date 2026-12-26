@@ -3,7 +3,7 @@
 Targeted readiness update: existing-stage type checks now precede every manifest
 read; actual Python3.13.18 CI smoke PASS. [CPU-only pinned notebook steps](M1-WP02-COLAB-SMOKE.md)
 and [review report](../reports/M1-WP02-REVIEW-REMEDIATION.md) supersede the earlier
-absence of a notebook/3.13 proof. Actual Colab/Drive and real ingestion remain NOT RUN.
+absence of a notebook/3.13 proof. Actual user CPU-only Colab smoke is now PASS with [validated evidence](../reports/evidence/M1-WP02-COLAB-SYNTHETIC.json); Drive and real ingestion remain NOT RUN.
 
 **PARTIAL.** Bu teslim yalnız çevrimdışı güvenlik altyapısı ve sentetik smoke'tur.
 Kullanıcı araştırma yönü7–12 yaş, sigara/CigDet ve fiziksel şiddet-kavga/UBI-Fights/VID
@@ -114,8 +114,7 @@ SafeVision/00-datasets/
 ```
 
 Colab'da ilk ileriki adım GPU gerektirmeyen sentetik smoke ve ortam uyum kontrolüdür;
-bu kodun gerçek Colab çalışması henüz NOT RUN. Python3.14 yerel/CI başarısı farklı
-Colab sürümünü doğrulamaz; runtime paketi veya ağır ML dependency kurmak varsayılmaz.
+gerçek kullanıcı CPU-Colab3.13.18 smoke artık PASS ve kaynak hash'leri doğrulandı. Bu tek koşu gelecekteki Colab sürümünü veya gerçek medya/Drive kullanımını doğrulamaz; runtime paketi veya ağır ML dependency kurmak varsayılmaz.
 Sonra ancak ayrı hak/etik/yürütme izniyle küçük subset remote scratch'te denenebilir.
 Drive bağlama ve upload için ayrı kullanıcı talimatı gerekir. DVC **DEFERRED**:
 [ADR-009](../adr/ADR-009-OFFLINE-INGESTION.md); bugün manifest+hash yeterli, yeni dependency yok.

@@ -103,7 +103,7 @@ Drive identifiers or environment-variable dumps belong in the report.
 Runtime Python3.14.2 is unchanged. Seven shared stdlib ingestion/registry scripts use
 per-file Python3.13 formatter targets. Core45d8bb5 / [CI51772060501](https://github.com/Nisa-q/safe-vision/actions/runs/51772060501)
 actually selected CPython3.13.18, compiled the import graph and passed synthetic repeat
-smoke/index guard. Local3.13 unavailable; actual Colab smoke NOT RUN. This is separate
+smoke/index guard. Local3.13 unavailable; user actual CPU-only Colab3.13.18 smoke now PASS, source/syntax/repeat PASS, clean pinned source and7/7 GitHub file hashes verified: [JSON](reports/evidence/M1-WP02-COLAB-SYNTHETIC.json). This is separate
 from M0's frozen GPU evidence and does not approve a model/training stack or Drive.
 The output-free [CPU ingestion notebook](../ml/notebooks/01_synthetic_ingestion_smoke.ipynb)
 pins the tested core SHA; [user steps](datasets/M1-WP02-COLAB-SMOKE.md).

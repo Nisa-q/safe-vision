@@ -1,8 +1,6 @@
 # M1-WP02 — CPU Colab synthetic smoke: kullanıcı adımları
 
-**Hazır notebook, henüz gerçek Colab sonucu değil.** WP02 PARTIAL ve PR57 DRAFT
-kalır. CI'da gerçek CPython3.13.18 syntax/synthetic smoke PASS; yerel3.13 yok,
-bu notebook'un Colab çalışması NOT RUN. Drive ve gerçek dataset ingestion yetkisi yok.
+**Gerçek kullanıcı CPU-Colab koşusu PASS ve kanıt doğrulandı.** Python3.13.18, temiz pinned source ve7/7 GitHub kaynak hash eşleşmesi: [orijinal JSON](../reports/evidence/M1-WP02-COLAB-SYNTHETIC.json), [kabul kaydı](../reports/M1-WP02-COLAB-EVIDENCE-ACCEPTANCE.md). Sentetik/Colab teknik hazırlık COMPLETE; bütünsel WP02 PARTIAL, PR57 DRAFT/unmerged. Yerel3.13 hâlâ yok; Drive ve gerçek dataset ingestion yetkisi yok. Aşağıdaki adımlar gerektiğinde tekrar koşu içindir; mevcut kanıt için yeniden çalıştırma gerekmiyor.
 
 ## Kullanıcının yapacağı adımlar
 
@@ -54,7 +52,6 @@ FAIL, eksik rapor veya exit0 dışı sonuç başarı değildir. İndirilmiş all
 bu sohbet üzerinden paylaşabilirsiniz; ham medya/Drive linki gerekmez.
 
 Çalıştırılmış notebook'u repo'ya commit etmeyin: kaynak çıktısız, execution_count=null,
-attachments/özel metadata olmadan kalır. Bugünkü notebook'un hazırlığı gerçek Colab
-kanıtı sayılmaz; kullanıcı JSON'u incelemeden durum Colab NOT RUN olarak korunur.
+attachments/özel metadata olmadan kalır. Artık gerçek kullanıcı JSON'u validator/source/hash kontrollerinden geçti ve arşivlendi; bu kanıt yalnız sentetik CPU koşusuna aittir, Drive veya gerçek veri izni değildir.
 Sağlayıcı/etik/danışman ve Drive izinleri [ayrı kontrol listesinde](M1-WP02-INGESTION-PLAN.md)
 PENDING. WP03/M2/model eğitimi veya sağlayıcı mesajı bu testin parçası değildir.

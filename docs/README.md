@@ -61,3 +61,6 @@ records pending-date and squash-safe bootstrap regressions; prior reports remain
 
 [WP02 targeted remediation](reports/M1-WP02-REVIEW-REMEDIATION.md),
 [CPU-only Colab smoke user steps](datasets/M1-WP02-COLAB-SMOKE.md).
+
+
+[WP02 real CPU-Colab evidence acceptance](reports/M1-WP02-COLAB-EVIDENCE-ACCEPTANCE.md), [safe JSON](reports/evidence/M1-WP02-COLAB-SYNTHETIC.json), [WP03 synthetic technical plan — NOT STARTED](datasets/M1-WP03-SYNTHETIC-TECHNICAL-PLAN.md).
