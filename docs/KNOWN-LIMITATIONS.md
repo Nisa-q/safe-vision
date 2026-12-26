@@ -11,8 +11,12 @@ Ses mute-only; duyulabilir audio routing ve A/V drift NOT RUN. VOD geleceğe see
 edebilir, live-like stream edemez; bu gerçek ağ canlı yayın testi değildir.
 Capture-to-canvas süreleri ekran/ses uçtan uca gecikmesi veya AI throughput değildir.
 WP02 PARTIAL; [kanıt ve kalan gate'ler](reports/M2-WP02.md). M2 açık, WP03 başlamadı.
-Son entry/Restart revizyonunun native serisi kullanıcı Escape ile Computer Use'u
-durdurduğundan NOT RUN/BLOCKED; önceki373 kare/timeout gözlemi son benchmark değildir.
+Son entry/Restart revizyonunda ajan UI otomasyonu kullanıcı Escape sonrası BLOCKED.
+Kullanıcı-assisted494 kare/33.4s foreground Restart/Pause PASS; ilk93 kare koşusu
+FRAME_TIMEOUT/kesintisiz capture FAIL. Neden doğrulanmadı, diğer native gate'ler
+NOT RUN. Kullanıcı195 kare live-like, removal BLOCKED, reload cleanup ve gri output
+fullscreen smoke PASS sağladı; ilk-kare/hostile concealment sertifikası değildir.
+Önceki373 kare/timeout gözlemi son benchmark değildir.
 M1'in kabul/hak/veri durumları değişmedi; eski aşağıdaki WP01 durumları tarihseldir.
 
 Güncel kabul: M2-WP01 COMPLETE/ACCEPTED ve kullanıcı/manager loaded-MV3 popup smoke

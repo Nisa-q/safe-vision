@@ -72,5 +72,12 @@ fetch eklenmez; generated VOD Blob/track/timer sayfadan ayrılınca bırakılır
 
 [WP02 raporu](../reports/M2-WP02.md),
 [manuel test rehberi](../testing/M2-WP02-MANUAL.md). Mock testler native loaded-MV3
-kanıtı değildir. WP01/ADR011 ve M1/ADR010 geçmişi değiştirilmez. M2 milestone açık;
+kanıtı değildir. Ajan UI otomasyonu kullanıcı Escape sonrası blocked; kullanıcı
+son build'den93 kare FRAME_TIMEOUT ve foreground Restart/Pause494 kare/33.4s
+RUNNING JSON'larını sağladı. İlki kesintisiz capture FAIL, ikincisi kısa kontrollü
+koşu PASS; neden/uzun oturum güvenilirliği açık. Native otomasyon rerun'ı değildir.
+Ayrıca kullanıcı195 kare live-like/9.934s, removal/BLOCKED, reload cleanup ve gri
+Canvas fullscreen smoke kanıtını sağladı. Native seek/resize/DPR-change sayısal
+gate'leri ve gerçek audio/hostile-page/platform desteği açık kalır.
+WP01/ADR011 ve M1/ADR010 geçmişi değiştirilmez. M2 milestone açık;
 WP03 başlamadı. Dış platform ve güvenilir concealment açık risklerdir.

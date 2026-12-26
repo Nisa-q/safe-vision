@@ -5,9 +5,12 @@ Nihai hedef normal çevrimiçi videoda eklentidir; bu sayfa yalnız kendi sentet
 geometrik videosuyla mekanizmayı test eder. Dosya yüklemeyin, üçüncü taraf medya
 veya kişisel tarayıcı görüntüsü paylaşmayın.
 
-Teslimde son runtime native serisi NOT RUN/BLOCKED kaldı: kullanıcı Computer Use'u
-fiziksel Escape ile durdurdu. Önceki373 kare + timeout gözlemi son Restart build'inin
-kabulü değildir. Aşağıdaki adımlar kalan doğrulama içindir, PASS varsayılmaz.
+Teslimde ajan UI otomasyonu Escape sonrası BLOCKED kaldı. Kullanıcı-assisted
+foreground Restart/Pause494 kare JSON'u PASS; ilk93 kare koşusunda timeout FAIL
+korunur. Live-like195 kare/pause, removal BLOCKED, reload cleanup ve gri output
+fullscreen kullanıcı-assisted smoke PASS. Önceki373 kare gözlemi son build'in
+kabulü değildir. Aşağıdaki adımlar
+kalan doğrulama/tekrar içindir; henüz uygulanmamış adımlar PASS varsayılmaz.
 
 ## Kullanıcı Chrome adımları
 

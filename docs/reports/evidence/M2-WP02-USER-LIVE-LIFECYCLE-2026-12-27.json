@@ -1,0 +1,91 @@
+{
+  "provenance": "User executed on-page controls and pasted two native Chrome snapshots; not agent UI automation",
+  "live_pause_snapshot": {
+    "version": 1,
+    "phase": "RUNNING",
+    "reason": "RESEARCH_ONLY",
+    "protectionAvailable": false,
+    "captureInput": "HTMLVideoElement",
+    "output": "HTMLCanvasElement",
+    "transform": "monochrome-invert-v1",
+    "frames": 195,
+    "intervalMs": 9934.200000017881,
+    "callbackFps": 19.5284975136046,
+    "captureToCanvasMeanMs": 1.9143589745729397,
+    "captureToCanvasP95Ms": 2.699999988079071,
+    "timing": "live-no-forward-seek",
+    "mediaTimeSeconds": 14.605602,
+    "generation": 29,
+    "resolution": {
+      "width": 320,
+      "height": 180
+    },
+    "geometry": {
+      "css": {
+        "x": 20.000010384453674,
+        "y": 242.93353271484375,
+        "width": 599.1898328993055,
+        "height": 337.0442810058594
+      },
+      "physical": {
+        "x": 32,
+        "y": 399,
+        "width": 988,
+        "height": 556
+      },
+      "dpr": 1.6458333730697632
+    },
+    "paused": true,
+    "muted": true,
+    "sourceBlackened": true,
+    "coverConnected": true,
+    "fullscreen": false,
+    "processedOutputRecaptured": false
+  },
+  "after_remove_input_snapshot": {
+    "version": 1,
+    "phase": "BLOCKED",
+    "reason": "RAW_CONCEALMENT_LOST",
+    "protectionAvailable": false,
+    "captureInput": "HTMLVideoElement",
+    "output": "HTMLCanvasElement",
+    "transform": "monochrome-invert-v1",
+    "frames": 195,
+    "intervalMs": 9934.200000017881,
+    "callbackFps": 19.5284975136046,
+    "captureToCanvasMeanMs": 1.9143589745729397,
+    "captureToCanvasP95Ms": 2.699999988079071,
+    "timing": "live-no-forward-seek",
+    "mediaTimeSeconds": 14.605602,
+    "generation": 29,
+    "resolution": {
+      "width": 320,
+      "height": 180
+    },
+    "geometry": {
+      "css": {
+        "x": 20.000010384453674,
+        "y": 242.93353271484375,
+        "width": 599.1898328993055,
+        "height": 337.0442810058594
+      },
+      "physical": {
+        "x": 32,
+        "y": 399,
+        "width": 988,
+        "height": 556
+      },
+      "dpr": 1.6458333730697632
+    },
+    "paused": true,
+    "muted": true,
+    "sourceBlackened": true,
+    "coverConnected": true,
+    "fullscreen": false,
+    "processedOutputRecaptured": false
+  },
+  "user_reported_after_reload": "No loaded-extension capture yet.",
+  "user_reported_fullscreen_visual": "Gray moving shapes/squares",
+  "vod_seek_resize_numeric_snapshot": null,
+  "source_change_before_restart_snapshot": null
+}

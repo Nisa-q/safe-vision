@@ -16,9 +16,13 @@ fixture'ı, tek-video capture, ayrı deterministik Canvas ve araştırma conceal
 0.0.2 yalnız activeTab/scripting; tabCapture/offscreen gerekmiyor ve uygulanmadı.
 [Rapor](reports/M2-WP02.md), [ADR012](adr/ADR-012-CONTROLLED-MV3-PLAYER.md),
 [Chrome rehberi](testing/M2-WP02-MANUAL.md). 57 extension/247 backend yerel test PASS;
-native son seri kullanıcı Computer Use'u durdurduğu için NOT RUN/BLOCKED; önceki
-373 kare/FRAME_TIMEOUT gözlemi son artifact benchmark'ı değildir. Bağımsız manager
-kabulü beklenir; WP02 merge
+ajan native UI otomasyonu kullanıcı Escape sonrası BLOCKED. Kullanıcı-assisted
+son VOD JSON: ilk93 kare FRAME_TIMEOUT (kesintisiz capture FAIL), foreground
+Restart/Pause494 kare/33.399s/14.7608FPS/mean2.0413ms PASS kısa örnek.
+Live-like195 kare/9.934s/19.5285FPS, removal BLOCKED, reload cleanup ve fullscreende
+gri Canvas kullanıcı-assisted smoke PASS. Diğer native gate'ler raporda NOT RUN;
+timeout nedeni açık. Önceki373 kare gözlemi
+son artifact benchmark'ı değildir. Bağımsız manager kabulü beklenir; WP02 merge
 edilmez, issue9/M2 OPEN, WP03/transport/model başlamadı. Hedef çevrimiçi video
 eklentisi olarak tanımlanmaya devam eder; video upload akışı eklenmedi.
 YouTube/canlı platform desteği ve güvenli çocuk oynatımı doğrulanmadı.

@@ -121,17 +121,48 @@
       "sourceBlackened": false
     },
     "final_implementation_loaded_mv3_suite": {
-      "status": "NOT RUN",
+      "status": "PARTIAL",
       "blocker": "Final entry adds explicit on-page Restart; user physically stopped Computer Use with Escape. User subsequently confirmed final reload/VOD Start/visible Chrome, but Computer Use still refused access. No successful further UI actions performed.",
       "not_run": [
-        "foreground FPS/latency",
-        "visible transformed output",
-        "pause/resume/seek/restart",
-        "resize/DPR/fullscreen",
-        "source change/removal/navigation",
-        "live-like capture",
-        "native recursion/concealment",
-        "audible audio routing/A-V sync"
+        "native seek/resize numeric verification",
+        "native DPR change",
+        "source-change fail-closed transition before Restart",
+        "audible audio/A-V sync",
+        "hostile page/first-frame/PiP guarantees",
+        "network-live/YouTube/other platforms"
+      ]
+    },
+    "user_supplied_latest_snapshot": {
+      "artifact": "M2-WP02-USER-VOD-2026-12-27.json",
+      "provenance": "User pasted current page JSON after reporting final reload/Start; not an independent agent rerun and no embedded source fingerprint",
+      "frames": 93,
+      "computed_callback_fps_matches": true,
+      "capture_startup": "PASS (user-supplied 93-frame snapshot)",
+      "sustained_capture": "FAIL in this run: FRAME_TIMEOUT; cause unresolved",
+      "reported_error_state": "BLOCKED, protectionAvailable false, paused/muted/blackened/cover true"
+    },
+    "user_supplied_foreground_restart_pause": {
+      "artifact": "M2-WP02-USER-VOD-RESTART-2026-12-27.json",
+      "provenance": "User instructed to Restart, keep Chrome foreground, then Pause and paste JSON; user-executed native evidence, not agent automation",
+      "snapshot_consistency": "PASS: RUNNING/paused/muted, 494 frames, FPS arithmetic matches; protectionAvailable false",
+      "observed_callback_interval_ms": 33399.30000001192,
+      "short_foreground_capture_restart_pause": "PASS (user-supplied snapshot)",
+      "earlier_timeout": "Preserved as FAIL in earlier run; cause not established by this successful retry"
+    },
+    "user_supplied_live_lifecycle": {
+      "artifact": "M2-WP02-USER-LIVE-LIFECYCLE-2026-12-27.json",
+      "short_live_like_capture_pause": "PASS: 195 frames / 9934.2ms, 19.5285FPS, mean1.9144ms, p952.7000ms; 195 cost samples",
+      "resolution": "320x180, DPR1.645833373",
+      "removed_source": "PASS controlled failure: RAW_CONCEALMENT_LOST/BLOCKED, frames unchanged195, paused/muted/blackened/cover true, protection false",
+      "reload_cleanup": "PASS user text: No loaded-extension capture yet.",
+      "fullscreen_visual_smoke": "PASS user confirmation: gray moving shapes/squares visible; not first-frame exposure certification",
+      "remaining": [
+        "native seek/resize numeric verification",
+        "native DPR change",
+        "source-change fail-closed transition before Restart",
+        "audible audio/A-V sync",
+        "hostile page/first-frame/PiP guarantees",
+        "network-live/YouTube/other platforms"
       ]
     }
   },

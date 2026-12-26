@@ -7,7 +7,11 @@ watchdog ve restart sayacı sıfırlamayı kapsar. Unit/mock sonuçları native 
 kanıtı değildir. [WP02 raporu](reports/M2-WP02.md), [Chrome rehberi](testing/M2-WP02-MANUAL.md).
 Son native ölçüm ve NOT RUN gate'leri raporda ayrıca belirtilir; sessiz fixture
 gerçek audio routing/A-V sync veya YouTube/canlı platform desteğini doğrulamaz.
-Son native seri kullanıcı Escape ile Computer Use'u durdurduğu için NOT RUN/BLOCKED.
+Ajan UI otomasyonu Escape sonrası BLOCKED; kullanıcı-assisted93 kare timeout ve
+494 kare foreground Restart/Pause JSON'ları ayrı provenance ile rapordadır.
+Kullanıcı195 kare live-like/pause, removal sonrası değişmeyen sayaç/BLOCKED JSON'u,
+reload cleanup ve gri Canvas fullscreen beyanını da verdi. Native resize/DPR-change,
+seek sayısal doğrulaması ve source-change geçişi NOT RUN kalır.
 Aşağıdaki WP01 test sayıları ve sıfır izin kayıtları tarihsel sürüme aittir.
 
 Güncel entegrasyon:247 backend/33 extension regression suite; runtime kaynakları
