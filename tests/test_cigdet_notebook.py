@@ -68,3 +68,39 @@ def test_new_notebook_is_explicitly_allowed_in_git() -> None:
         capture_output=True,
     )
     assert result.returncode == 1
+
+
+def test_existing_private_raw_is_verified_without_overwrite(tmp_path: Path) -> None:
+    import pytest
+
+    from scripts.canonical_data import digest
+    from scripts.cigdet_audit import no_links
+    from scripts.cigdet_pilot import PILOT_LIMITS
+    from scripts.ingestion import sha256_file
+
+    cell = next(c for c in notebook()["cells"] if c["id"] == "extract")
+    function = next(
+        n
+        for n in ast.parse("".join(cell["source"])).body
+        if isinstance(n, ast.FunctionDef) and n.name == "existing_raw"
+    )
+    ns: dict[str, Any] = {
+        "no_links": no_links,
+        "sha256_file": sha256_file,
+        "PILOT_LIMITS": PILOT_LIMITS,
+    }
+    exec(
+        compile(ast.Module(body=[function], type_ignores=[]), "<own-raw-reuse-contract>", "exec"),
+        ns,
+    )
+    body = b"own fixture only"
+    receipt = {"archive_bytes": len(body), "archive_sha256": digest(body)}
+    path = tmp_path / "own.zip"
+    assert ns["existing_raw"](path, receipt) is None
+    path.write_bytes(body)
+    assert ns["existing_raw"](path, receipt) == path and path.read_bytes() == body
+    changed = b"x" * len(body)
+    path.write_bytes(changed)
+    with pytest.raises(RuntimeError):
+        ns["existing_raw"](path, receipt)
+    assert path.read_bytes() == changed

@@ -91,7 +91,8 @@ jobs:
       - name: Python 3.13 canonical preparation smoke
         run: python scripts/prepare_synthetic_data.py --require-python-313 --output ingestion-runs/wp03-ci
       - name: Install inspection-only image decoder
-        run: python -m pip install --only-binary=:all: Pillow==13.0.0
+        run: |
+          python -m pip install --only-binary=:all: Pillow==13.0.0
       - name: Python 3.13 inspection decoder smoke (own fixture only)
         run: python scripts/cigdet_pilot_smoke.py
       - name: Python 3.13 indexed payload guard

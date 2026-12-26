@@ -5,8 +5,8 @@
 35 existing new pilot tests preserved: own PNG decoder/YOLO quality, missing/empty/
 invalid labels, duplicate/leakage flags, preview integrity, separate review events,
 registry-gate-before-I/O, official source/size/checksum/redirect rejection and bounded
-streaming. Four notebook contracts add pinned source, privacy/12-stage source,
-failed-gate skip behavior and explicit inventory tracking. No real CigDet fixture,
+streaming. Five notebook contracts add pinned source, privacy/12-stage source,
+failed-gate skip behavior, verified raw reuse and explicit inventory tracking. No real CigDet fixture,
 OAuth/Drive/network payload or fabricated human approval in public CI. Actual3.13
 own-image decoder smoke supplements3.14 tests; real Colab/widget/real-data NOT RUN.
 

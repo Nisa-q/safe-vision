@@ -7,7 +7,7 @@
 - Branch / commit / PR / CI: codex/m1-cigdet-inspection-pilot, base
   23edae0fd9a7e5ecfb6402aa84cd2a1653088867 / mainCI51970714897 all5 SUCCESS verified.
   Tool implementation/pinned notebook source cbeb0fa893f31d363e9a6dbef85af2d55a29f4d5.
-  Final delivery commit/draft PR/exact-head CI are recorded in PR checks and final
+  [Draft PR60](https://github.com/Nisa-q/safe-vision/pull/60) / final commit/exact-head CI are recorded in PR checks and final
   handoff; PR remains draft/unmerged for independent manager review.
 
 ## Actual outputs
@@ -75,10 +75,10 @@ Python `.venv/Scripts/python.exe`3.14.2, Ruff `.venv/Scripts/ruff.exe`.
 
 | Command | Exit | Actual result |
 |---|---|---|
-| python -m pytest -q | 0 | 286 passed (247 existing +35 preserved pilot +4 notebook) |
-| python -m pytest tests/test_cigdet_notebook.py tests/test_cigdet_pilot.py -q | 0 | 39 passed |
+| python -m pytest -q | 0 | 287 passed (247 existing +35 preserved pilot +5 notebook) |
+| python -m pytest tests/test_cigdet_notebook.py tests/test_cigdet_pilot.py -q | 0 | 40 passed |
 | ruff check . | 0 | PASS |
-| ruff format --check . | 0 | 139 files formatted |
+| ruff format --check . | 0 | PASS (140 files at final local check) |
 | python -m pyright | 0 | 0 errors/warnings after typed-list correction |
 | python scripts/smoke_health.py | 0 | real loopback/process cleanup PASS |
 | npm run lint / format:check / typecheck | 0 each | PASS |
@@ -100,7 +100,7 @@ without network in tests. No new action pin/permission or gate bypass.
 ## Acceptance and artifacts
 
 PASS: source-only notebook privacy/pinning/12 stages/failed-gate skip, existing35
-regressions retained, new notebook contracts, safe stream/metadata/redirect and
+regressions retained, five notebook contracts, safe stream/metadata/redirect and
 no-I/O-before-approval tests, actual own-image decode/preview and immutable review events.
 PENDING: independent manager delivery acceptance and scope policy decision.
 NOT RUN: real Colab, Drive folders/mount/copy, official payload download/extraction,
@@ -149,5 +149,14 @@ run environment/source then user-controlled Drive mount/folders. Current cell4 s
 stop with PROJECT_POLICY_PENDING. Manager decides the narrow internal policy, not
 an invented external IRB requirement; only then run5-12 with normal official access.
 Use previous/next/boxes/zoom/split/filter and separate review events; optionally download
-only aggregate JSON. Detailed steps are in the Turkish guide. Draft PR unmerged;
+only aggregate JSON. Detailed steps are in the Turkish guide. [Draft PR60](https://github.com/Nisa-q/safe-vision/pull/60) unmerged;
 manager review awaited; no next work package started.
+
+## Final review corrections
+
+Initial push CI52013921439 on b507d477 failed before jobs due to the unquoted YAML
+pip command containing a colon/space. Command moved to a YAML block; no failed test
+was hidden or skipped. Subsequent exact-head CI is verified in the final handoff/PR.
+Existing private raw archive reuse now verifies regular type/size/SHA first; equal
+bytes reused without overwrite, mismatches fail. Own-byte regression added; source
+module pin cbeb0fa remains unchanged. Other private reports retain unique run IDs.

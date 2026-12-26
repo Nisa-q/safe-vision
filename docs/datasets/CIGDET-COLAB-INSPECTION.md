@@ -78,7 +78,8 @@ Branch push edilmeden bağlantı çalışmaz; teslimde aynı draft PR üzerinden
     Dosya adları/row refs/private yollar/previews/manual notlar summary'ye konmaz.
 17. Private raporlar `reports/dataset_audits/cigdet-v1/<run-id>/` altında; raw arşiv
     `datasets/raw/cigdet-v1/1/<sha>/`, manifest `datasets/interim/.../<run-id>/` altındadır.
-    Aynı private çıktı adı varsa overwrite yerine hata verir; yeni runtime/run-id kullanın.
+    Aynı raw arşiv varsa tür/boyut/SHA eşleşerek tekrar kullanılır; mismatch overwrite
+    edilmez. Diğer aynı private rapor adları hata verir; yeni runtime/run-id kullanın.
 18. Gerçek sonuç ve manual audit geldikten sonra bbox düzeltmesi, negatif/hard-negative
     bütçesi, offline SAM için bbox uygunluğu ve küçük nesne/çeşitlilik önerileri hazırlanır.
     Şu anda bu sorular **NOT RUN / yetersiz kanıt**. CigDet, Smoker Detection Smoking

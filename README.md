@@ -257,7 +257,7 @@ npm run build
 npm run verify:build
 ```
 
-This branch has **286 backend tests and 33 extension tests**. The real-process
+This branch has **287 backend tests and 33 extension tests**. The real-process
 privacy regression checks a synthetic failure's response, stdout/stderr, recovery and child
 cleanup. These are software checks, not AI accuracy or safety-efficacy measurements.
 
