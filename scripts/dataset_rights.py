@@ -181,7 +181,24 @@ def validate_rights(record: dict[str, Any], document: dict[str, Any], path: str)
                 for key in ("owner_authority", "manager_authority", "assessment"):
                     text(project[key], path)
                     refs([project[key]], nonempty=True, readable=True)
+                    require(
+                        sources[project[key]]["kind"] == "decision_record",
+                        path,
+                        "license/docs cannot substitute an owner/manager assessment decision",
+                    )
                     require(project[key] in entry["evidence"], path, "review evidence omitted")
+                require(
+                    len(
+                        {
+                            project["owner_authority"],
+                            project["manager_authority"],
+                            project["assessment"],
+                        }
+                    )
+                    == 3,
+                    path,
+                    "review roles need distinct records",
+                )
                 strings(project["controls"], path)
                 require(
                     set(project["controls"]) == CIGDET_CONTROLS,

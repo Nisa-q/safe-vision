@@ -71,6 +71,8 @@ def test_actual_scope_activates_only_four_cigdet_operations() -> None:
         "conditional",
         "reviewer",
         "permission",
+        "license-as-manager",
+        "duplicate-authority",
     ],
 )
 def test_narrow_review_cannot_expand_or_manufacture_ethics(mutation: str) -> None:
@@ -94,6 +96,11 @@ def test_narrow_review_cannot_expand_or_manufacture_ethics(mutation: str) -> Non
                 "assessment": "assessment",
             }[mutation]
         ] = "unknown-evidence"
+    elif mutation == "license-as-manager":
+        project["manager_authority"] = "cigdet"
+        entry["evidence"].append("cigdet")
+    elif mutation == "duplicate-authority":
+        project["manager_authority"] = project["owner_authority"]
     elif mutation == "controls":
         project["controls"].pop()
     elif mutation == "institution":
