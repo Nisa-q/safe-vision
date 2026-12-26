@@ -1,5 +1,14 @@
 # 03 — Modül sözleşmeleri ve protokol
 
+WP02 yalnız yerel DOM araştırma sözleşmesi ekler: popup'ın top-frame ISOLATED script
+injection'ı exact loopback allowlist ile sınırlıdır. Runtime kontrolü yalnız kendi
+extension popup sender'ından SV_DEMO_STATUS/SV_DEMO_STOP kabul eder; tab sender ve
+diğer mesaj reddedilir. Version1 aggregate snapshot phase/reason, sabit false
+protectionAvailable, frame sayısı, native çözünürlük/CSS contain/DPR koordinatları
+ve sınırlı CPU maliyeti içerir; kaynak URL/piksel taşımaz. Bu FastAPI/wire protokolü
+değildir. Tek seçilmiş video → ayrı Canvas; source gizleme yalnız kontrollü fixture
+deneyidir. [ADR012](adr/ADR-012-CONTROLLED-MV3-PLAYER.md).
+
 M2-WP01 gerçek yerel capture sınırı: `VideoCapture` callback'i `CapturedFrame`
 verir: generation, mediaTimeSeconds, timestampSource (mediaTime/currentTime),
 width/height, paused, playbackRate, captureTimeMs, processingMs, RGBA ImageData.

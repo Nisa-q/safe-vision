@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "work_package": "M2-WP02",
+  "status": "PARTIAL",
+  "recorded_date_local": "2026-12-27",
+  "extension_version": "0.0.2",
+  "implementation_commit": "231d36b29a6ed8b5ae448f8eeb565024f5cb6f8f",
+  "base_main": "23edae0fd9a7e5ecfb6402aa84cd2a1653088867",
+  "source_git_blob_sha256": {
+    "apps/extension/src/capture.ts": "ba3d627167b58875fad45fcd1aad8ae091c76abe25064e70121520fd5bb8dcfb",
+    "apps/extension/src/controlled-player.ts": "4f04e35d029f2f33858ac2752cdafd698971bf706bb98d8c6bde8ba6989a0f30",
+    "apps/extension/src/controlled-entry.ts": "af95f3f1fc707fa353e76b598ce2cb2a88f09c565c32f20739c7698bae3bc942",
+    "apps/extension/src/controlled-fixture.ts": "70758c235428cd9ace52aa1c2f6437201a69821083a2bbf366265c85fe68d923",
+    "apps/extension/src/popup.ts": "e79007fcf9fae67b30ee74b862a46fddc0d55399b6156f34af599cfa9cb40d29",
+    "apps/extension/public/controlled-fixture.html": "ed2de9bfacc62fbd7683c6297c2229474e143f35aa4fa2103f68ec3ec9ebdc2f",
+    "apps/extension/public/manifest.json": "a2cef2d551cd883c27d90a8abe2f86d9000a38cbcab843d9eae7a9873426e9b1",
+    "apps/extension/build.mjs": "98cbbee84d75eb3de173c99fe512b38912e17b2028223bccb9e1106533521753",
+    "apps/extension/package-lock.json": "6f9c89f83996ef7cc30cfac613cb92bca48c055e1b24c17a039b89231c682647"
+  },
+  "build_byte_sha256": {
+    "controlled-entry.js": "822eab58e5baae9d594a8a07c325b78de4ae9c16ba8e22921f0a55b2c6b8b1df",
+    "controlled-fixture.js": "25f980d82450a0aa2e0783284c81f9f0fd6b94b6aba7302fffee52a51401f89b",
+    "controlled-fixture.html": "ed2de9bfacc62fbd7683c6297c2229474e143f35aa4fa2103f68ec3ec9ebdc2f",
+    "popup.js": "bb97c8da039cbf47bb50765c5899eac236f84dc42134f35b441751151439c07b",
+    "manifest.json": "a2cef2d551cd883c27d90a8abe2f86d9000a38cbcab843d9eae7a9873426e9b1"
+  },
+  "environment": {
+    "os": "Windows",
+    "python": "3.14.2",
+    "node": "24.15.0",
+    "npm": "11.12.1",
+    "chrome_exe_product_version": "159.0.8154.113"
+  },
+  "local_checks": {
+    "extension_lint_format_typecheck_build_verify": {
+      "status": "PASS",
+      "exit_code": 0
+    },
+    "extension_tests": {
+      "status": "PASS",
+      "exit_code": 0,
+      "tests_passed": 57,
+      "test_files": 6,
+      "duration_seconds": 9.09
+    },
+    "backend_pytest": {
+      "status": "PASS",
+      "exit_code": 0,
+      "tests_passed": 247,
+      "duration_seconds": 18.63
+    },
+    "ruff": {
+      "status": "PASS",
+      "exit_code": 0,
+      "formatted_files_checked": 131
+    },
+    "health_loopback_cleanup": {
+      "status": "PASS",
+      "exit_code": 0
+    },
+    "notebook_checker": {
+      "status": "PASS",
+      "exit_code": 0,
+      "notebooks": 2
+    },
+    "docs_checker": {
+      "status": "PASS",
+      "exit_code": 0,
+      "markdown_files": 101
+    },
+    "registry_history": {
+      "status": "PASS",
+      "exit_code": 0,
+      "candidates": 17,
+      "training_ready": false
+    },
+    "indexed_payload_guard": {
+      "status": "PASS",
+      "exit_code": 0,
+      "prohibited_paths": 0
+    },
+    "local_pyright": {
+      "status": "NOT RUN",
+      "reason": "Previously blocked by Windows Application Control; policy not bypassed; exact-head CI checked separately"
+    }
+  },
+  "native": {
+    "fixture": "owned silent geometric 320x180; in-memory VOD / canvas-stream live-like",
+    "user_supplied": [
+      "Unpacked extension 0.0.2 loaded",
+      "Popup Start clicked and closed before resumed session",
+      "Final Restart build reloaded; VOD Start completed and Chrome visible, reported after Computer Use interruption"
+    ],
+    "recovered_pre_restart_entry_observation": {
+      "evidence_method": "Agent read native Chrome AX textarea and screenshot after resumption; this is not the final implementation entry revision",
+      "source_fingerprint": null,
+      "phase": "BLOCKED",
+      "reason": "FRAME_TIMEOUT",
+      "protectionAvailable": false,
+      "frames": 373,
+      "intervalMs": 20992,
+      "callbackFps": 17.721036585365855,
+      "captureToCanvasMeanMs": 1.5583333324392636,
+      "captureToCanvasP95Ms": 2.9000000059604645,
+      "cost_sample_limit": 300,
+      "width": 320,
+      "height": 180,
+      "dpr": 1.6458333730697632,
+      "paused": true,
+      "muted": true,
+      "sourceBlackened": true,
+      "coverConnected": true,
+      "conditions": "Window was minimized before observation; not a continuous foreground benchmark, no causal attribution of timeout beyond frame starvation"
+    },
+    "agent_stop_observation_pre_restart_entry": {
+      "phase": "STOPPED",
+      "reason": "EXPLICIT_EXIT_UNPROTECTED",
+      "paused": true,
+      "muted": true,
+      "coverConnected": false,
+      "sourceBlackened": false
+    },
+    "final_implementation_loaded_mv3_suite": {
+      "status": "NOT RUN",
+      "blocker": "Final entry adds explicit on-page Restart; user physically stopped Computer Use with Escape. User subsequently confirmed final reload/VOD Start/visible Chrome, but Computer Use still refused access. No successful further UI actions performed.",
+      "not_run": [
+        "foreground FPS/latency",
+        "visible transformed output",
+        "pause/resume/seek/restart",
+        "resize/DPR/fullscreen",
+        "source change/removal/navigation",
+        "live-like capture",
+        "native recursion/concealment",
+        "audible audio routing/A-V sync"
+      ]
+    }
+  },
+  "security": {
+    "permissions": [
+      "activeTab",
+      "scripting"
+    ],
+    "host_permissions": [],
+    "automatic_injection": false,
+    "tabCapture": false,
+    "offscreen": false,
+    "media_upload": false,
+    "captured_frame_disk_write": false,
+    "fixture_media_generation": "own silent VOD via MediaRecorder in memory only; no captured-input recording",
+    "protection_claim": false,
+    "platform_support_claim": false,
+    "m1_source_diff": "empty against base_main for src/tests/ml/datasets/scripts/CI/dependencies and M1 ADR010"
+  },
+  "performance_limits": [
+    "Capture-to-canvas CPU duration excludes display scanout, network, audio and AI",
+    "No same-condition baseline or speedup claim; WP01 workflow differs",
+    "Mock tests are not native browser evidence"
+  ]
+}

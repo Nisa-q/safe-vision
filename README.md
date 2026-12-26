@@ -18,14 +18,15 @@ viewer to upload a video file.
 > validated child-protection product. Repository descriptions and architecture diagrams
 > describe research goals, not shipped filtering capabilities.
 
-M2-WP01 adds opt-in rVFC/Canvas capture on a separate research page, without extension
-permissions or automatic site injection. Controlled real Chromium capture/lifecycle and
-CORS rejection were measured. Targeted review also verified native Chrome capture
-from one specifically authorized CC0 Wikimedia video using normal HTML5/CORS.
-This single-file result does not establish support for YouTube or other platforms.
-Raw video is visible and unfiltered. See the [current report](docs/reports/M2-WP01-TARGETED-REVIEW.md) and
-[Turkish Chrome/manual guide](docs/testing/M2-WP01-MANUAL.md). M2 runs independently
-alongside M1; M1 closure is not a prerequisite. M2-WP02/03 have not started.
+M2-WP01 is accepted and merged; native HTML5/CORS capture from one explicitly
+authorized CC0 Wikimedia source passed. M2-WP02 adds an opt-in loaded-MV3 controlled
+HTML5 player experiment with separate monochrome canvas output on an owned loopback
+fixture. Version0.0.2 uses only `activeTab` and `scripting`, no broad host permission
+or automatic injection. Source concealment and mute are controlled research features;
+protection remains unavailable. This does not establish YouTube or other platform
+support. See the [WP02 report](docs/reports/M2-WP02.md) and
+[Turkish Chrome guide](docs/testing/M2-WP02-MANUAL.md). M2 runs independently alongside
+M1; M1 closure is not a prerequisite. WP03 has not started; M2 remains OPEN.
 
 [WP03 synthetic preparation](docs/reports/M1-WP03.md) remains PARTIAL overall: real
 rights/ethics/Drive/ingestion/readiness pending. PR57 technical subset accepted/merged.

@@ -1,4 +1,31 @@
-# CURRENT STATE — 2026-12-26
+# CURRENT STATE — 2026-12-27
+
+## Güncel M2-WP02 teslimi
+
+M2-WP01 COMPLETE/ACCEPTED/MERGED: PR58 protected squash main
+`23edae0fd9a7e5ecfb6402aa84cd2a1653088867`;
+[son PR CI51970435198](https://github.com/Nisa-q/safe-vision/actions/runs/51970435198)
+ve [main CI51970714897](https://github.com/Nisa-q/safe-vision/actions/runs/51970714897)
+5/5 SUCCESS doğrulandı. M1 PR59 kaynak/test/kanıtları aynen korunarak yalnız ortak
+belgeler uzlaştırıldı; M1 ADR010 korunur, M2 HTML5 ADR011 oldu.
+
+Bu başarılı A gate'inden sonra aynı backend worktree'de ayrı
+`codex/m2-wp02-controlled-capture` main23edae0'dan açıldı. WP02 **PARTIAL**,
+issue9 / REQ-07/08/09/11/16/17: opt-in loaded-MV3, kendi sessiz VOD/live-like
+fixture'ı, tek-video capture, ayrı deterministik Canvas ve araştırma concealment.
+0.0.2 yalnız activeTab/scripting; tabCapture/offscreen gerekmiyor ve uygulanmadı.
+[Rapor](reports/M2-WP02.md), [ADR012](adr/ADR-012-CONTROLLED-MV3-PLAYER.md),
+[Chrome rehberi](testing/M2-WP02-MANUAL.md). 57 extension/247 backend yerel test PASS;
+native son seri kullanıcı Computer Use'u durdurduğu için NOT RUN/BLOCKED; önceki
+373 kare/FRAME_TIMEOUT gözlemi son artifact benchmark'ı değildir. Bağımsız manager
+kabulü beklenir; WP02 merge
+edilmez, issue9/M2 OPEN, WP03/transport/model başlamadı. Hedef çevrimiçi video
+eklentisi olarak tanımlanmaya devam eder; video upload akışı eklenmedi.
+YouTube/canlı platform desteği ve güvenli çocuk oynatımı doğrulanmadı.
+
+M1 synthetic teknik subset ACCEPTED/MERGED; full M1-WP03 PARTIAL,
+training_ready=false ve hak/etik/advisor/Drive/gerçek veri gate'leri açık.
+Aşağıdaki önceki tarihli pending/draft/planned kayıtlar tarihsel snapshot'tır.
 
 ## Güncel kabul ve entegrasyon
 

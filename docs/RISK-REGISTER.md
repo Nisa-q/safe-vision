@@ -1,5 +1,18 @@
 # Risk register
 
+## M2-WP02 controlled player residual risks
+
+Owned-loopback concealment is not a security boundary against hostile page DOM/CSS,
+first-frame exposure, PiP or platform UI. R01/CORS/DRM remains OPEN; no capture
+bypass/fallback. Whole-tab recursion/crop/audio risks avoided in selected HTML5 path,
+not proven solved for tabCapture. activeTab/scripting are temporary user-granted
+capabilities; fixture allowlist is an application restriction, not a Chrome host
+permission boundary. Background throttling can trigger honest BLOCKED; mute-only
+audio has no audible routing/A-V sync evidence. Live-like fixture is not a live
+network platform. Developer owns regressions/native evidence, manager owns supported
+mode acceptance. [ADR012](adr/ADR-012-CONTROLLED-MV3-PLAYER.md),
+[report](reports/M2-WP02.md). No child-safety claim; M2 stays OPEN.
+
 ## M1-WP03 residual risks
 
 Exact hashes miss re-encoded/near duplicates. Declared completeness cannot find all

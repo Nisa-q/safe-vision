@@ -1,5 +1,15 @@
 # 09 — Test stratejisi ve kalite kapıları
 
+M2-WP02:57 extension unit testi (önceki33 dahil) ve247 backend regresyonu yerelde
+PASS. Yeni mock testler loopback izin sınırı, sender/message reddi, injection
+cleanup, geometry/DPR, deterministik transform, concealment kaybı, mute, seek,
+watchdog ve restart sayacı sıfırlamayı kapsar. Unit/mock sonuçları native MV3
+kanıtı değildir. [WP02 raporu](reports/M2-WP02.md), [Chrome rehberi](testing/M2-WP02-MANUAL.md).
+Son native ölçüm ve NOT RUN gate'leri raporda ayrıca belirtilir; sessiz fixture
+gerçek audio routing/A-V sync veya YouTube/canlı platform desteğini doğrulamaz.
+Son native seri kullanıcı Escape ile Computer Use'u durdurduğu için NOT RUN/BLOCKED.
+Aşağıdaki WP01 test sayıları ve sıfır izin kayıtları tarihsel sürüme aittir.
+
 Güncel entegrasyon:247 backend/33 extension regression suite; runtime kaynakları
 accepted da62203 ile aynı. Loaded-MV3 popup smoke kullanıcı/manager kanıtıyla PASS;
 ajan rerun değildir. [Kabul kaydı](reports/M2-WP01-ACCEPTANCE-INTEGRATION.md).

@@ -1,5 +1,16 @@
 # 08 — Master roadmap
 
+## Güncel WP02 — 2026-12-27
+
+PR58 accepted WP01 main23edae0'a protected squash MERGED; PR CI51970435198 ve
+main CI51970714897 5/5 SUCCESS. WP01 COMPLETE/ACCEPTED; M2 OPEN. Bundan sonra
+ayrı backend branch'inde WP02 PARTIAL kontrollü loaded-MV3 HTML5 oyuncu deneyi
+uygulandı. [Teslim](reports/M2-WP02.md), [ADR012](adr/ADR-012-CONTROLLED-MV3-PLAYER.md).
+Yalnız kendi fixture'ı; platform desteği/AI/child-safe iddiası yok. WP02 draft review
+bekler; son native seri kullanıcı Computer Use'u durdurduğu için NOT RUN/BLOCKED.
+Merge edilmez. WP03 başlamadı. M1 PR59 synthetic subset kabul/merge ve tüm
+açık gerçek veri gate'leri korunur; önceki aşağıdaki plan ifadeleri tarihseldir.
+
 ## Kabul/entegrasyon — 2026-12-26
 
 M2-WP01 COMPLETE/ACCEPTED; native capture ve kullanıcı/manager loaded-MV3 smoke PASS.

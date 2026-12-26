@@ -1,5 +1,20 @@
 # Known limitations
 
+## M2-WP02 güncel sınır — 2026-12-27
+
+Yalnız kendi sessiz loopback VOD/live-like fixture'ında loaded-MV3 araştırması.
+0.0.2 activeTab/scripting ister; önceki sıfır izin kaydı WP01 içindir. Raw gizleme
+kontrollü sayfada brightness+opaque cover deneyidir; düşmanca DOM, ilk-kare sızıntısı,
+DRM/PiP/iframe ve genel platform desteği garantisi yok. Minimize/background kare
+akışını kesip FRAME_TIMEOUT/BLOCKED yapabilir. Restart açık eylem gerektirir.
+Ses mute-only; duyulabilir audio routing ve A/V drift NOT RUN. VOD geleceğe seek
+edebilir, live-like stream edemez; bu gerçek ağ canlı yayın testi değildir.
+Capture-to-canvas süreleri ekran/ses uçtan uca gecikmesi veya AI throughput değildir.
+WP02 PARTIAL; [kanıt ve kalan gate'ler](reports/M2-WP02.md). M2 açık, WP03 başlamadı.
+Son entry/Restart revizyonunun native serisi kullanıcı Escape ile Computer Use'u
+durdurduğundan NOT RUN/BLOCKED; önceki373 kare/timeout gözlemi son benchmark değildir.
+M1'in kabul/hak/veri durumları değişmedi; eski aşağıdaki WP01 durumları tarihseldir.
+
 Güncel kabul: M2-WP01 COMPLETE/ACCEPTED ve kullanıcı/manager loaded-MV3 popup smoke
 PASS; önceki NOT RUN kayıtları tarihseldir. Ajan yeni popup testi koşmadı.
 M1-WP03 synthetic subset ACCEPTED/MERGED; full PARTIAL ve gerçek gate'ler açık.
