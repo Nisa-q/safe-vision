@@ -1,5 +1,17 @@
 # 09 — Test stratejisi ve kalite kapıları
 
+## CigDet activation regression coverage
+
+Actual recorded owner/manager scope PASS is tested without real data I/O. General
+ethics rules retain negative tests; another dataset/version/scope, missing/distorted
+role evidence, incomplete controls, revoked/prohibited permissions and concrete
+mandatory barriers fail. Other16 records unchanged, external ethics remains pending/
+UNDETERMINED. Actual metadata/annotation class mapping tests prevent class0 assumption.
+DAG tests cover successful/failed reruns, all descendants, setup-before-import reset
+and early cell failures. Existing preparation regressions retained. Real Colab/widgets
+not run; actual3.13 required CI remains own-fixture plus metadata-only preflight.
+
+
 ## CigDet inspection tests
 
 35 existing new pilot tests preserved: own PNG decoder/YOLO quality, missing/empty/

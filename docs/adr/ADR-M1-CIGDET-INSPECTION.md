@@ -35,3 +35,11 @@ Rights declarations, owner execution authority and institution applicability rem
 separate. [Policy proposal](../datasets/CIGDET-INSPECTION-POLICY-PROPOSAL.md) is NOT
 APPLIED: no invented human ethics/approval, no redundant CC BY provider request.
 Existing registry gate stays until manager decides the scope-specific policy.
+
+## Manager activation
+
+Internal scope policy is now accepted/recorded under ADR008's strictly bounded
+CigDet review_basis. The earlier NOT APPLIED paragraph is a preparation snapshot.
+Actual human evidence/conditions and mandatory-barrier/revocation controls remain;
+no general or institutional ethics clearance. Source mapping and DAG state safeguards
+are part of the same PR60, not a new package. [Activation](../reports/M1-CIGDET-ACTIVATION.md).

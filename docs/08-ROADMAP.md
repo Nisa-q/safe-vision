@@ -1,5 +1,14 @@
 # 08 — Master roadmap
 
+## CigDet manager activation (same issues5/6)
+
+Internal limited risk-review policy accepted and recorded; only CigDet v1 private
+inspection operations activate. External institution ethics UNDETERMINED; no
+training/publication/model scope. Class mapping evidence and notebook rerun invalidation
+added. [Activation](reports/M1-CIGDET-ACTIVATION.md); real Colab/Drive/data NOT RUN,
+WP02/03 PARTIAL, training_ready=false. Prior proposal-pending text below is historical.
+
+
 ## Current M1 real inspection preparation
 
 M1-WP02/03 limited CigDet inspection preparation continues existing issues5/6;

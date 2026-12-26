@@ -1,6 +1,14 @@
 # CigDet sınırlı inceleme — manager politika karar önerisi
 
-Status: **PROPOSED / NOT APPLIED**. M1-WP02/03 altında gerçek inceleme hazırlığı;
+Status: **ACCEPTED / IMPLEMENTED only for the recorded CigDet private inspection scope**.
+Current manager decision: [authority record](CIGDET-INSPECTION-AUTHORIZATION.md),
+[concrete institution/privacy review](CIGDET-INSTITUTION-PRIVACY-ASSESSMENT.md).
+External institution ethics remains UNDETERMINED; no approval/exemption invented.
+
+The text below records the original proposal; its NOT APPLIED/future-decision wording
+is historical and superseded by the implemented scoped decision above.
+
+Historical status: **PROPOSED / NOT APPLIED**. M1-WP02/03 altında gerçek inceleme hazırlığı;
 yeni sentetik paket veya M1-WP04 değildir. Mevcut ADR008/registry hard gate değiştirilmedi.
 
 ## Birbirinin yerine geçmeyen dört kayıt

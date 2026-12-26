@@ -1,5 +1,16 @@
 # Risk register
 
+## Activated internal scope is not external clearance
+
+KBÜ capstone/2209-A prepared application and personal account facts recorded.
+[Source-based assessment](datasets/CIGDET-INSTITUTION-PRIVACY-ASSESSMENT.md) keeps institution
+ethics UNDETERMINED; private Google does not establish anonymity/residency/transfer
+basis. Stop a concrete external requirement or sensitive/unauthorized asset issue.
+Class mapping may remain UNVERIFIED/CONFLICT; generic boxes are not cigarette counts.
+New rerun invalidation prevents stale successes, not an untrusted-user security sandbox.
+No actual dataset inspected; negative/completeness/source-family risks remain open.
+
+
 ## CigDet pilot risks and gate applicability
 
 Current stop is an internal project policy, not a proven mandatory external IRB.

@@ -1,17 +1,24 @@
 # CURRENT STATE — 2026-12-26
 
-## M1 CigDet private inspection preparation — current
+## Current CigDet inspection activation
 
-M1-WP02/03 continuation on codex/m1-cigdet-inspection-pilot, base23edae0 after main
-CI51970714897 all5 SUCCESS. Accepted PR59 synthetic tools preserved. [Pilot report](reports/M1-CIGDET-INSPECTION-PILOT.md),
-[Colab steps](datasets/CIGDET-COLAB-INSPECTION.md), [policy proposal](datasets/CIGDET-INSPECTION-POLICY-PROPOSAL.md).
-CC BY4 confirmed and owner limited private academic execution authority recorded;
-external institution/ethics requirement UNDETERMINED, no approval/exemption invented.
-Existing project scoped ethics gate remains PENDING; proposal awaits manager decision.
-Tools/notebook prepared; real Colab/Drive/payload/audit/viewer NOT RUN, training_ready=false.
-Normal metadata API returned403 here; landing page accessible via web tool; no bypass.
-M1 issues4/5/6 and milestone remain open. M2 worktree/branch/PR not operated on.
+Manager accepted PR60/09c4d57/CI52014427432 technical preparation and the narrow internal
+risk-review policy. Recorded four CigDet v1 private operations;16 other candidates
+unchanged. Institution ethics UNDETERMINED, legacy external ethics record pending;
+no institutional approval/exemption. [Activation report](reports/M1-CIGDET-ACTIVATION.md),
+[actual authority](datasets/CIGDET-INSPECTION-AUTHORIZATION.md),
+[institution/privacy assessment](datasets/CIGDET-INSTITUTION-PRIVACY-ASSESSMENT.md).
 
+KBÜ Software Engineering capstone,2209-A application prepared/award unconfirmed,
+personal Google account. Private cloud is not anonymity or an assumed compliant
+cross-border basis; concrete external barriers stop the relevant operation.
+Notebook pinned source9e72505d6a3a8f027f2d056ceebcac8140f0bf19; class metadata+annotation
+ID validation required for a cigarette count, otherwise null. Reruns invalidate all
+dependent results, including setup/import failure. [Current user steps](datasets/CIGDET-COLAB-INSPECTION.md).
+Actual Colab/Drive/data inspection NOT RUN; full WP02/03 PARTIAL, training_ready=false.
+PR60 remains DRAFT/unmerged. No M2 worktree/branch operation or next package.
+
+## Historical project progress below
 
 ## Güncel kabul ve entegrasyon
 

@@ -1,7 +1,7 @@
 # CigDet özel Colab inceleme kılavuzu
 
 M1-WP02/03 devamı; gerçek çalışma henüz **NOT RUN**. [Politika önerisi](CIGDET-INSPECTION-POLICY-PROPOSAL.md)
-manager kararı bekliyor. `training_ready=false`; SAM/model/weight/eğitim yok.
+manager tarafından dar CigDet kapsamı için kabul edildi; [gerçek kayıt](CIGDET-INSPECTION-AUTHORIZATION.md) ve [kurum/mahremiyet değerlendirmesi](CIGDET-INSTITUTION-PRIVACY-ASSESSMENT.md) ayrı tutuluyor. `training_ready=false`; SAM/model/weight/eğitim yok.
 
 ## Notebook'u açma ve güvenli kopya
 
@@ -18,7 +18,7 @@ Branch push edilmeden bağlantı çalışmaz; teslimde aynı draft PR üzerinden
    decoder paketi kurulur; SafeVision runtime paketi/ML stack kurulmaz. Eski Pillow modülü
    bellekteyse notebook açık hata verir; runtime session yeniden başlatılıp hücre1 ile
    devam edilir, decoder sürümü varmış gibi raporlanmaz. Kod
-   cbeb0fa893f31d363e9a6dbef85af2d55a29f4d5 commit'inden alınır; main'e fallback yok.
+   9e72505d6a3a8f027f2d056ceebcac8140f0bf19 commit'inden alınır; main'e fallback yok.
 
 ## Hücre2–4: Drive ve mevcut proje kapısı
 
@@ -26,12 +26,17 @@ Branch push edilmeden bağlantı çalışmaz; teslimde aynı draft PR üzerinden
    yapıştırmayın. Agent sizin yerinize OAuth/mount çalıştırmadı. `force_remount=False`.
 5. Hücre3 mevcut `SafeVision/` altında klasörleri otomatik oluşturur; tek tek klasör
    açmanız gerekmez. Var olan dosyaları overwrite etmez, paylaşım ayarına dokunmaz.
-6. Hücre4 mevcut scoped registry preflight'ını çalıştırır. Şu an **PROJECT_POLICY_PENDING**
-   beklenir. Bu bir dış etik kurul zorunluluğu tespiti değil, henüz değiştirilmemiş iç
-   ADR008 politikasıdır. **Burada durun**; approval boolean/registry/example izin üretmeyin.
-   Manager öneriyi değerlendirince gerçek, izlenebilir metadata kararıyla devam edilir.
-   Gözden geçirilmiş metadata export'u private `reports/dataset_audits/reviewed-registry.json`
-   yolundan okunabilir; mevcut kaynak/karar geçmişiyle transition doğrulanır.
+6. Hücre4 artık pinned registry'deki gerçek owner/manager kararıyla yalnız CigDet v1
+   özel incelemesini doğrular. Beklenen çıktı **INTERNAL_REVIEW_PASS**, kurum etik
+   durumu **UNDETERMINED**, training_ready=false. Bu dış kurul onayı/muafiyet değildir.
+   Eksik/geri alınmış karar, prohibited permission, yanlış kapsam veya somut zorunlu
+   engelde durur. İnceleme dışındaki eğitim/yayın/model hakları açılmaz.
+   Eski private reviewed-registry.json yeni kararla uyuşmuyorsa fail-closed durur;
+   dosyayı onaylı gösterecek boolean/örnek kayıt üretmeyin, manager'a tutarsızlığı bildirin.
+7. Her hücre tekrarında kendi sonucu ve tüm bağlı alt aşamaların eski değerleri temizlenir.
+   Setup/import hatasında da eski başarılı state kullanılamaz. Kaynak modülü bellekte
+   başka checkout'tan kaldıysa session restart istenir. Hücre4'ü tekrar çalıştırdıktan
+   sonra5-12 yeniden yürütülmelidir; eski rapor otomatik yeni geçerli kanıt sayılmaz.
 
 ## Gate PASS sonrası hücre5–10
 
@@ -87,3 +92,17 @@ Branch push edilmeden bağlantı çalışmaz; teslimde aynı draft PR üzerinden
 
 Drive klasör organizasyonu [ayrı planda](PRIVATE-DRIVE-ORGANIZATION-PLAN.md).
 Notebook kaynağı üç onaylı notebook envanterine eklendi; eski M0/WP02 kanıtları korunur.
+
+## Class0 ve kurum kapsamı için güncel sınır
+
+Class0 tek başına sigara kanıtı değildir. Araç gerçek classes.txt/obj.names veya
+desteklenen names metadata'sını ve gözlenen annotation ID'lerini doğrular. Metadata
+yoksa UNVERIFIED, çelişkide CONFLICT; cigarette_instances=null. Sigara sayısı ancak
+VERIFIED mapping ile geçerli etiketlenmiş instance sayısıdır, tüm nesne completeness
+onayı değildir. Generic bbox incelemesi mapping bilinmezken de mümkündür.
+
+Sahip bilgisi: KBÜ Yazılım Mühendisliği4.sınıf bitirme projesi;2209-A başvuru hazırlığı
+var, aktif destek kesinleşmedi; kişisel Google hesabı. Kişisel/private hesap kurumsal
+uyumluluk veya veri yerleşimi garantisi değildir. Tanımlanabilir/hassas içerik veya
+somut üniversite/TÜBİTAK/KVKK engeli ortaya çıkarsa ilgili işlemi durdurun; görselleri
+Colab AI/chat'e veya public notebook'a göndermeyin, kimliklendirme yapmayın.

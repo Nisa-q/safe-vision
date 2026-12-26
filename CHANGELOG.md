@@ -1,5 +1,14 @@
 # Changelog
 
+## CigDet manager review and inspection activation
+
+- Recorded real narrow owner/manager risk-review evidence for CigDet v1; general
+  gates and16 other candidates unchanged, external institution status UNDETERMINED.
+- Verified class metadata+annotation ID mapping; unconfirmed cigarette counts stay null.
+- Notebook dependent-state invalidation on reruns/setup failures, updated pinned source.
+- No real payload/Drive/model/training execution; full M1-WP02/03 remains PARTIAL.
+
+
 ## M1 CigDet private inspection preparation
 
 - Gated remote-only CPU Colab notebook, automatic private Drive layout, image/YOLO

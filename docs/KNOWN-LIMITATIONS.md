@@ -1,5 +1,15 @@
 # Known limitations
 
+## CigDet activation limits
+
+Manager risk-review activates only the four recorded inspection operations; it is
+not institution approval or confirmation of all person/asset/cloud legal rights.
+Actual Colab/payload/viewer still NOT RUN. Class-name metadata formats are a strict
+safe subset; absent/conflicting mapping gives null cigarette count. Source module
+cache mismatch requires session restart. No detector identifies privacy-sensitive
+content automatically; concrete concerns stop further relevant processing.
+
+
 ## Real CigDet inspection not yet executed
 
 CPU notebook/tools are prepared; real image counts/instances/quality, Drive, Colab

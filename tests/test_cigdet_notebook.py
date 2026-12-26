@@ -38,7 +38,13 @@ def test_pinned_notebook_source_blobs_exist_and_match_current_tools() -> None:
     code = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
     match = re.search(r'SOURCE_COMMIT = "([0-9a-f]{40})"', code)
     assert match
-    for name in ("cigdet_pilot.py", "cigdet_audit.py", "cigdet_review.py"):
+    for name in (
+        "cigdet_pilot.py",
+        "cigdet_audit.py",
+        "cigdet_review.py",
+        "cigdet_session.py",
+        "dataset_rights.py",
+    ):
         pinned = subprocess.check_output(["git", "show", match[1] + ":scripts/" + name], cwd=ROOT)
         assert pinned == (ROOT / "scripts" / name).read_text(encoding="utf-8").encode()
 
@@ -47,18 +53,23 @@ def test_notebook_failed_gate_skips_later_calls_and_can_be_rerun() -> None:
     cell = next(c for c in notebook()["cells"] if c["id"] == "verified-imports")
     tree = ast.parse("".join(cell["source"]))
     function = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "run_step")
-    ns: dict[str, Any] = {"state": {"environment": True}, "values": {}}
+    from scripts.cigdet_session import PARENTS, InspectionSession
+
+    session = InspectionSession()
+    for name in ("environment", "drive", "folders"):
+        assert session.run(name, lambda: "own fixture only")
+    ns: dict[str, Any] = {"session": session, "PARENTS": PARENTS}
     exec(compile(ast.Module(body=[function], type_ignores=[]), "<safe-step-contract>", "exec"), ns)
 
     def denied() -> None:
         raise ValueError("private path must not be printed")
 
-    ns["run_step"]("preflight", ["environment"], denied)
+    ns["run_step"]("preflight", ["folders"], denied)
     called: list[bool] = []
     ns["run_step"]("download", ["preflight"], lambda: called.append(True))
-    assert called == [] and ns["state"]["download"] is False
-    ns["run_step"]("preflight", ["environment"], lambda: "valid fixture state")
-    assert ns["state"]["preflight"] is True
+    assert called == [] and not session.state["download"]
+    ns["run_step"]("preflight", ["folders"], lambda: "current review result")
+    assert session.state["preflight"] is True
 
 
 def test_new_notebook_is_explicitly_allowed_in_git() -> None:
@@ -104,3 +115,31 @@ def test_existing_private_raw_is_verified_without_overwrite(tmp_path: Path) -> N
     with pytest.raises(RuntimeError):
         ns["existing_raw"](path, receipt)
     assert path.read_bytes() == changed
+
+
+def test_setup_rerun_clears_all_previous_success_before_imports() -> None:
+    from scripts.cigdet_session import PARENTS, InspectionSession
+
+    for cell_id in ("environment", "verified-imports"):
+        session = InspectionSession()
+        for name in PARENTS:
+            assert session.run(name, lambda: "stale result")
+        cell = next(c for c in notebook()["cells"] if c["id"] == cell_id)
+        prefix: list[ast.stmt] = []
+        for node in ast.parse("".join(cell["source"])).body:
+            if isinstance(node, (ast.Import, ast.ImportFrom)):
+                break
+            prefix.append(node)
+        ns: dict[str, Any] = {"session": session, "state": session.state, "values": session.values}
+        exec(compile(ast.Module(body=prefix, type_ignores=[]), "<reset-before-import>", "exec"), ns)
+        assert not any(session.state.values()) and not session.values
+        assert not ns["state"] and not ns["values"]
+
+
+def test_every_operational_cell_invalidates_before_early_failures() -> None:
+    for cell in notebook()["cells"]:
+        if cell["cell_type"] != "code" or cell["id"] in {"environment", "verified-imports"}:
+            continue
+        first = ast.parse("".join(cell["source"])).body[0]
+        assert isinstance(first, ast.Expr) and isinstance(first.value, ast.Call)
+        assert isinstance(first.value.func, ast.Attribute) and first.value.func.attr == "invalidate"
