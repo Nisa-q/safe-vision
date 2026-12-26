@@ -15,6 +15,10 @@ regressions. [WP03 report](reports/M1-WP03.md),
 [contract](adr/ADR-010-SYNTHETIC-CANONICAL-DATA.md),
 [user decisions/pending rights](datasets/M1-WP03-RIGHTS-AND-RESEARCH-DECISIONS.md),
 [preferred private Drive plan](datasets/PRIVATE-DRIVE-ORGANIZATION-PLAN.md).
+[Draft PR59](https://github.com/Nisa-q/safe-vision/pull/59): implementation6b1ede4,
+[CI51967193716](https://github.com/Nisa-q/safe-vision/actions/runs/51967193716)5/5 SUCCESS;
+actual Python3.13.18 report fully matches local evidence. Final documentation head
+is separately checked in PR59 CI; code/fixture fingerprints unchanged.
 Whole WP03 PARTIAL; synthetic subset awaits independent manager draft review.
 Rights/ethics/advisor PENDING; Drive/real ingestion/training NOT RUN;
 training_ready=false. M2 untouched; next package not started.

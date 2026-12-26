@@ -9,6 +9,8 @@ insufficient groups, missing/extra/duplicated fold entries and metadata tamperin
 E2E repeats byte-identically across two roots; altered publication fails without
 overwrite. Python3.13 grammar plus actual required3.13 CI; runtime/backend3.14.
 Old seven-file WP02/Colab contract intact. [Results](reports/M1-WP03.md).
+Actual Python3.13.18 CI51967193716 smoke PASS; full summary equals local evidence
+on implementation6b1ede4. [Execution record](reports/evidence/M1-WP03-PY313-CI.json).
 No real annotation accuracy or model benchmark claim.
 
 

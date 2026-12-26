@@ -6,7 +6,9 @@ PR57 technical subset ACCEPTED/MERGED at maind59c57c; mainCI51928934831 5/5 SUCC
 WP02 whole PARTIAL. WP03 only synthetic canonical/dedup/connected split implemented
 for draft review; whole PARTIAL and training_ready=false. Issue5/M1 OPEN; real gates
 pending. Earlier WP03 NOT STARTED/PR57 draft entries below are historical.
-[Current delivery](reports/M1-WP03.md). M2 independently managed.
+[Draft PR59](https://github.com/Nisa-q/safe-vision/pull/59), implementation6b1ede4 /
+CI51967193716 5/5 SUCCESS, actual3.13.18 smoke matches local. Final documentation
+head checked separately in PR. [Current delivery](reports/M1-WP03.md). M2 independent.
 
 
 Baseline 3 Aralık 2026; güncel durum 11 Aralık 2026. Haziran 2027 teslim varsayımı, resmi tarih doğrulanacak. Milestone detayları [work packages](milestones/README.md). M0-WP01 COMPLETE/ACCEPTED; M0-WP02 COMPLETE/ACCEPTED/MERGED; M0 CLOSED (PR42/main CI48737207029), M0-WP03 COMPLETE implementation/evidence (actual Colab Torch CPU/CUDA PASS), ACCEPTED/MERGED. M1-WP01 teknik ACCEPTED/MERGED, bütünsel PARTIAL; M1-WP02 yalnız offline/sentetik hazırlık yetkili ve PARTIAL; diğer paketler PLANNED; yalnız gerçek kanıtla ilerlet. M1 ve M2 paralel araştırma; ağır eğitim M2 uygunluk kararı sonrası. Güvenlik, CI ve docs her milestone boyunca. Takvim kesin vaat değil, tek geliştirici + Colab kaynakları + akademik teslim esnekliği.
