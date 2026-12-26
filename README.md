@@ -10,11 +10,16 @@ exposure to age-inappropriate elements in online videos while preserving viewing
 The intended experience operates on a video opened in the browser, without requiring a
 viewer to upload a video file.
 
-> **Current capability:** a tested local health service, a Chrome Manifest V3 status popup,
+> **Current capability:** synthetic-only canonical annotation/dedup/grouped split tooling,
+> a tested local health service, a Chrome Manifest V3 status popup,
 > engineering checks and CI. **AI filtering, video capture, protected playback, trained
 > models and scene skipping are not implemented.** This is a research foundation, not a
 > validated child-protection product. Repository descriptions and architecture diagrams
 > describe research goals, not shipped filtering capabilities.
+
+[WP03 synthetic preparation](docs/reports/M1-WP03.md) remains PARTIAL overall: real
+rights/ethics/Drive/ingestion/readiness pending. PR57 technical subset accepted/merged.
+No production filtering or model capability added.
 
 ## Why this project exists
 
@@ -236,7 +241,7 @@ npm run build
 npm run verify:build
 ```
 
-The foundation currently has **176 backend tests and 2 extension tests**. The real-process
+The foundation currently has **247 backend tests and 2 extension tests**. The real-process
 privacy regression checks a synthetic failure's response, stdout/stderr, recovery and child
 cleanup. These are software checks, not AI accuracy or safety-efficacy measurements.
 

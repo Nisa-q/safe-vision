@@ -87,6 +87,8 @@ jobs:
           python-version: '3.13'
       - name: Python 3.13 syntax and synthetic ingestion
         run: python scripts/ingestion_smoke_check.py --environment ci --require-python-313 --json ingestion-runs/ci-smoke.json
+      - name: Python 3.13 canonical preparation smoke
+        run: python scripts/prepare_synthetic_data.py --require-python-313 --output ingestion-runs/wp03-ci
       - name: Python 3.13 indexed payload guard
         run: python scripts/check_data_git.py
 

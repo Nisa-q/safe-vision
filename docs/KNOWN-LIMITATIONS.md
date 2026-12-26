@@ -1,5 +1,14 @@
 # Known limitations
 
+## WP03 synthetic limits
+
+Bounded own P3 square fixtures only; real training_ready=false. No real importer,
+mask/event ground truth, perceptual dedup, dataset freeze or model performance.
+Completeness is a declaration, not an omitted-box detector.70/15/15 seed42 is a
+synthetic group experiment, not real stratification. Drive remains a plan.
+[Delivery](reports/M1-WP03.md).
+
+
 WP02 has actual CPython3.13.18 CI AND user CPU-only Colab evidence; seven pinned source hashes verified. Local3.13 remains unavailable/NOT RUN. Existing-stage special/link rejection
 now precedes manifest reads; concurrent filesystem mutation remains outside scope.
 User-executed pinned source notebook JSON is [archived and validated](reports/evidence/M1-WP02-COLAB-SYNTHETIC.json); synthetic/Colab technical subset COMPLETE. No Drive/real data
