@@ -1,4 +1,9 @@
-# ADR-010 — HTML5 capture araştırma sınırı
+# ADR-011 — HTML5 capture araştırma sınırı
+
+Integration note2026-12-26: M2 kaydı önceki010 numarasından011'e taşındı; main'in
+M1 canonical ADR-010'u aynen korunur. M2-WP01 COMPLETE/ACCEPTED; önceki PENDING
+ifadeleri karar tarihindeki kayıtlardır. Kullanıcı/manager loaded-MV3 smoke PASS
+kanıtı [kabul raporunda](../reports/M2-WP01-ACCEPTANCE-INTEGRATION.md); ajan rerun yok.
 
 Date: 2026-12-26. Status: IMPLEMENTED SPIKE; bağımsız manager kabulü PENDING.
 Requirements: REQ-07/08/09/11/16/17. Issue: [#8](https://github.com/Nisa-q/safe-vision/issues/8).

@@ -1,5 +1,10 @@
 # 09 — Test stratejisi ve kalite kapıları
 
+Güncel entegrasyon:247 backend/33 extension regression suite; runtime kaynakları
+accepted da62203 ile aynı. Loaded-MV3 popup smoke kullanıcı/manager kanıtıyla PASS;
+ajan rerun değildir. [Kabul kaydı](reports/M2-WP01-ACCEPTANCE-INTEGRATION.md).
+Bu popup kabulü gelecekteki WP02 loaded-extension capture testinin yerine geçmez.
+
 M2 targeted review:13 yeni mock probe regression ile33 extension test. CORS
 denial/no-decoded timeout/decoded-but-no-denial/unexpected-frame/error/cancel
 sonuçları ve bounded tek-source online probe test edilir. Native Chrome
@@ -16,6 +21,20 @@ CANVAS_BLOCKED/0 frame sonucu kaydedildi. CI Vitest/build çalıştırır; bu ge
 browser testleri CI'da koşuyor diye sunulmaz. [Rapor](reports/M2-WP01.md),
 [kanıt](reports/evidence/M2-WP01-BROWSER-2026-12-26.json),
 [manuel rehber](testing/M2-WP01-MANUAL.md). Online kaynak/MV3 yükleme smoke NOT RUN.
+
+## M1-WP03 synthetic canonical verification
+
+Former WP03 plan-only entry is historical. New unit/contract negatives cover YOLO
+bounds, corrupt images, missing labels, complete vs unknown coverage, schema/types,
+duplicate conflicts, transitive source+duplicate groups, deterministic config,
+insufficient groups, missing/extra/duplicated fold entries and metadata tampering.
+E2E repeats byte-identically across two roots; altered publication fails without
+overwrite. Python3.13 grammar plus actual required3.13 CI; runtime/backend3.14.
+Old seven-file WP02/Colab contract intact. [Results](reports/M1-WP03.md).
+Actual Python3.13.18 CI51967193716 smoke PASS; full summary equals local evidence
+on implementation6b1ede4. [Execution record](reports/evidence/M1-WP03-PY313-CI.json).
+No real annotation accuracy or model benchmark claim.
+
 
 Test pyramid: saf iş kuralları/unit çoğunluk, contract/integration kritik sınırlar, sınırlı E2E. CI deterministik, offline/synthetic fixtures; gerçek platform, GPU ve hassas veriye bağlı değerlendirme özel/manual. ML testleri yazılım doğruluğunun yerine geçmez; bilimsel değerlendirme ayrı. Gerçek CI yokken badge/başarı iddiası yok.
 

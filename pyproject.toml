@@ -34,6 +34,8 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.ruff.per-file-target-version]
 "scripts/environment_check.py" = "py311"
 "scripts/check_notebooks.py" = "py311"
+"scripts/canonical_data.py" = "py313"
+"scripts/prepare_synthetic_data.py" = "py313"
 "scripts/ingestion.py" = "py313"
 "scripts/ingest_dataset.py" = "py313"
 "scripts/check_data_git.py" = "py313"

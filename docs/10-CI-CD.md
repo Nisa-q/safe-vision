@@ -1,5 +1,12 @@
 # 10 — CI/CD ve DevSecOps
 
+## WP03 compatibility addition
+
+Docs additionally runs `python scripts/prepare_synthetic_data.py --require-python-313 --output ingestion-runs/wp03-ci`
+after actual Python3.13 selection. No new job/permission/dependency/action pin or bypass.
+Backend remains3.14 Linux/Windows; old Colab contract intact.
+
+
 ## Uygulanan M0 CI
 
 [ci.yml](../.github/workflows/ci.yml) PR, main push ve manuel dispatch ile çalışır.

@@ -56,4 +56,4 @@ REQ-07/08/11/16/17 → issue8 → rVFC/Canvas seçilmiş light-DOM video modül�
 REQ-07 gerçek izinli online kaynak NOT RUN; kontrollü localhost bunun yerine geçmez.
 REQ-09 korumalı oynatım/analiz uygulanmadı, ham görünüm açıkça unprotected.
 Transport/sürümlü wire protocol ve ileri milestone kabulü tamamlanmadı.
-[Rapor](reports/M2-WP01.md), [ADR-010](adr/ADR-010-HTML5-CAPTURE-SPIKE.md).
+[Rapor](reports/M2-WP01.md), [ADR-011](adr/ADR-011-HTML5-CAPTURE-SPIKE.md).

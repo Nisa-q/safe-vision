@@ -1,5 +1,20 @@
 # CURRENT STATE — 2026-12-26
 
+## Güncel kabul ve entegrasyon
+
+M2-WP01 **COMPLETE / ACCEPTED**: manager accepted da62203 ve CI51967179070;
+native kontrollü/lifecycle/CORS/CC0 online PASS. Kullanıcı-loaded MV3 popup smoke
+manager tarafından PASS doğrulandı; ajan rerun değildir, kişisel görüntü yayımlanmadı.
+[Kabul/entegrasyon kaydı](reports/M2-WP01-ACCEPTANCE-INTEGRATION.md).
+PR58 için yalnız main uzlaştırma/belge/ADR değişiklikleri ve başarılı son CI
+sonrasında korumalı squash merge yetkili. M2 milestone OPEN; WP02 ancak merge ve
+yeni main push CI PASS sonrasında ayrı branch'te başlayabilir; WP03 yetkili değil.
+
+Main54d2b81 (PR59) ve CI51968946428 SUCCESS doğrulandı. M1-WP03 synthetic technical
+subset ACCEPTED/MERGED; full WP03 PARTIAL/training_ready=false; M1 gerçek hak/etik/
+advisor/Drive/veri gate'leri açık. M1 ADR-010 korunur, M2 HTML5 ADR'si ADR-011'e
+taşındı. Aşağıdaki eski PARTIAL/NOT RUN/draft durumları tarihsel snapshot'lardır.
+
 ## M2-WP01 targeted review — güncel teslim
 
 Genel WP01 **PARTIAL** kalır. Manager önceki head6e3a9fb kontrollü capture
@@ -35,13 +50,39 @@ manifest'i sıfır izinli MV3 olarak kaldı; otomatik site injection/transport/m
 Raw görünüm protection değildir. [Rapor](reports/M2-WP01.md),
 [kanıt](reports/evidence/M2-WP01-BROWSER-2026-12-26.json),
 [Chrome adımları](testing/M2-WP01-MANUAL.md),
-[ADR-010](adr/ADR-010-HTML5-CAPTURE-SPIKE.md).
+[ADR-011](adr/ADR-011-HTML5-CAPTURE-SPIKE.md).
 [Draft PR58](https://github.com/Nisa-q/safe-vision/pull/58); implementation2331f70.
 Son CI ref'i rapor ve PR açıklamasında; merge/issue8 kapanışı yapılmaz.
 M2 milestone açık, M2-WP02/WP03 başlamadı. Önceki “M2 yetkisiz/başlamadı” ifadeleri
 2026-12-26 öncesindeki kararları anlatır.
 
 ## M1 kayıtları — main üzerinden uzlaştırılmıştır
+
+
+## Current M1-WP03 synthetic delivery - 2026-12-26
+
+PR57 accepted head48486e94df365cd2eeb52bb9b1c448d7071431a3 and CI51927674102
+5/5 SUCCESS rechecked before protected squash merge. Main is
+d59c57c3493a1fa72a60b8a307733fc7868f7bce; actual main push
+[CI51928934831](https://github.com/Nisa-q/safe-vision/actions/runs/51928934831)
+5/5 SUCCESS. Squash-only/branch rules unchanged; issue5 and M1 OPEN.
+WP02 synthetic/CPU-Colab subset ACCEPTED/MERGED; whole WP02 PARTIAL.
+
+Separate codex/m1-wp03-canonical-data implements version1 synthetic canonical/YOLO,
+completeness, exact dedup/conflicts, connected source+duplicate split and leakage
+regressions. [WP03 report](reports/M1-WP03.md),
+[contract](adr/ADR-010-SYNTHETIC-CANONICAL-DATA.md),
+[user decisions/pending rights](datasets/M1-WP03-RIGHTS-AND-RESEARCH-DECISIONS.md),
+[preferred private Drive plan](datasets/PRIVATE-DRIVE-ORGANIZATION-PLAN.md).
+[Draft PR59](https://github.com/Nisa-q/safe-vision/pull/59): implementation6b1ede4,
+[CI51967193716](https://github.com/Nisa-q/safe-vision/actions/runs/51967193716)5/5 SUCCESS;
+actual Python3.13.18 report fully matches local evidence. Final documentation head
+is separately checked in PR59 CI; code/fixture fingerprints unchanged.
+Whole WP03 PARTIAL; synthetic subset awaits independent manager draft review.
+Rights/ethics/advisor PENDING; Drive/real ingestion/training NOT RUN;
+training_ready=false. M2 untouched; next package not started.
+
+## Historical progress below - superseded by current state above
 
 
 ## M1-WP02 real Colab evidence acceptance

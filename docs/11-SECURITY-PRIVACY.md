@@ -15,7 +15,7 @@ Kendi üretilmiş sessiz fixture CORS testi için yerelde ignored dosya olarak
 kaydedildi; yakalanan kareler kaydedilmez, Git'e medya girmez. Canvas taint/EME
 capture'ı kapatır; kontrol bypass edilmez. Raw görünüm açıkça protection değildir.
 İzinli gerçek online kaynak/korumalı output hâlâ açık gate'lerdir.
-[ADR-010](adr/ADR-010-HTML5-CAPTURE-SPIKE.md), [rapor](reports/M2-WP01.md).
+[ADR-011](adr/ADR-011-HTML5-CAPTURE-SPIKE.md), [rapor](reports/M2-WP01.md).
 
 Research prototype not a guaranteed parental-control product. Fail-closed is a software invariant when analysis is unavailable; it cannot prevent ML false negatives on apparently valid results. No tests on actual children without separate ethical authorization. No data collection of viewers by default. Local-first inference. User activation and clear state indicators. Security and ethics precede functionality.
 

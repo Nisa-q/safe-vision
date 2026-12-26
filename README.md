@@ -10,7 +10,8 @@ exposure to age-inappropriate elements in online videos while preserving viewing
 The intended experience operates on a video opened in the browser, without requiring a
 viewer to upload a video file.
 
-> **Current capability:** a tested local health service, a Chrome Manifest V3 status popup,
+> **Current capability:** synthetic-only canonical annotation/dedup/grouped split tooling,
+> a tested local health service, a Chrome Manifest V3 status popup,
 > engineering checks and CI, plus a controlled HTML5 capture research spike.
 > **AI filtering, protected playback, trained
 > models and scene skipping are not implemented.** This is a research foundation, not a
@@ -25,6 +26,14 @@ This single-file result does not establish support for YouTube or other platform
 Raw video is visible and unfiltered. See the [current report](docs/reports/M2-WP01-TARGETED-REVIEW.md) and
 [Turkish Chrome/manual guide](docs/testing/M2-WP01-MANUAL.md). M2 runs independently
 alongside M1; M1 closure is not a prerequisite. M2-WP02/03 have not started.
+
+[WP03 synthetic preparation](docs/reports/M1-WP03.md) remains PARTIAL overall: real
+rights/ethics/Drive/ingestion/readiness pending. PR57 technical subset accepted/merged.
+No production filtering or model capability added.
+
+PR59's synthetic M1-WP03 technical subset is also ACCEPTED/MERGED; full WP03 remains
+PARTIAL. M2-WP01 is COMPLETE/ACCEPTED including the user/manager-verified loaded-MV3
+popup smoke. [Integration record](docs/reports/M2-WP01-ACCEPTANCE-INTEGRATION.md).
 
 ## Why this project exists
 
@@ -63,12 +72,12 @@ held-out evaluation and treatment of negative results.
 |---|---|---|
 | Local FastAPI process health | Implemented and tested | GET /health; loopback-only startup |
 | Safe runtime exception logging | Implemented and tested | Real Uvicorn stdout/stderr and recovery regression |
-| MV3 popup stating protection is unavailable | Implemented; DOM/build tested | Manual Chrome popup smoke remains NOT RUN |
+| MV3 popup stating protection is unavailable | Implemented; DOM/build and user-loaded Chrome smoke PASS | Manager verified supplied popup evidence; no filtering claim |
 | Locked tooling, lint/type/tests, CI gate | Implemented and tested | Linux/Windows backend, extension and documentation CI |
 | Colab readiness and ML compatibility | Preflight CLI, sanitized notebook and source-based matrix implemented | Actual Colab Torch CPU/CUDA smoke PASS on T4 (2026-12-11); M0 accepted and formally closed |
 | Dataset candidate registry | Implemented metadata/rights/taxonomy validation | [M1-WP01 PARTIAL](docs/reports/M1-WP01.md); no dataset downloaded or rights approved |
 | Offline ingestion preparation | Synthetic technical preparation COMPLETE, including verified user CPU-Colab3.13.18 smoke | [M1-WP02 PARTIAL](docs/reports/M1-WP02-COLAB-EVIDENCE-ACCEPTANCE.md); real rights/ethics/Drive/ingestion still pending |
-| HTML5 capture research | Controlled/native Chrome and one authorized online file PASS; package PARTIAL | [M2-WP01 review](docs/reports/M2-WP01-TARGETED-REVIEW.md); manager acceptance pending |
+| HTML5 capture research | M2-WP01 COMPLETE/ACCEPTED, controlled/native and one authorized online file PASS | [Acceptance record](docs/reports/M2-WP01-ACCEPTANCE-INTEGRATION.md); M2 milestone remains open |
 | Protected playback and online integration | Planned feasibility work | M2 remaining gates, followed by M9 integration |
 | Detection, segmentation and tracking | Planned research | Data/rights audit and model evaluation first |
 | Inpainting and scene intervention | Planned/experimental | Quality, timing, safety and licensing gates |
@@ -195,7 +204,8 @@ In Chrome, open `chrome://extensions`, enable Developer mode and use **Load unpa
 select `apps/extension/dist`. Open SafeVision from the extensions menu. The popup should say
 **“Protection is unavailable”** and **“AI filtering is not implemented. Videos are not
 filtered.”** No Chrome access permissions are declared. The manifest description alone is
-not proof that the popup works; manual popup/network/console verification remains NOT RUN.
+not proof that the popup works. The user-loaded popup smoke was verified by the
+manager; this was supplied evidence, not a new agent-run browser test.
 Do not use this prototype as protection for a child.
 
 ## Colab, data and model lifecycle — planned research workflow
@@ -247,7 +257,7 @@ npm run build
 npm run verify:build
 ```
 
-This branch has **176 backend tests and 33 extension tests**. The real-process
+This branch has **247 backend tests and 33 extension tests**. The real-process
 privacy regression checks a synthetic failure's response, stdout/stderr, recovery and child
 cleanup. These are software checks, not AI accuracy or safety-efficacy measurements.
 

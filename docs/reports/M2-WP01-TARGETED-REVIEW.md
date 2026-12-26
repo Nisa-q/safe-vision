@@ -28,8 +28,8 @@
   [review source/bundle hash'leri](evidence/M2-WP01-REVIEW-SOURCE-HASHES.json).
   Önceki in-app ölçüm ve eski source hash artifact'leri tarihsel olarak korundu.
 - Documentation updates: CURRENT-STATE/ROADMAP/README/CHANGELOG/M02,
-  test/security/limitations/risk kayıtları, ADR-010 ve Türkçe manuel rehber.
-- Decisions and deviations / ADR: [ADR-010](../adr/ADR-010-HTML5-CAPTURE-SPIKE.md)
+  test/security/limitations/risk kayıtları, ADR-011 ve Türkçe manuel rehber.
+- Decisions and deviations / ADR: [ADR-011](../adr/ADR-011-HTML5-CAPTURE-SPIKE.md)
   hedefli review eki. Tek CC0 dosya ve normal HTML5/CORS; proxy, bypass, tabCapture,
   backend frame transport, model veya WP02 yok.
 - Security, privacy, licensing checks: dosyanın kendi description sayfasında Own

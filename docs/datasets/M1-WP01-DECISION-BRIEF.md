@@ -1,5 +1,13 @@
 # M1-WP01 — Kullanıcı/danışman karar özeti
 
+## Latest WP03 user clarification
+
+Cigarette object segmentation/inpainting; fight event skip evaluation. No claim to
+hide entire smoking behavior. Publication strategy undecided; prefer modular
+adapters preserving commercial options. Models PROPOSED only.
+[Preferences and external checklist](M1-WP03-RIGHTS-AND-RESEARCH-DECISIONS.md).
+
+
 **Güncel kullanıcı kararı:** araştırma yaş grubu7–12, ilk nesne sigara, ilk olay
 fiziksel şiddet/kavga. CigDet birincil nesne adayı; UBI-Fights ve VID olay adayları.
 Bu tercihler kullanıcı tarafından onaylandı; nihai dataset/taxonomy, akademik danışman,

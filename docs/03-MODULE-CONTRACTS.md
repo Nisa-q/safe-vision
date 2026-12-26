@@ -7,7 +7,7 @@ Consumer senkron ve piksel tutmadan çalışır; transport/session/wire sözleş
 değildir. Seek generation ve callback epoch geçersiz işi reddeder; kaynak değişimi
 ve hatalar temiz stop gerektirir. Sabit hata kodları kaynak URL/exception içeriği
 taşımaz. Maksimum3840×2160 piksel; bir callback; kuyruk yok.
-[ADR-010](adr/ADR-010-HTML5-CAPTURE-SPIKE.md). Aşağıdaki tam protokol hâlâ taslaktır.
+[ADR-011](adr/ADR-011-HTML5-CAPTURE-SPIKE.md). Aşağıdaki tam protokol hâlâ taslaktır.
 
 Tasarım taslağı v1; M2/M3 ile gerçek schema, golden fixtures ve generated/validated types. Bu belge semantik kaynaktır; uygulama şemaları `schemas/` altında sürümlenir. Basit JSON kontrol mesajı + binary frame aday; Base64 prototip sadece benchmark karşılaştırması. WebSocket seçimi fizibiliteye bağlı; HTTP health/readiness adaydır. Değişen wire contract için protokol sürümü.
 

@@ -1,5 +1,16 @@
 # Risk register
 
+## M1-WP03 residual risks
+
+Exact hashes miss re-encoded/near duplicates. Declared completeness cannot find all
+omitted boxes; real all-instance audit/old-negative re-annotation pending. Bad source
+metadata may leak real data; fixture grouping is not real provenance proof.
+Connected groups block known source/hash leakage; insufficient groups fail instead
+of fake balance. Group ratios can differ from image ratios; report both counts.
+Rights/consent/ethics/cloud/readiness open. Mask/event schema and model selection
+remain deferred. [Contract](adr/ADR-010-SYNTHETIC-CANONICAL-DATA.md).
+
+
 WP02 review mitigates two verified defects:3.14-only exception formatting in shared
 tools (per-file3.13 targets + actual interpreter CI) and existing-manifest read before
 full type inventory (lstat/no-follow before read, native POSIX FIFO regressions).

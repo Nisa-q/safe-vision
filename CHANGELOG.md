@@ -1,5 +1,14 @@
 # Changelog
 
+## M1-WP03 synthetic preparation
+
+- Version1 synthetic canonical YOLO bbox conversion, coverage/negative rules, exact
+  SHA256 dedup/conflict gate, transitive source+duplicate splits and repeatable smoke.
+- Python3.13 offline CI, leakage/negative regressions; no new dependencies.
+- PR57 protected squash/main CI success; user research/model proposals, Drive plan
+  and rights limits recorded. Real training_ready=false.
+
+
 Keep a Changelog ve SemVer esas alınır; anlamlı değişiklikler burada, her commit değil. Henüz yazılım release'i yoktur.
 
 ## [Unreleased]
@@ -8,7 +17,7 @@ Keep a Changelog ve SemVer esas alınır; anlamlı değişiklikler burada, her c
 - M2-WP01: local HTML5 rVFC/Canvas capture spike, labeled rAF comparison, bounded
   lifecycle/error handling, synthetic browser harness and capture regressions.
   Real Chromium repeated metrics/lifecycle and CORS taint rejection evidence;
-  Turkish manual guide and ADR-010. Permitted third-party online source NOT RUN,
+  Turkish manual guide and ADR-011. Permitted third-party online source NOT RUN,
   manager acceptance pending; package PARTIAL, no filtering/protected playback.
 
 - M1-WP02: verified actual user CPU-only Colab report archived unchanged, seven pinned GitHub source hashes checked; synthetic/Colab technical preparation COMPLETE while real rights/ethics/Drive/ingestion and full package remain pending/PARTIAL. WP03 synthetic canonical/dedup/split/annotation technical plan prepared only, not implemented.
@@ -27,6 +36,9 @@ Keep a Changelog ve SemVer esas alınır; anlamlı değişiklikler burada, her c
 - Ajan çalışma/raporlama sözleşmesi ve dokümantasyon şablonları.
 
 ### Changed
+- M2-WP01 COMPLETE/ACCEPTED including user/manager-supplied loaded-MV3 popup smoke
+  PASS; no agent rerun or personal screenshot publication. Accepted M1-WP03 main
+  integrated, preserving its canonical ADR-010; M2 capture ADR renumbered ADR-011.
 - M1-WP01 technical implementation independently accepted; user research preferences recorded as7–12, cigarette/CigDet and physical violence/fighting with UBI-Fights/VID candidates. Advisor, final dataset/taxonomy, rights and ethics decisions remain pending; package PARTIAL. Controlled PR49 squash merge/main CI and synthetic-only WP02 preparation authorized separately.
 - 2026-12-11: M0 accepted and formally closed after protected PR42 squash merge and successful main CI; issue3/milestone closure verified. Historical evidence preserved.
 - Comprehensive English repository introduction with explicitly planned architecture, capability states, research context and verified startup commands.

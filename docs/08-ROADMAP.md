@@ -1,5 +1,15 @@
 # 08 — Master roadmap
 
+## Kabul/entegrasyon — 2026-12-26
+
+M2-WP01 COMPLETE/ACCEPTED; native capture ve kullanıcı/manager loaded-MV3 smoke PASS.
+[Kayıt](reports/M2-WP01-ACCEPTANCE-INTEGRATION.md). M2 milestone OPEN. WP02 ayrı
+branch'e yalnız PR58 protected squash ve yeni main CI PASS sonrasında geçer.
+M1-WP03 synthetic subset ACCEPTED/MERGED (PR59/main54d2b81, CI51968946428 SUCCESS),
+whole WP03 PARTIAL/training_ready=false; hak/etik/Drive/veri gate'leri açık.
+M1 ADR-010 ve kabul edilmiş kanıtlar korunur, M2 ADR-011 olur. Eski pending/draft
+kayıtları bu güncel karardan önceki durumu anlatır.
+
 ## Targeted M2 review — 2026-12-26
 
 M2-WP01 PARTIAL: CORS sonuç düzeltmesi ve native Chrome kontrollü/CORS/tek izinli
@@ -21,6 +31,17 @@ Paralel M1 belgeleri merge sırasında korunmalıdır; aşağıdaki tarihli “M
 kayıtları güncel yetki değildir. M1 klasörü/PR57 bu pakette değiştirilmedi.
 
 ## Tarihsel plan ve karar kayıtları
+
+## Current controlled M1-WP03 subset - 2026-12-26
+
+PR57 technical subset ACCEPTED/MERGED at maind59c57c; mainCI51928934831 5/5 SUCCESS.
+WP02 whole PARTIAL. WP03 only synthetic canonical/dedup/connected split implemented
+for draft review; whole PARTIAL and training_ready=false. Issue5/M1 OPEN; real gates
+pending. Earlier WP03 NOT STARTED/PR57 draft entries below are historical.
+[Draft PR59](https://github.com/Nisa-q/safe-vision/pull/59), implementation6b1ede4 /
+CI51967193716 5/5 SUCCESS, actual3.13.18 smoke matches local. Final documentation
+head checked separately in PR. [Current delivery](reports/M1-WP03.md). M2 independent.
+
 
 Baseline 3 Aralık 2026; güncel durum 11 Aralık 2026. Haziran 2027 teslim varsayımı, resmi tarih doğrulanacak. Milestone detayları [work packages](milestones/README.md). M0-WP01 COMPLETE/ACCEPTED; M0-WP02 COMPLETE/ACCEPTED/MERGED; M0 CLOSED (PR42/main CI48737207029), M0-WP03 COMPLETE implementation/evidence (actual Colab Torch CPU/CUDA PASS), ACCEPTED/MERGED. M1-WP01 teknik ACCEPTED/MERGED, bütünsel PARTIAL; M1-WP02 yalnız offline/sentetik hazırlık yetkili ve PARTIAL; diğer paketler PLANNED; yalnız gerçek kanıtla ilerlet. M1 ve M2 paralel araştırma; ağır eğitim M2 uygunluk kararı sonrası. Güvenlik, CI ve docs her milestone boyunca. Takvim kesin vaat değil, tek geliştirici + Colab kaynakları + akademik teslim esnekliği.
 

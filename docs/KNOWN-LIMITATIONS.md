@@ -1,5 +1,11 @@
 # Known limitations
 
+Güncel kabul: M2-WP01 COMPLETE/ACCEPTED ve kullanıcı/manager loaded-MV3 popup smoke
+PASS; önceki NOT RUN kayıtları tarihseldir. Ajan yeni popup testi koşmadı.
+M1-WP03 synthetic subset ACCEPTED/MERGED; full PARTIAL ve gerçek gate'ler açık.
+M2 milestone/korumalı oynatım/diğer platformlar tamamlanmış değildir.
+[Kabul kaydı](reports/M2-WP01-ACCEPTANCE-INTEGRATION.md).
+
 ## Targeted M2 review sonrası güncel sınır
 
 Native Chrome kontrollü/CORS ve tek yetkili CC0 Wikimedia dosyasında1920×1080/35
@@ -18,6 +24,15 @@ doğrulanmadı. rAF60 callback/sn unique kare oranı değildir. Model/filtreleme
 Windows Application Control yerel standart Pyright başlatıcısını engelledi;
 ilke değiştirilmedi, CI typecheck kanıtı ayrı alınır. M1 paralel devam eder;
 aşağıdaki eski durum ifadeleri tarihsel kayıtlardır, M1'i geriye götürmez.
+
+## WP03 synthetic limits
+
+Bounded own P3 square fixtures only; real training_ready=false. No real importer,
+mask/event ground truth, perceptual dedup, dataset freeze or model performance.
+Completeness is a declaration, not an omitted-box detector.70/15/15 seed42 is a
+synthetic group experiment, not real stratification. Drive remains a plan.
+[Delivery](reports/M1-WP03.md).
+
 
 WP02 has actual CPython3.13.18 CI AND user CPU-only Colab evidence; seven pinned source hashes verified. Local3.13 remains unavailable/NOT RUN. Existing-stage special/link rejection
 now precedes manifest reads; concurrent filesystem mutation remains outside scope.
