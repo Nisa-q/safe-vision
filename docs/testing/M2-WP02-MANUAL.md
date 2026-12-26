@@ -52,7 +52,25 @@ JSON metnindeki yalnız ölçüm alanları raporlanabilir; medya, frame veya ki�
 ekran görüntüsü GitHub'a yüklenmez. Sessiz fixture gerçek audio routing veya A/V
 drift kanıtı değildir. YouTube/live platformları bu prosedürle test edilmiş sayılmaz.
 
-## Geliştirici hazırlığı
+## Teslimde kalan kullanıcı doğrulaması
+
+Son kod değişmedi; mevcut0.0.2 yüklemesini sırf belge commit'leri için yeniden
+yüklemek gerekmez. Manager isterse kalan native ölçümler şu şekilde alınabilir:
+
+1. VOD oturumunda Resume → Seek0.5s → kısa süre sonra Pause yapın. Önceki/sonraki
+   JSON'da generation ve yeni frame/mediaTime değişimini karşılaştırın.
+2. Resume → Resize → Pause ile native320×180 sabitken geometry.css boyutlarının
+   değiştiğini kaydedin. Ayrı bir Chrome zoom/DPR koşusu yaparsanız önceki zoom'u
+   not edip test sonunda geri alın. Mevcut tek-DPR JSON değişim testi sayılmaz.
+3. Aktif VOD'da Create live-like tıklayın; **Restart öncesi** BLOCKED hata JSON'unu
+   alın. Sonra Restart yapabilirsiniz. Mevcut live/removal JSON'ları bu geçiş
+   anının yerine geçmez.
+
+Gerçek audio routing/A-V drift, hostile-page/PiP/ilk-kare garantisi ve gerçek
+YouTube/network-live testi bu fixture'dan doğrulanamaz; manager kararı/açık yetkili
+kaynak ve uygun ayrı test tasarımı gerekir. Kendiliğinden sonraki paket başlatılmaz.
+
+## Geliştirici hazırlığı ve komutlar
 
 `apps/extension` içinde `npm run build` ve `npm run verify:build` gerekir. Fixture
 HTML/JS yalnız loopback'e bağlı geçici, salt okunur static server ile sunulur;
