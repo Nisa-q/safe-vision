@@ -65,6 +65,7 @@ held-out evaluation and treatment of negative results.
 | Locked tooling, lint/type/tests, CI gate | Implemented and tested | Linux/Windows backend, extension and documentation CI |
 | Colab readiness and ML compatibility | Preflight CLI, sanitized notebook and source-based matrix implemented | Actual Colab Torch CPU/CUDA smoke PASS on T4 (2026-12-11); M0 accepted and formally closed |
 | Dataset candidate registry | Implemented metadata/rights/taxonomy validation | [M1-WP01 PARTIAL](docs/reports/M1-WP01.md); no dataset downloaded or rights approved |
+| Offline ingestion preparation | Synthetic technical preparation COMPLETE, including verified user CPU-Colab3.13.18 smoke | [M1-WP02 PARTIAL](docs/reports/M1-WP02-COLAB-EVIDENCE-ACCEPTANCE.md); real rights/ethics/Drive/ingestion still pending |
 | Controlled HTML5 capture | Implemented research spike; package PARTIAL | [M2-WP01 evidence](docs/reports/M2-WP01.md); online source/acceptance pending |
 | Protected playback and online integration | Planned feasibility work | M2 remaining gates, followed by M9 integration |
 | Detection, segmentation and tracking | Planned research | Data/rights audit and model evaluation first |
@@ -244,7 +245,7 @@ npm run build
 npm run verify:build
 ```
 
-This branch has **112 backend tests and 20 extension tests**. The real-process
+This branch has **176 backend tests and 20 extension tests**. The real-process
 privacy regression checks a synthetic failure's response, stdout/stderr, recovery and child
 cleanup. These are software checks, not AI accuracy or safety-efficacy measurements.
 
@@ -261,7 +262,7 @@ publishing and Chrome Web Store distribution are not implemented or authorized b
 
 | Milestone | Research/engineering focus |
 |---|---|
-| M0 | Formally closed; foundation and actual Colab CPU/CUDA proof accepted and merged |
+| M0 | Formally CLOSED; foundation and Colab readiness accepted/merged with actual GPU proof |
 | M1–M2 | Data rights/taxonomy and browser video feasibility |
 | M3–M5 | Neutral baseline, detection training, segmentation and tracking |
 | M6–M8 | Inpainting, scene intelligence and adaptive intervention policy |

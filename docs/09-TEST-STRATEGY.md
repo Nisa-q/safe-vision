@@ -95,3 +95,28 @@ while the actual CLI passes for PR base/first-main-before and later v2 base. Mis
 altered seed fails closed. No remote data/network/GPU is used by these tests.
 Local final review: 112 backend tests (58 registry/history), 2 extension tests PASS;
 commands/environment and limitations in [final review report](reports/M1-WP01-FINAL-REVIEW-REMEDIATION.md).
+
+## M1-WP02 offline safety regressions
+
+Registry preflight before payload I/O, separate execution authorization, conservative
+cloud-operation scope and outside-Git real staging are tested with fictitious grants.
+All actual candidates remain governed by their real active permissions; no temporary
+all-reviewers-null test invariant. Generated ZIP fixtures exercise traversal/absolute/
+Windows paths, symlinks/special/reparse files, duplicates/case aliases, file-directory
+collisions, encryption, unsupported compression, archive/member/total/count/ratio
+budgets, wrong SHA256, CRC/truncation and empty archives. Deterministic manifests,
+idempotent repeat, changed/extra file detection, no overwrite and failure cleanup tested.
+Git index integration force-adds an ignored synthetic payload and must fail; unavailable
+index fails closed. No real media/network/Drive/GPU is required. [WP02 evidence](reports/M1-WP02.md).
+
+WP02 targeted regressions reject manifest symlink/junction and extra special files
+BEFORE manifest read. POSIX CI creates real FIFOs at manifest/root/payload locations;
+Windows uses controlled metadata fixtures (no native FIFO claim). Typed read traps
+prove no manifest read on rejection. Existing valid repeat/foreign-file/tamper checks
+remain. Full offline import graph parses with3.13 grammar AND is compiled/executed
+by actual CPython3.13 in required docs CI. Python3.14 backend tests remain separate.
+Safe report allowlist/extra private fields/exception omission, CPU-only pinned notebook,
+explicit notebook inventory and source-only privacy rules tested. [Remediation](reports/M1-WP02-REVIEW-REMEDIATION.md).
+
+
+Actual WP02 CPU-Colab user evidence is archived after existing report validation and exact seven-file SHA256 comparison to pinned GitHub bytes/local Git blobs. This is separate from CI/local smoke. [Acceptance evidence](reports/M1-WP02-COLAB-EVIDENCE-ACCEPTANCE.md); original historical test reports remain unchanged. WP03 synthetic test protocol is a plan only, no implementation.

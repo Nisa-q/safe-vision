@@ -63,3 +63,17 @@ Missing/malformed/altered seed fails, never skips history. A base with registry 
 that Git snapshot. First main push uses event.before with the same durable seed.
 Only Git JSON is read; base code not executed. Manual dispatch compares current
 snapshot; no claim it audits earlier history. [Contract](../datasets/registry/README.md).
+
+WP02 adds `python scripts/check_data_git.py` to the same docs job: reject indexed
+payload roots/extensions, including force-added ignored files. No new workflow,
+secret, network/data/Drive/GPU or permission requirement. Synthetic archive/ingestion
+tests run within the existing backend pytest matrix. Guard limitations and real-data
+authorization boundaries: [ADR009](adr/ADR-009-OFFLINE-INGESTION.md).
+
+Targeted WP02 compatibility proof: at the end of the SAME docs job, the pinned
+setup-python Action selects3.13, then `ingestion_smoke_check.py --require-python-313`
+compiles the offline import graph and runs two actual synthetic ingestions; index
+guard also runs with3.13. Runtime/backend remains3.14.2, no dependency install needed
+for this check. The existing required docs→ci-gate chain enforces failure, not optional.
+Source notebook checker now explicitly permits only M0 preflight + CPU ingestion smoke;
+both must remain output-free. No actual Colab/Drive execution is claimed by CI.

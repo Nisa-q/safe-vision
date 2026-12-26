@@ -10,6 +10,19 @@ Windows Application Control yerel standart Pyright başlatıcısını engelledi;
 ilke değiştirilmedi, CI typecheck kanıtı ayrı alınır. M1 paralel devam eder;
 aşağıdaki eski durum ifadeleri tarihsel kayıtlardır, M1'i geriye götürmez.
 
+WP02 has actual CPython3.13.18 CI AND user CPU-only Colab evidence; seven pinned source hashes verified. Local3.13 remains unavailable/NOT RUN. Existing-stage special/link rejection
+now precedes manifest reads; concurrent filesystem mutation remains outside scope.
+User-executed pinned source notebook JSON is [archived and validated](reports/evidence/M1-WP02-COLAB-SYNTHETIC.json); synthetic/Colab technical subset COMPLETE. No Drive/real data
+permission, no full WP02 acceptance or merge. [Report](reports/M1-WP02-REVIEW-REMEDIATION.md).
+
+WP02 is PARTIAL: only offline preflight/safe ZIP/staging/index guard and generated
+smoke implemented. Real media/Drive ingestion not executed (CPU-only Colab synthetic run PASS); no downloader,
+decoder, annotation audit, dedup/split or training-ready promotion. ZIP only, conservative
+portable names and small prototype limits; private single-writer scratch required.
+Git guard is path/extension based, not full content DLP. [Detailed limits](adr/ADR-009-OFFLINE-INGESTION.md).
+WP01 technical acceptance/PR49 merge and main CI PASS do not close its rights/ethics/
+advisor gates; user research preferences approved, final dataset/taxonomy still pending.
+
 3 Aralık 2026 — health-only runtime ve durum popup’ı var; AI model veya filtreleme yok.
 
 - Browser access to third-party/DRM content, raw source concealment and future frame availability unverified. Not all sites supported; live skip impossible without future data.

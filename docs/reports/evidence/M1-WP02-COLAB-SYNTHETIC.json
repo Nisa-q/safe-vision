@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "work_package": "M1-WP02",
+  "execution_environment": "colab",
+  "python": "3.13.18",
+  "repository": {
+    "commit": "45d8bb5fc122656cf5d8a6362baba501c469fa96",
+    "tracked_changes": false
+  },
+  "source_files_sha256": {
+    "scripts/ingestion.py": "9b02fb8637fe7e448abb8c934a42c3f159f897981165d4f2d4c651648543dc9d",
+    "scripts/ingest_dataset.py": "2d1c79f00a463404e83bf82b8a06ac3f8487fb7310920d179a176f73b2c25765",
+    "scripts/check_data_git.py": "9963e381d9c3219ffb711110acd9d56b3086cdd9b5b82aea324024e1216d2339",
+    "scripts/check_dataset_registry.py": "ae9ee32ca5281606754342818c8f203249458d871294283b3846c86389ffb0cf",
+    "scripts/dataset_rights.py": "1009b096c17fc6594e3a7594c30007b87455c58af6f736795cd5f7aaffefbb4c",
+    "scripts/registry_validation.py": "ddc15105cfcbd1c7dad4ef96f19bf1e0c417f571a06308cc8caed0b0d5addec4",
+    "scripts/ingestion_smoke_check.py": "0ba246ee8d1247043d87cb9f22caf22c2877b0cbe42fcc0f336997932e3b2362"
+  },
+  "checks": {
+    "source": "PASS",
+    "syntax": "PASS",
+    "synthetic_repeat": "PASS"
+  },
+  "synthetic_artifact": {
+    "file_count": 2,
+    "archive_sha256": "c9e920f0334232b468c94f27e70eb9d0fdda5e245d70b1d737e2b48c280068b7",
+    "manifest_sha256": "0e3a84268d56ccc99da08cbb07c06b299adf4e9a62dcc0b51228529ba90f1931"
+  },
+  "real_data_accessed": false,
+  "drive_accessed": false,
+  "training_ready": false
+}

@@ -12,7 +12,7 @@ kayıtları güncel yetki değildir. M1 klasörü/PR57 bu pakette değiştirilme
 
 ## Tarihsel plan ve karar kayıtları
 
-Baseline 3 Aralık 2026; güncel durum 11 Aralık 2026. Haziran 2027 teslim varsayımı, resmi tarih doğrulanacak. Milestone detayları [work packages](milestones/README.md). M0-WP01 COMPLETE/ACCEPTED; M0-WP02 COMPLETE/ACCEPTED/MERGED; M0 CLOSED (PR42/main CI48737207029), M0-WP03 COMPLETE implementation/evidence (actual Colab Torch CPU/CUDA PASS), ACCEPTED/MERGED. Yalnız M1-WP01 yetkili; diğer paketler PLANNED; yalnız gerçek kanıtla ilerlet. M1 ve M2 paralel araştırma; ağır eğitim M2 uygunluk kararı sonrası. Güvenlik, CI ve docs her milestone boyunca. Takvim kesin vaat değil, tek geliştirici + Colab kaynakları + akademik teslim esnekliği.
+Baseline 3 Aralık 2026; güncel durum 11 Aralık 2026. Haziran 2027 teslim varsayımı, resmi tarih doğrulanacak. Milestone detayları [work packages](milestones/README.md). M0-WP01 COMPLETE/ACCEPTED; M0-WP02 COMPLETE/ACCEPTED/MERGED; M0 CLOSED (PR42/main CI48737207029), M0-WP03 COMPLETE implementation/evidence (actual Colab Torch CPU/CUDA PASS), ACCEPTED/MERGED. M1-WP01 teknik ACCEPTED/MERGED, bütünsel PARTIAL; M1-WP02 yalnız offline/sentetik hazırlık yetkili ve PARTIAL; diğer paketler PLANNED; yalnız gerçek kanıtla ilerlet. M1 ve M2 paralel araştırma; ağır eğitim M2 uygunluk kararı sonrası. Güvenlik, CI ve docs her milestone boyunca. Takvim kesin vaat değil, tek geliştirici + Colab kaynakları + akademik teslim esnekliği.
 
 | ID | Milestone | Hedef dönem | Bağımlılık | Çıkış / release hedefi |
 |---|---|---|---|---|
@@ -95,3 +95,22 @@ olarak ONAYLI. Danışman, nihai dataset/taxonomy ve sağlayıcı/etik izinler P
 PR49 squash merge yalnız güncel head CI PASS sonrası; gerçek main CI PASS olursa
 issue5/M1-WP02 ayrı branch'te yalnız offline/sentetik güvenli ingestion hazırlığı
 başlayabilir. Gerçek veri/Drive kanıtı olmadan WP02 de PARTIAL; WP03/M2/model başlamaz.
+
+
+## M1-WP02 kontrollü başlangıç
+
+Targeted review: Python3.13-compatible offline scripts and existing-stage metadata-before-read
+fixes implemented; actual3.13.18 CI smoke PASS. Pinned CPU notebook executed by user: actual Colab PASS, seven source hashes verified. Drive/real ingestion NOT RUN, rights/ethics PENDING, WP02 PARTIAL, PR57 DRAFT/unmerged. [Evidence](reports/M1-WP02-REVIEW-REMEDIATION.md).
+M2 parallel workspace is separately managed; no M2 implementation is part of this task.
+
+PR49 squash main9af1cf3 ve gerçek main CI51767424798 beş iş SUCCESS sonrası issue5
+altında codex/m1-wp02-safe-ingestion açıldı. WP02 offline preflight/hash/safe ZIP/
+staging/manifest/Git guard/sentetik smoke uygulanmış; gerçek hak/Drive/ingestion
+kanıtları eksik, PARTIAL. [Teslim](reports/M1-WP02.md), [manuel plan](datasets/M1-WP02-INGESTION-PLAN.md).
+Issue4/M1 milestone OPEN, WP01 PARTIAL. User research directions approved, advisor/
+final taxonomy/rights/ethics pending. WP03/M2/model/training not started.
+
+
+## M1-WP02 Colab evidence accepted / WP03 plan only
+
+Synthetic/CPU-Colab technical preparation COMPLETE: [actual JSON](reports/evidence/M1-WP02-COLAB-SYNTHETIC.json), Python3.13.18, clean pinned source45d8bb5,7/7 hashes match GitHub. Whole WP02 remains PARTIAL; real rights/ethics PENDING, Drive and real ingestion NOT RUN; no merge. [Evidence acceptance](reports/M1-WP02-COLAB-EVIDENCE-ACCEPTANCE.md). [Next synthetic canonical/dedup/grouped split/annotation plan](datasets/M1-WP03-SYNTHETIC-TECHNICAL-PLAN.md) is PROPOSED/NOT STARTED, not authorization to implement WP03. M2 is managed independently.

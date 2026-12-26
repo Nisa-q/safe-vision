@@ -76,10 +76,19 @@ jobs:
       - run: python scripts/check_docs.py
       - run: python scripts/check_notebooks.py
       - run: python scripts/check_dataset_registry.py
+      - run: python scripts/check_data_git.py
       - name: Compare registry with trusted base
         env:
           REGISTRY_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
         run: python scripts/check_dataset_registry.py --base-ref "$REGISTRY_BASE_SHA"
+      - name: Select offline ingestion compatibility interpreter
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Python 3.13 syntax and synthetic ingestion
+        run: python scripts/ingestion_smoke_check.py --environment ci --require-python-313 --json ingestion-runs/ci-smoke.json
+      - name: Python 3.13 indexed payload guard
+        run: python scripts/check_data_git.py
 
   ci-gate:
     if: ${{ always() }}

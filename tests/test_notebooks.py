@@ -1,6 +1,8 @@
 """Synthetic notebook privacy fixtures; no real credentials or media."""
 
 import ast
+import json
+import re
 import subprocess
 from copy import deepcopy
 from pathlib import Path
@@ -17,10 +19,28 @@ def test_shared_scripts_parse_on_python_311() -> None:
         ast.parse((root / "scripts" / name).read_text(encoding="utf-8"), feature_version=(3, 11))
 
 
+def test_ingestion_notebook_is_clean_pinned_and_cpu_only() -> None:
+    root = Path(__file__).resolve().parents[1]
+    document = json.loads((root / "ml/notebooks/01_synthetic_ingestion_smoke.ipynb").read_text())
+    assert notebook_errors(document) == []
+    code = "\n".join(
+        "".join(cell["source"]) for cell in document["cells"] if cell["cell_type"] == "code"
+    )
+    ast.parse(code, feature_version=(3, 13))
+    assert re.search(r'SOURCE_COMMIT = "[0-9a-f]{40}"', code)
+    assert '"fetch"' in code and '"--detach"' in code and "actual != SOURCE_COMMIT" in code
+    assert '"scripts/ingestion_smoke_check.py"' in code
+    assert "validate_report(report)" in code and "files.download(str(report_path))" in code
+    assert not any(
+        value in code for value in ("drive.mount", "--require-gpu", "pip install", "torch")
+    )
+
+
 def test_notebook_tracking_boundaries() -> None:
     root = Path(__file__).resolve().parents[1]
     for path, expected in (
         ("ml/notebooks/00_environment_check.ipynb", 1),
+        ("ml/notebooks/01_synthetic_ingestion_smoke.ipynb", 1),
         ("ml/notebooks/temporary.ipynb", 0),
         ("ml/notebooks/.ipynb_checkpoints/check.ipynb", 0),
         ("ml/notebooks/outputs/run.json", 0),

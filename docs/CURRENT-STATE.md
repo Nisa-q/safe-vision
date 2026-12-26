@@ -20,7 +20,21 @@ Son CI ref'i rapor ve PR açıklamasında; merge/issue8 kapanışı yapılmaz.
 M2 milestone açık, M2-WP02/WP03 başlamadı. Önceki “M2 yetkisiz/başlamadı” ifadeleri
 2026-12-26 öncesindeki kararları anlatır.
 
-## Önceki durum ve kanıt kayıtları — korunmuştur
+## M1 kayıtları — main üzerinden uzlaştırılmıştır
+
+
+## M1-WP02 real Colab evidence acceptance
+
+Actual user CPU-only Colab run: Python3.13.18, source45d8bb5fc122656cf5d8a6362baba501c469fa96, tracked_changes=false, source/syntax/synthetic_repeat PASS. [Original validated JSON](reports/evidence/M1-WP02-COLAB-SYNTHETIC.json) and [acceptance report](reports/M1-WP02-COLAB-EVIDENCE-ACCEPTANCE.md). All seven SHA256 values match pinned GitHub source bytes and local Git blobs. Synthetic/Colab technical subset COMPLETE; whole WP02 PARTIAL, independent delivery review pending, PR57 DRAFT/unmerged. Real data rights/ethics PENDING; Drive/real ingestion NOT RUN.
+
+[WP03 synthetic-only technical plan](datasets/M1-WP03-SYNTHETIC-TECHNICAL-PLAN.md) prepared, implementation NOT STARTED; needs a separate manager prompt. No real readiness promotion or M2 changes.
+
+M1-WP02 targeted remediation (PR57, still DRAFT/PARTIAL): per-file Python3.13 tooling,
+full no-follow/lstat staging inventory before reads and pinned CPU synthetic notebook
+ready. Core45d8bb5fc122656cf5d8a6362baba501c469fa96 / [CI51772060501](https://github.com/Nisa-q/safe-vision/actions/runs/51772060501)
+5/5 SUCCESS, actual CPython3.13.18 syntax+repeat smoke+index guard PASS. Local3.13
+unavailable; runtime remains3.14.2. [Targeted report](reports/M1-WP02-REVIEW-REMEDIATION.md),
+[user Colab steps](datasets/M1-WP02-COLAB-SMOKE.md). Actual CPU-only Colab now PASS: user supplied the real JSON, manager independently verified it, and schema/source/hash checks below are complete. Real rights/ethics remain PENDING; Drive/real ingestion NOT RUN; no merge. M2 is separately managed and untouched.
 
 M0 **FORMALLY CLOSED** 2026-12-11; all three work packages ACCEPTED/MERGED.
 
@@ -28,11 +42,33 @@ M0 **FORMALLY CLOSED** 2026-12-11; all three work packages ACCEPTED/MERGED.
 |---|---|---|
 | M0-WP01/02 + privacy | COMPLETE / ACCEPTED / MERGED | #1/#2 closed; PR35 merged |
 | M0-WP03 | COMPLETE / ACCEPTED / MERGED | #3 closed; PR42 merged |
-| M1-WP01 | PARTIAL; technical scope ACCEPTED; user research preferences approved; advisor/rights/ethics pending | #4 open; PR49 controlled squash merge authorized after fresh CI |
+| M1-WP01 | PARTIAL; technical scope ACCEPTED/MERGED; user research preferences approved; advisor/rights/ethics pending | #4 OPEN; PR49 squash MERGED |
+| M1-WP02 | PARTIAL; synthetic/CPU-Colab technical preparation COMPLETE, evidence verified; real rights/ethics/Drive/ingestion still open | #5 OPEN; codex/m1-wp02-safe-ingestion; PR/CI in delivery |
 
 PR42 main `c5482ff3eda340e0de26f33ec0c4c9e44a5e8e8d`, main CI48737207029 SUCCESS.
 M0 milestone CLOSED at2026-12-11T07:34:42Z; [formal proof](reports/M0-CLOSURE.md).
-M1-WP02/M2/train not started. User untracked methodology preserved/unpublished.
+M1-WP02 limited offline preparation started only after successful main CI. M1-WP03/M2/model/train
+not started. User untracked methodology preserved/unpublished.
+
+## Güncel merge ve kontrollü WP02 kanıtı
+
+PR49 son karar head01828aaf56ee4e2d5fe6663fa19cbb83881d9a83 için
+[CI51767142495](https://github.com/Nisa-q/safe-vision/actions/runs/51767142495)5/5 SUCCESS
+sonrası squash merge yapıldı: main9af1cf371b9d404e3dd08e93588e8d09deb5066e.
+[Gerçek main push CI51767424798](https://github.com/Nisa-q/safe-vision/actions/runs/51767424798)
+5/5 SUCCESS; ilk main push'ta kalıcı v1 seed history PASS logu doğrulandı.
+Ruleset/squash-only değişmedi; issue4 ve M1 milestone OPEN. M0 CLOSED reconciliation
+artık main'de; önceki aşağıdaki preparation/openPR kayıtları tarihseldir.
+
+WP02 issue5 için ayrı codex branch'te offline scoped preflight, SHA256, bounded safe ZIP,
+atomik/content-addressed staging+manifest, Git index payload guard ve self-generated
+sentetik smoke var. Gerçek CLI yalnız preflight/synthetic-smoke sunar.17 adayda
+gerçek grant yok; registry/karar özeti/provider taslakları değiştirilmedi.
+[Plan ve manuel adımlar](datasets/M1-WP02-INGESTION-PLAN.md), [ADR009](adr/ADR-009-OFFLINE-INGESTION.md),
+[teslim](reports/M1-WP02.md). DVC deferred; yeni dependency yok. No download/Drive/OAuth/
+mesaj/satın alma/eğitim. WP02 PARTIAL, bağımsız teslim kabulü ve gerçek dış kapılar bekliyor.
+
+Aşağıdaki eski durumlar tarihsel ilerleme kaydıdır; güncel durum yukarıdaki tablo ve kanıttır.
 
 
 Foundation [PR #35](https://github.com/Nisa-q/safe-vision/pull/35) squash merge:
