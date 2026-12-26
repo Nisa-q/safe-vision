@@ -344,7 +344,13 @@ def inspect_dataset(
         "near_method": "average_hash_8x8_hamming",
         "near_distance": near_distance,
         "near_requires_human_review": True,
-        "orphan_labels": sum(p.suffix.lower() == ".txt" and p not in used_labels for p in files),
+        "orphan_labels": sum(
+            p.suffix.lower() == ".txt"
+            and p not in used_labels
+            and p.relative_to(payload).as_posix()
+            not in {e["path"] for e in mapping["metadata_evidence"]}
+            for p in files
+        ),
         "all_annotations_manually_verified": False,
     }
     return {

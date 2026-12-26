@@ -179,3 +179,31 @@ def test_conflicting_nc_does_not_verify_mapping(tmp_path: Path) -> None:
     path = tmp_path / "data.yaml"
     path.write_text("nc: 2\nnames: [cigarette]")
     assert class_mapping([path], tmp_path)["class0_is_cigarette"] is False
+
+
+@pytest.mark.parametrize("metadata", [None, "cigarette", "person"])
+def test_aggregate_cigarette_count_only_when_actual_metadata_confirms(
+    tmp_path: Path, metadata: str | None
+) -> None:
+    from PIL import Image
+
+    from scripts.canonical_data import digest
+    from scripts.cigdet_audit import inspect_dataset, safe_summary
+    from scripts.ingestion import Limits
+
+    image = tmp_path / "shape.png"
+    Image.new("RGB", (20, 20), "blue").save(image)
+    (tmp_path / "shape.txt").write_text("0 .5 .5 .2 .2")
+    if metadata is not None:
+        (tmp_path / "classes.txt").write_text(metadata)
+    files = [
+        {"path": p.name, "bytes": p.stat().st_size, "sha256": digest(p.read_bytes())}
+        for p in tmp_path.iterdir()
+    ]
+    audit = inspect_dataset(tmp_path, {"files": files}, limits=Limits())
+    summary = safe_summary(audit)
+    assert summary["valid_labeled_instances"] == 1
+    assert summary["cigarette_instances"] == (1 if metadata == "cigarette" else None)
+    assert summary["class0_is_cigarette"] is (metadata == "cigarette")
+    assert summary["orphan_labels"] == 0
+    assert "metadata_evidence" not in summary

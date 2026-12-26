@@ -13,11 +13,15 @@ if __package__ in (None, ""):
 from PIL import Image
 
 from scripts.canonical_data import digest
+from scripts.check_dataset_registry import DEFAULT, load_registry
 from scripts.cigdet_audit import inspect_dataset, safe_summary
+from scripts.cigdet_pilot import pilot_preflight
 from scripts.ingestion import Limits, extract_zip
 
 
 def main() -> int:
+    registry = load_registry(DEFAULT)
+    pilot_preflight(registry, registry, execution_authorized=True)
     with tempfile.TemporaryDirectory(prefix="inspection-unit-fixture-") as temporary:
         root = Path(temporary)
         output = io.BytesIO()
@@ -46,6 +50,7 @@ def main() -> int:
                     "real_data_accessed": False,
                     "python": sys.version.split()[0],
                     "decoder_audit": "PASS",
+                    "recorded_scope_preflight": "PASS",
                 }
             )
         )
