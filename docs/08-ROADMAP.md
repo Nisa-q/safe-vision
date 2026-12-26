@@ -1,5 +1,17 @@
 # 08 — Master roadmap
 
+## Güncel M2 kararı — 2026-12-25
+
+M0 CLOSED; M1 paralel devam eder. Kullanıcı/manager M2-WP01'i M1 kapanışından
+bağımsız yetkilendirdi. **M2-WP01 PARTIAL**: kontrollü HTML5 rVFC/Canvas,
+üçer gerçek browser ölçümü/lifecycle ve gerçek CORS hata testi PASS; izinli gerçek
+online kaynak ve bağımsız kabul açık. [Rapor](reports/M2-WP01.md).
+M2-WP02/03 PLANNED ve başlamadı; M2 milestone/release kapatılmadı.
+Paralel M1 belgeleri merge sırasında korunmalıdır; aşağıdaki tarihli “M2 başlamaz”
+kayıtları güncel yetki değildir. M1 klasörü/PR57 bu pakette değiştirilmedi.
+
+## Tarihsel plan ve karar kayıtları
+
 Baseline 3 Aralık 2026; güncel durum 11 Aralık 2026. Haziran 2027 teslim varsayımı, resmi tarih doğrulanacak. Milestone detayları [work packages](milestones/README.md). M0-WP01 COMPLETE/ACCEPTED; M0-WP02 COMPLETE/ACCEPTED/MERGED; M0 CLOSED (PR42/main CI48737207029), M0-WP03 COMPLETE implementation/evidence (actual Colab Torch CPU/CUDA PASS), ACCEPTED/MERGED. Yalnız M1-WP01 yetkili; diğer paketler PLANNED; yalnız gerçek kanıtla ilerlet. M1 ve M2 paralel araştırma; ağır eğitim M2 uygunluk kararı sonrası. Güvenlik, CI ve docs her milestone boyunca. Takvim kesin vaat değil, tek geliştirici + Colab kaynakları + akademik teslim esnekliği.
 
 | ID | Milestone | Hedef dönem | Bağımlılık | Çıkış / release hedefi |

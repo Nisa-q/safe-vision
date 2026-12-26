@@ -83,3 +83,22 @@ no feature objects. Missing/corrupt seed or missing trusted base fails closed; c
 changes and legal authenticity still require review. Research-only M1/M4/M7 proposals
 add annotation QC, re-annotation of old negatives, negative transfer/catastrophic
 forgetting and compute-budget risks; no model choice/training or new permission.
+
+## M2-WP01 — 2026-12-25
+
+R01/R17: controlled HTML5/rVFC capture and cross-origin Canvas rejection tested in
+real Chromium. Permitted third-party online source NOT RUN; platform support and
+access/rights remain open. Trigger: taint/encrypted/source change; capture stops,
+no permission escalation or DRM bypass. Owner: developer evidence, manager scope.
+R03/R16: measured only 320x180 capture micro-cost/callback FPS; no AI/E2E/audio
+synchronization proof. rAF callbacks can repeat decoded pixels; cannot claim60 video FPS.
+R11/R12: no capture transport/storage/logging; zero-permission manifest unchanged.
+Only a self-generated silent test fixture saved locally for the CORS check; no
+media committed. Pixel limit and single callback bound memory but browser decoder
+resource use and hostile-media safety remain unverified.
+R24: source visible and no analysis/concealment. Explicit research/unprotected
+warning required; protected child-safe use unsupported. Mitigation: separate
+research page, no automatic injection. Residual: this spike is never child protection.
+R25: local Pyright launcher blocked by Windows Application Control. No policy
+change or test bypass; exact-head standard CI result required. Manager review and
+online authorization remain open. [Evidence](reports/M2-WP01.md).

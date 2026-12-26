@@ -1,5 +1,13 @@
 # 09 — Test stratejisi ve kalite kapıları
 
+M2-WP01:18 mock capture unit testi +2 mevcut popup testi; gerçek browser kanıtı
+ayrıdır. In-app Chromium'da aynı üretilmiş video ile üçer rVFC/rAF ölçümü,
+pause/resume/seek/stop/kaldırma/kaynak değişimi ve ayrı hostname video için gerçek
+CANVAS_BLOCKED/0 frame sonucu kaydedildi. CI Vitest/build çalıştırır; bu gerçek
+browser testleri CI'da koşuyor diye sunulmaz. [Rapor](reports/M2-WP01.md),
+[kanıt](reports/evidence/M2-WP01-BROWSER-2026-12-25.json),
+[manuel rehber](testing/M2-WP01-MANUAL.md). Online kaynak/MV3 yükleme smoke NOT RUN.
+
 Test pyramid: saf iş kuralları/unit çoğunluk, contract/integration kritik sınırlar, sınırlı E2E. CI deterministik, offline/synthetic fixtures; gerçek platform, GPU ve hassas veriye bağlı değerlendirme özel/manual. ML testleri yazılım doğruluğunun yerine geçmez; bilimsel değerlendirme ayrı. Gerçek CI yokken badge/başarı iddiası yok.
 
 | Katman | Örnekler | Ortam |

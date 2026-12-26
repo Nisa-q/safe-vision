@@ -1,5 +1,11 @@
 # 02 — Sistem mimarisi
 
+2026-12-25 uygulama farkı: [M2-WP01](reports/M2-WP01.md) bağımsız TS HTML5
+capture modülü ve ayrı araştırma sayfası ekler. Popup/manifest sıfır izinli kalır;
+content script, transport ve korumalı output yoktur. Yalnız kontrollü light-DOM
+video ve CORS hata davranışı gerçek browser'da kanıtlandı; tam pipeline hâlâ plan.
+[ADR-010](adr/ADR-010-HTML5-CAPTURE-SPIKE.md).
+
 Durum: M0 health-only API ve bağımsız durum popup’ı uygulanmıştır; aşağıdaki tam pipeline hedef tasarımdır, mevcut kod değildir. Karar değişimi ADR ile. Amaç tek geliştiriciye uygun modüler monolit, bağımsız tarayıcı eklentisi ve ayrılmış ML eğitim akışı. Bir modülün sorumluluğu değişmediğinde diğer modülleri yeniden yazmamak; yeni model eklerken adapter/config/test ile sınırlı değişiklik. Tek Python dağıtımı bağımsız PyPI paketleri zorunluluğunu kaldırır. Ağır framework ve boş iskelet yok.
 
 ## Sistem bağlamı

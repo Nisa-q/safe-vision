@@ -1,5 +1,14 @@
 # 03 — Modül sözleşmeleri ve protokol
 
+M2-WP01 gerçek yerel capture sınırı: `VideoCapture` callback'i `CapturedFrame`
+verir: generation, mediaTimeSeconds, timestampSource (mediaTime/currentTime),
+width/height, paused, playbackRate, captureTimeMs, processingMs, RGBA ImageData.
+Consumer senkron ve piksel tutmadan çalışır; transport/session/wire sözleşmesi
+değildir. Seek generation ve callback epoch geçersiz işi reddeder; kaynak değişimi
+ve hatalar temiz stop gerektirir. Sabit hata kodları kaynak URL/exception içeriği
+taşımaz. Maksimum3840×2160 piksel; bir callback; kuyruk yok.
+[ADR-010](adr/ADR-010-HTML5-CAPTURE-SPIKE.md). Aşağıdaki tam protokol hâlâ taslaktır.
+
 Tasarım taslağı v1; M2/M3 ile gerçek schema, golden fixtures ve generated/validated types. Bu belge semantik kaynaktır; uygulama şemaları `schemas/` altında sürümlenir. Basit JSON kontrol mesajı + binary frame aday; Base64 prototip sadece benchmark karşılaştırması. WebSocket seçimi fizibiliteye bağlı; HTTP health/readiness adaydır. Değişen wire contract için protokol sürümü.
 
 ## Domain sözleşmeleri

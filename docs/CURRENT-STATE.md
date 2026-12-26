@@ -1,4 +1,25 @@
-# CURRENT STATE — 2026-12-11
+# CURRENT STATE — 2026-12-25
+
+## Güncel M2-WP01 teslimi — önceki M2 plan kayıtlarını supersede eder
+
+M0 CLOSED. Kullanıcı/proje sahibi/manager kararıyla M2, M1 veri/model işlerinden
+bağımsız paralel yürütülür; M1 kapanışı ön koşul değildir. M1 ayrı çalışma alanında
+devam eder; aşağıdaki M1 kayıtları bu branch'in9af1cf3 tabanından gelen tarihsel
+snapshot'tır, paralel M1 durumunu geriye götürmez. M1 worktree/PR57 ve898d değişmedi.
+
+M2-WP01 **PARTIAL**: HTML5 rVFC/Canvas modülü, sessiz kontrollü fixture, gerçek
+in-app Chromium'da üçer yöntem ölçümü, lifecycle ve gerçek CORS taint reddi PASS.
+İzinli gerçek üçüncü taraf online kaynak ve manager kabulü PENDING. Extension
+manifest'i sıfır izinli MV3 olarak kaldı; otomatik site injection/transport/model yok.
+Raw görünüm protection değildir. [Rapor](reports/M2-WP01.md),
+[kanıt](reports/evidence/M2-WP01-BROWSER-2026-12-25.json),
+[Chrome adımları](testing/M2-WP01-MANUAL.md),
+[ADR-010](adr/ADR-010-HTML5-CAPTURE-SPIKE.md).
+Draft PR/son CI ref'i rapor ve PR açıklamasında; merge/issue8 kapanışı yapılmaz.
+M2 milestone açık, M2-WP02/WP03 başlamadı. Önceki “M2 yetkisiz/başlamadı” ifadeleri
+2026-12-25 öncesindeki kararları anlatır.
+
+## Önceki durum ve kanıt kayıtları — korunmuştur
 
 M0 **FORMALLY CLOSED** 2026-12-11; all three work packages ACCEPTED/MERGED.
 

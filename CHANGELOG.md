@@ -5,6 +5,11 @@ Keep a Changelog ve SemVer esas alınır; anlamlı değişiklikler burada, her c
 ## [Unreleased]
 
 ### Added
+- M2-WP01: local HTML5 rVFC/Canvas capture spike, labeled rAF comparison, bounded
+  lifecycle/error handling, synthetic browser harness and capture regressions.
+  Real Chromium repeated metrics/lifecycle and CORS taint rejection evidence;
+  Turkish manual guide and ADR-010. Permitted third-party online source NOT RUN,
+  manager acceptance pending; package PARTIAL, no filtering/protected playback.
 - M1-WP01: metadata-only dataset registry, stdlib rights/lifecycle/history validation and synthetic tests in existing CI; primary-source audit, provisional taxonomy/shortlists and remote-only ingestion direction. Human rights/ethics/age decisions remain pending.
 - Standalone project AGENTS rules separated from optional private local methodology; before/after responsibility map, no publication of user file.
 - M0-WP03: stdlib environment preflight, conditional tiny Torch CPU/CUDA smoke, sanitized pinned-source Colab notebook and notebook privacy/output validation in existing CI.

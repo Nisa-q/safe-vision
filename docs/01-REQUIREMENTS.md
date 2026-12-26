@@ -47,3 +47,13 @@ REQ-01/02/15 → issue4 → JSON registry/stdlib validator + synthetic tests;
 [primary-source audit](datasets/M1-WP01-AUDIT.md), proposal taxonomy ve rights/ethical
 review matrix. Human approval, actual access/sample counts/sizes/freeze/training-ready
 NOT RUN/PENDING. Veri lifecycle’ın ileri kabulü bu metadata tesliminden çıkarılmaz.
+
+## M2-WP01 izlenebilirlik — 2026-12-25
+
+REQ-07/08/11/16/17 → issue8 → rVFC/Canvas seçilmiş light-DOM video modülü,
+18 mock capture regresyonu ve ayrı gerçek Chromium üçer koşu/lifecycle/CORS kanıtı.
+320×180, timestamp kaynağı ve medya clock farkı ölçüldü; A/V drift ölçülmedi.
+REQ-07 gerçek izinli online kaynak NOT RUN; kontrollü localhost bunun yerine geçmez.
+REQ-09 korumalı oynatım/analiz uygulanmadı, ham görünüm açıkça unprotected.
+Transport/sürümlü wire protocol ve ileri milestone kabulü tamamlanmadı.
+[Rapor](reports/M2-WP01.md), [ADR-010](adr/ADR-010-HTML5-CAPTURE-SPIKE.md).

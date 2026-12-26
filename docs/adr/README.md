@@ -7,3 +7,6 @@ Decisions preserve rationale and alternatives. Accepted = plan choice, not imple
 [ADR-007 — Runtime/training ortam sınırı](ADR-007-RUNTIME-TRAINING-ENVIRONMENTS.md).
 
 - [ADR-008 metadata registry and hard gates](ADR-008-DATASET-METADATA-GATES.md).
+
+- [ADR-010 HTML5 capture spike boundary](ADR-010-HTML5-CAPTURE-SPIKE.md).
+  ADR-009 is reserved for parallel M1 work; this branch does not change that worktree.

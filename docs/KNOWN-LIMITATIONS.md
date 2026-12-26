@@ -1,5 +1,15 @@
 # Known limitations
 
+## Güncel M2-WP01 sınırı — 2026-12-25
+
+Kontrollü320×180 HTML5 capture/lifecycle ve gerçek CORS reddi ölçüldü;
+[rapor](reports/M2-WP01.md). Üçüncü taraf online kaynak, MV3 yüklenmiş extension,
+DRM, iframe/shadow-root, yüksek çözünürlük, ses/A/V drift ve güvenli oynatım
+doğrulanmadı. rAF60 callback/sn unique kare oranı değildir. Model/filtreleme yok.
+Windows Application Control yerel standart Pyright başlatıcısını engelledi;
+ilke değiştirilmedi, CI typecheck kanıtı ayrı alınır. M1 paralel devam eder;
+aşağıdaki eski durum ifadeleri tarihsel kayıtlardır, M1'i geriye götürmez.
+
 3 Aralık 2026 — health-only runtime ve durum popup’ı var; AI model veya filtreleme yok.
 
 - Browser access to third-party/DRM content, raw source concealment and future frame availability unverified. Not all sites supported; live skip impossible without future data.

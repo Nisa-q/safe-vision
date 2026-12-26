@@ -18,3 +18,21 @@ await build({
   minify: true,
   sourcemap: false,
 });
+await build({
+  entryPoints: ['src/capture-spike.ts'],
+  outfile: 'dist/capture-spike.js',
+  bundle: true,
+  format: 'esm',
+  platform: 'browser',
+  target: 'chrome120',
+  sourcemap: false,
+});
+await build({
+  entryPoints: ['src/capture.ts'],
+  outfile: 'dist/capture.js',
+  bundle: true,
+  format: 'esm',
+  platform: 'browser',
+  target: 'chrome120',
+  sourcemap: false,
+});
