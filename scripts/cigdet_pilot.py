@@ -82,14 +82,14 @@ def pilot_preflight(
     validate_registry(base)
     validate_registry(reviewed)
     validate_transition(base, reviewed)
-    # License evidence is not a requirement to contact the provider again.
-    # Existing scoped human/ethics policy is preserved pending the manager policy decision.
+    # Full registry validation enforces the recorded narrow manager risk review,
+    # or the existing ordinary scoped ethics route; this bool alone grants nothing.
     try:
         return preflight(reviewed, "cigdet-v1", "private_cloud_pilot")
     except IngestionError:
         raise IngestionError(
-            "Project scoped-review gate pending; this is not proof of a mandatory external IRB. "
-            "See the manager policy proposal; no redundant CC BY provider permission is required."
+            "No current reviewed CigDet scope; blocked/revoked/required barriers stop I/O. "
+            "The manager risk review is distinct from institutional ethics approval."
         ) from None
 
 
@@ -288,6 +288,7 @@ def source_check(checkout: Path, revision: str) -> dict[str, Any]:
         "cigdet_pilot.py",
         "cigdet_audit.py",
         "cigdet_review.py",
+        "cigdet_session.py",
         "ingestion.py",
         "check_dataset_registry.py",
         "dataset_rights.py",

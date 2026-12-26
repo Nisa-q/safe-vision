@@ -74,3 +74,22 @@ retained branch/tag, workflow privilege change or fail-open path. A single froze
 legacy snapshot costs duplication but is simpler than permanent refs/services and
 survives squash/deletion/clean clone. Code/hash changes still need independent review;
 this is not a signed audit ledger or proof of legal authorization.
+
+## CigDet manager activation — 2026-12-27
+
+The manager accepted the narrow internal risk-review proposal after PR60/09c4d57
+technical acceptance. One explicit decision review_basis=cigdet-private-inspection-v1
+adds structured project_review evidence/controls to schema2 decisions. It applies
+ONLY to cigdet-v1/version1 and scope private_cloud_pilot (four operations), relying
+on actual CC BY4 observation, owner authority, manager authority and recorded risk
+assessment. Conditional permissions still need human-reviewed satisfied controls.
+Institution status stays UNDETERMINED; the legacy ethics record stays pending, not
+IRB approved/exempt. This internal review cannot authorize a concrete legal barrier.
+Mandatory operation blockers, revocation, missing evidence/controls, another dataset/
+version/scope or prohibited permission fail closed. Ordinary decisions without this
+basis retain the original ethics requirement. Other16 candidates and all training/
+publication/model scopes remain gated. Append-only prefixes and base-linked revision
+note retained. No real dataset audit/readiness promotion is implied.
+
+[Actual authority](../datasets/CIGDET-INSPECTION-AUTHORIZATION.md),
+[institution/privacy assessment](../datasets/CIGDET-INSTITUTION-PRIVACY-ASSESSMENT.md).

@@ -12,7 +12,6 @@ from PIL import Image
 
 from scripts import cigdet_pilot
 from scripts.canonical_data import digest
-from scripts.check_dataset_registry import DEFAULT, load_registry
 from scripts.cigdet_audit import (
     inspect_dataset,
     review_sample,
@@ -157,7 +156,17 @@ def test_preview_and_review_do_not_modify_source(tmp_path: Path) -> None:
 def test_real_registry_gate_precedes_network_and_payload(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    doc = load_registry(DEFAULT)
+    import subprocess
+
+    doc = json.loads(
+        subprocess.check_output(
+            [
+                "git",
+                "show",
+                "09c4d57c65c60906b4d30b5aa85a1cea740deb26:datasets/registry/candidates.json",
+            ]
+        )
+    )
 
     def forbidden(*args: Any, **kwargs: Any) -> Any:
         raise AssertionError("No network or real path access allowed")

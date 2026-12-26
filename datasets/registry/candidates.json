@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "work_package": "M1-WP01",
-  "checked_at": "2026-12-11",
+  "checked_at": "2026-12-27",
   "sources": [
     {
       "id": "cigdet",
@@ -372,6 +372,86 @@
       "checked_at": "2026-12-11",
       "result": "read",
       "supersedes": null
+    },
+    {
+      "id": "cigdet-owner-inspection-authority",
+      "url": "https://github.com/Nisa-q/safe-vision/blob/codex/m1-cigdet-inspection-pilot/docs/datasets/CIGDET-INSPECTION-AUTHORIZATION.md#owner-authority",
+      "title": "Owner limited inspection authority; no institutional approval",
+      "kind": "decision_record",
+      "published_at": null,
+      "checked_at": "2026-12-27",
+      "result": "read",
+      "supersedes": null
+    },
+    {
+      "id": "cigdet-manager-inspection-review",
+      "url": "https://github.com/Nisa-q/safe-vision/blob/codex/m1-cigdet-inspection-pilot/docs/datasets/CIGDET-INSPECTION-AUTHORIZATION.md#manager-decision",
+      "title": "Manager accepted internal CigDet private scope; supplied instruction",
+      "kind": "decision_record",
+      "published_at": null,
+      "checked_at": "2026-12-27",
+      "result": "read",
+      "supersedes": null
+    },
+    {
+      "id": "cigdet-institution-privacy-review",
+      "url": "https://github.com/Nisa-q/safe-vision/blob/codex/m1-cigdet-inspection-pilot/docs/datasets/CIGDET-INSTITUTION-PRIVACY-ASSESSMENT.md",
+      "title": "Recorded KB university,2209-A,privacy and personal-cloud risk review",
+      "kind": "decision_record",
+      "published_at": null,
+      "checked_at": "2026-12-27",
+      "result": "read",
+      "supersedes": null
+    },
+    {
+      "id": "cigdet-license-inspection-observation",
+      "url": "https://data.mendeley.com/datasets/6hyrr8typ7/1",
+      "title": "CigDet v1 CC BY4 official declaration; no blanket person consent",
+      "kind": "official_terms",
+      "published_at": null,
+      "checked_at": "2026-12-27",
+      "result": "read",
+      "supersedes": null
+    },
+    {
+      "id": "karabuk-engineering-directive",
+      "url": "https://www.karabuk.edu.tr/yuklenen/dosyalar/1269022026100729.pdf",
+      "title": "Karabuk engineering ethics directive, applicable-approval projects",
+      "kind": "official_docs",
+      "published_at": null,
+      "checked_at": "2026-12-27",
+      "result": "read",
+      "supersedes": null
+    },
+    {
+      "id": "karabuk-secondary-data-guide",
+      "url": "https://etikkurul.karabuk.edu.tr/yuklenen/dosyalar/1261122026155308.docx",
+      "title": "Karabuk official secondary-data preparation guide read in memory",
+      "kind": "official_docs",
+      "published_at": null,
+      "checked_at": "2026-12-27",
+      "result": "read",
+      "supersedes": null
+    },
+    {
+      "id": "tubitak-2209a-ethics-conditions",
+      "url": "https://tubitak.gov.tr/tr/burslar/lisans-onlisans/destek-programlari/2209-universite-ogrencileri-arastirma-projeleri-destekleme-programi",
+      "title": "2209-A conditional ethics-document requirement; award unconfirmed",
+      "kind": "official_docs",
+      "published_at": null,
+      "checked_at": "2026-12-27",
+      "result": "read",
+      "supersedes": null
+    },
+    {
+      "id": "colab-personal-cloud-conditions",
+      "url": "https://research.google.com/colaboratory/faq.html",
+      "title": "Colab sharing,Drive mount and remote storage conditions",
+      "kind": "official_docs",
+      "published_at": null,
+      "checked_at": "2026-12-27",
+      "result": "read",
+      "supersedes": null
     }
   ],
   "records": [
@@ -379,7 +459,7 @@
       "id": "cigdet-v1",
       "name": "CigDet",
       "version": "1",
-      "status": "registered",
+      "status": "rights_approved",
       "tasks": [
         "object_detection"
       ],
@@ -389,7 +469,15 @@
         "cc-by",
         "cigdet-followup",
         "smoker-parent",
-        "smoker-parent-paper"
+        "smoker-parent-paper",
+        "cigdet-owner-inspection-authority",
+        "cigdet-manager-inspection-review",
+        "cigdet-institution-privacy-review",
+        "cigdet-license-inspection-observation",
+        "karabuk-engineering-directive",
+        "karabuk-secondary-data-guide",
+        "tubitak-2209a-ethics-conditions",
+        "colab-personal-cloud-conditions"
       ],
       "taxonomy_mappings": [
         {
@@ -437,7 +525,7 @@
         "estimate_note": "Unknown; no HEAD/payload download or extracted-size measurement. Budget subset only after rights approval."
       },
       "rights": {
-        "status": "pending",
+        "status": "limited_approval",
         "layers": {
           "media": "CC-BY-4.0",
           "annotation": "CC-BY-4.0",
@@ -447,9 +535,9 @@
         },
         "permissions": {
           "retrieval": "conditional",
-          "inspection": "unknown",
+          "inspection": "conditional",
           "cloud_storage": "conditional",
-          "cloud_processing": "unknown",
+          "cloud_processing": "conditional",
           "training": "conditional",
           "evaluation": "unknown",
           "metrics_publication": "unknown",
@@ -458,9 +546,13 @@
           "derived_model_distribution": "unknown",
           "raw_media_redistribution": "conditional"
         },
-        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately.",
+        "conditions": "Declared terms are not project legal/ethical approval. Verify provenance, attribution, derivative-model rights and cloud use separately. Manager-approved private inspection only; external ethics UNDETERMINED; no expansion to training/publication, stop concrete mandatory barriers.",
         "evidence": [
-          "cigdet"
+          "cigdet",
+          "cigdet-owner-inspection-authority",
+          "cigdet-manager-inspection-review",
+          "cigdet-institution-privacy-review",
+          "cigdet-license-inspection-observation"
         ],
         "legacy_permissions": {
           "download": "conditional",
@@ -470,8 +562,68 @@
           "publication": "conditional",
           "redistribution": "conditional"
         },
-        "condition_checks": [],
-        "decisions": []
+        "condition_checks": [
+          {
+            "id": "cigdet-private-scope-controls",
+            "operations": [
+              "cloud_processing",
+              "cloud_storage",
+              "inspection",
+              "retrieval"
+            ],
+            "requirement": "Attribution and narrow private inspection controls reviewed by the manager; not a blanket person consent or external ethics approval.",
+            "status": "satisfied",
+            "reviewer": "Project manager (owner-supplied scope decision)",
+            "date": "2026-12-27",
+            "evidence": [
+              "cigdet-owner-inspection-authority",
+              "cigdet-manager-inspection-review",
+              "cigdet-institution-privacy-review",
+              "cigdet-license-inspection-observation"
+            ],
+            "supersedes": null
+          }
+        ],
+        "decisions": [
+          {
+            "id": "cigdet-private-inspection-manager-review",
+            "status": "approved",
+            "purpose": "academic_research",
+            "scopes": [
+              "private_cloud_pilot"
+            ],
+            "reviewer": "Project manager (owner-supplied instruction)",
+            "date": "2026-12-27",
+            "evidence": [
+              "cigdet-owner-inspection-authority",
+              "cigdet-manager-inspection-review",
+              "cigdet-institution-privacy-review",
+              "cigdet-license-inspection-observation"
+            ],
+            "supersedes": null,
+            "limitations": "Only CigDet v1 private object-label inspection on remote CPU/personal private Drive. No training/publication/model rights. External institution requirements UNDETERMINED; concrete barriers stop the relevant operation.",
+            "conditions_reviewed": true,
+            "review_basis": "cigdet-private-inspection-v1",
+            "project_review": {
+              "institution_status": "UNDETERMINED",
+              "owner_authority": "cigdet-owner-inspection-authority",
+              "manager_authority": "cigdet-manager-inspection-review",
+              "assessment": "cigdet-institution-privacy-review",
+              "controls": [
+                "minimize_identifiable_content",
+                "no_publication",
+                "no_reidentification",
+                "no_shared_outputs",
+                "no_training",
+                "pilot_only_retention",
+                "private_personal_drive",
+                "remote_cpu_only",
+                "stop_concrete_external_barrier"
+              ],
+              "mandatory_blocks": []
+            }
+          }
+        ]
       },
       "ethics": {
         "status": "pending",
@@ -2932,6 +3084,19 @@
         "ubi-manager-followup",
         "vid-consent-followup",
         "liris-eula"
+      ]
+    },
+    {
+      "id": "cigdet-manager-private-inspection-activation",
+      "previous_digest": "f0a37da9f8253735930e3d09b5c01beb1f7935138510536f12d47c24a1053663",
+      "reviewer": "Implementation agent recording actual owner/manager decisions; not an institution decision",
+      "date": "2026-12-27",
+      "reason": "Accepted narrow CigDet internal risk review, recorded capstone/2209-A application/personal-account facts. Existing history retained; institution status stays UNDETERMINED and other16 candidates unchanged.",
+      "evidence": [
+        "cigdet-owner-inspection-authority",
+        "cigdet-manager-inspection-review",
+        "cigdet-institution-privacy-review",
+        "cigdet-license-inspection-observation"
       ]
     }
   ]

@@ -119,6 +119,68 @@ def _label(image: Path, files: set[Path]) -> tuple[Path | None, bool]:
     return (hits[0] if len(hits) == 1 else None), len(hits) > 1
 
 
+def class_mapping(files: list[Path], payload: Path) -> dict[str, Any]:
+    """Require real class-name metadata AND consistent observed annotation IDs."""
+    import re
+
+    declarations: list[list[str]] = []
+    evidence: list[dict[str, str]] = []
+    observed: set[int] = set()
+    for path in files:
+        name = path.name.lower()
+        if name not in {
+            "classes.txt",
+            "obj.names",
+            "classes.names",
+            "data.yaml",
+            "data.yml",
+            "dataset.yaml",
+        }:
+            if path.suffix.lower() == ".txt":
+                for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+                    parts = line.split()
+                    if len(parts) == 5 and parts[0].isdigit():
+                        observed.add(int(parts[0]))
+            continue
+        require(path.stat().st_size <= 65536, "Class metadata exceeds budget.")
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if path.suffix.lower() in {".yaml", ".yml"}:
+            match = re.search(r"(?m)^names:\s*\[([^]\n]+)\]\s*(?:#.*)?$", text)
+            if match:
+                names = [v.strip().strip("\"'").lower() for v in match[1].split(",")]
+            else:
+                match = re.search(r"(?m)^names:\s*\n[ \t]+0:\s*([A-Za-z]+)[ \t]*$", text)
+                other = re.search(r"(?m)^[ \t]+[1-9][0-9]*:", text)
+                names = [match[1].lower()] if match and not other else []
+        else:
+            names = [
+                line.strip().lower()
+                for line in text.splitlines()
+                if line.strip() and not line.lstrip().startswith("#")
+            ]
+        if path.suffix.lower() in {".yaml", ".yml"}:
+            count = re.search(r"(?m)^nc:\s*([0-9]+)\s*$", text)
+            if count and int(count[1]) != 1:
+                names = []
+        declarations.append(names)
+        evidence.append(
+            {"path": path.relative_to(payload).as_posix(), "sha256": digest(path.read_bytes())}
+        )
+    target = {"cigarette", "cigarettes", "sigara"}
+    verified = bool(declarations) and all(
+        len(names) == 1 and names[0] in target for names in declarations
+    )
+    status = (
+        "VERIFIED" if verified and observed <= {0} else "CONFLICT" if declarations else "UNVERIFIED"
+    )
+    return {
+        "status": status,
+        "class0_is_cigarette": status == "VERIFIED",
+        "observed_class_ids": sorted(observed),
+        "metadata_evidence": evidence,
+    }
+
+
 def inspect_dataset(
     payload: Path,
     manifest: dict[str, Any],
@@ -135,6 +197,7 @@ def inspect_dataset(
     images = [p for p in files if p.suffix.lower() in IMAGE_SUFFIXES]
     require(0 < len(images) <= 1500, "Image count outside CPU audit budget.")
     inventory = set(files)
+    mapping = class_mapping(files, payload)
     rows: list[dict[str, Any]] = []
     used_labels: set[Path] = set()
     for image in images:
@@ -238,8 +301,11 @@ def inspect_dataset(
     boxes = [b for r in rows for b in r["boxes"]]
     areas = [b[2] * b[3] / (r["width"] * r["height"]) for r in rows for b in r["boxes"]]
     summary = {
-        "schema_version": 1,
+        "schema_version": 2,
         "dataset": "cigdet-v1",
+        "class_mapping_status": mapping["status"],
+        "class0_is_cigarette": mapping["class0_is_cigarette"],
+        "cigarette_instances": len(boxes) if mapping["class0_is_cigarette"] else None,
         "training_ready": False,
         "inspection_only": True,
         "total_images": len(rows),
@@ -287,6 +353,7 @@ def inspect_dataset(
         "duplicate_groups": duplicates,
         "near_candidates": near,
         "near_list_truncated": near_total > len(near),
+        "class_mapping": mapping,
     }
 
 
@@ -334,6 +401,7 @@ def write_private(path: Path, value: Any) -> None:
 
 SAFE_FIELDS = frozenset(
     """schema_version dataset training_ready inspection_only total_images
+class_mapping_status class0_is_cigarette cigarette_instances
 observed_path_splits valid_labeled_instances instances_per_image_unknown
 exact_annotation_conflict_groups
 instances_per_image positive_labeled_images negative_candidates verified_negatives empty_labels
@@ -379,7 +447,22 @@ def safe_summary(audit: dict[str, Any]) -> dict[str, Any]:
                 "Non-numeric aggregate value.",
             )
 
+    require(
+        summary["class_mapping_status"] in {"VERIFIED", "UNVERIFIED", "CONFLICT"},
+        "Invalid mapping status.",
+    )
+    require(
+        summary["class0_is_cigarette"] is (summary["class_mapping_status"] == "VERIFIED"),
+        "Mapping claim mismatch.",
+    )
+    require(
+        summary["cigarette_instances"]
+        == (summary["valid_labeled_instances"] if summary["class0_is_cigarette"] else None),
+        "Unverified cigarette count.",
+    )
     for key, value in summary.items():
+        if key in {"class_mapping_status", "class0_is_cigarette"}:
+            continue
         if key in flags:
             require(value is flags[key], "Aggregate readiness/review flag mismatch.")
         elif key in strings:

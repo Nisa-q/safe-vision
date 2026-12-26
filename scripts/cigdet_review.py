@@ -114,7 +114,8 @@ def show_viewer(payload: Path, audit: dict[str, Any], review_directory: Path) ->
         info.value = (
             f"{state['index'] + 1}/{len(ids)} | {row['sample_id']} | "
             f"{row['width']}x{row['height']} | {row['label_state']} | "
-            f"boxes={len(row['boxes'])} invalid={row['invalid_boxes']} | {row['kind']}"
+            f"boxes={len(row['boxes'])} invalid={row['invalid_boxes']} | {row['kind']} | "
+            f"class0 mapping={audit['summary']['class_mapping_status']}"
         )
 
     def move(step: int) -> None:
