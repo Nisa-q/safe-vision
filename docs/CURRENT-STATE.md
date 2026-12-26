@@ -1,5 +1,18 @@
 # CURRENT STATE — 2026-12-26
 
+## M1 CigDet private inspection preparation — current
+
+M1-WP02/03 continuation on codex/m1-cigdet-inspection-pilot, base23edae0 after main
+CI51970714897 all5 SUCCESS. Accepted PR59 synthetic tools preserved. [Pilot report](reports/M1-CIGDET-INSPECTION-PILOT.md),
+[Colab steps](datasets/CIGDET-COLAB-INSPECTION.md), [policy proposal](datasets/CIGDET-INSPECTION-POLICY-PROPOSAL.md).
+CC BY4 confirmed and owner limited private academic execution authority recorded;
+external institution/ethics requirement UNDETERMINED, no approval/exemption invented.
+Existing project scoped ethics gate remains PENDING; proposal awaits manager decision.
+Tools/notebook prepared; real Colab/Drive/payload/audit/viewer NOT RUN, training_ready=false.
+Normal metadata API returned403 here; landing page accessible via web tool; no bypass.
+M1 issues4/5/6 and milestone remain open. M2 worktree/branch/PR not operated on.
+
+
 ## Güncel kabul ve entegrasyon
 
 M2-WP01 **COMPLETE / ACCEPTED**: manager accepted da62203 ve CI51967179070;

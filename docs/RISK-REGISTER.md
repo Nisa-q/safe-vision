@@ -1,5 +1,16 @@
 # Risk register
 
+## CigDet pilot risks and gate applicability
+
+Current stop is an internal project policy, not a proven mandatory external IRB.
+[Scope proposal](datasets/CIGDET-INSPECTION-POLICY-PROPOSAL.md) pending manager;
+no duplicate CC BY provider request or fabricated exemption. API403 and unknown
+real archive/layout/size remain technical risks; no bypass/mirror/relaxed limits.
+Average-hash near candidates are heuristic; source/person/session grouping unknown.
+Empty labels are not verified negatives. Private notebook outputs and raw audit
+must not be committed/shared. [Pilot report](reports/M1-CIGDET-INSPECTION-PILOT.md).
+
+
 ## M1-WP03 residual risks
 
 Exact hashes miss re-encoded/near duplicates. Declared completeness cannot find all

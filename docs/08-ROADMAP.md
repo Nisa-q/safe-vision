@@ -1,5 +1,14 @@
 # 08 — Master roadmap
 
+## Current M1 real inspection preparation
+
+M1-WP02/03 limited CigDet inspection preparation continues existing issues5/6;
+no new synthetic package/M1-WP04. [Pilot](reports/M1-CIGDET-INSPECTION-PILOT.md)
+PARTIAL: owner scope authorized, CC BY4 confirmed; internal gate policy proposal
+pending, institutional requirement not established, actual Colab/Drive/data NOT RUN.
+Accepted synthetic subset remains ACCEPTED/MERGED, real training_ready=false.
+
+
 ## Kabul/entegrasyon — 2026-12-26
 
 M2-WP01 COMPLETE/ACCEPTED; native capture ve kullanıcı/manager loaded-MV3 smoke PASS.

@@ -13,3 +13,5 @@ Decisions preserve rationale and alternatives. Accepted = plan choice, not imple
 - [ADR-011 HTML5 capture spike boundary](ADR-011-HTML5-CAPTURE-SPIKE.md).
 
 - [ADR-010 synthetic canonical, dedup and connected splits](ADR-010-SYNTHETIC-CANONICAL-DATA.md).
+
+- [ADR-M1-CIGDET-INSPECTION private pilot adapter](ADR-M1-CIGDET-INSPECTION.md), scoped ID to avoid parallel number collision.

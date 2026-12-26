@@ -257,7 +257,7 @@ npm run build
 npm run verify:build
 ```
 
-This branch has **247 backend tests and 33 extension tests**. The real-process
+This branch has **286 backend tests and 33 extension tests**. The real-process
 privacy regression checks a synthetic failure's response, stdout/stderr, recovery and child
 cleanup. These are software checks, not AI accuracy or safety-efficacy measurements.
 
@@ -331,3 +331,11 @@ privacy/licensing implications in a PR. Preserve negative results and unsupporte
 an open-source license. No MIT/Apache license badge or LICENSE text is supplied.
 See [LICENSE-DECISION](LICENSE-DECISION.md) for the pending decision and
 [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md) for dependency and candidate licensing.
+
+### Private CigDet inspection preparation
+
+[CPU Colab notebook and Turkish steps](docs/datasets/CIGDET-COLAB-INSPECTION.md),
+[policy proposal](docs/datasets/CIGDET-INSPECTION-POLICY-PROPOSAL.md). Tools are prepared;
+real data/Drive/Colab inspection NOT RUN, training_ready=false. CC BY4 and owner
+limited scope are recorded separately from undetermined institutional requirements.
+No model installed/trained; no raw dataset files committed.

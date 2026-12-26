@@ -1,5 +1,14 @@
 # Known limitations
 
+## Real CigDet inspection not yet executed
+
+CPU notebook/tools are prepared; real image counts/instances/quality, Drive, Colab
+and interactive widget operation NOT RUN. Reported557/446/111 remain publisher claims.
+Internal scoped gate still stops, external institution requirement undetermined.
+Unknown archive/API layout fails closed. Preview max2048px; near hash/partial audit
+is not full annotation validation. No masks/models/training or readiness promotion.
+
+
 Güncel kabul: M2-WP01 COMPLETE/ACCEPTED ve kullanıcı/manager loaded-MV3 popup smoke
 PASS; önceki NOT RUN kayıtları tarihseldir. Ajan yeni popup testi koşmadı.
 M1-WP03 synthetic subset ACCEPTED/MERGED; full PARTIAL ve gerçek gate'ler açık.

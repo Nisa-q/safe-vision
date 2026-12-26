@@ -1,5 +1,16 @@
 # 09 — Test stratejisi ve kalite kapıları
 
+## CigDet inspection tests
+
+35 existing new pilot tests preserved: own PNG decoder/YOLO quality, missing/empty/
+invalid labels, duplicate/leakage flags, preview integrity, separate review events,
+registry-gate-before-I/O, official source/size/checksum/redirect rejection and bounded
+streaming. Four notebook contracts add pinned source, privacy/12-stage source,
+failed-gate skip behavior and explicit inventory tracking. No real CigDet fixture,
+OAuth/Drive/network payload or fabricated human approval in public CI. Actual3.13
+own-image decoder smoke supplements3.14 tests; real Colab/widget/real-data NOT RUN.
+
+
 Güncel entegrasyon:247 backend/33 extension regression suite; runtime kaynakları
 accepted da62203 ile aynı. Loaded-MV3 popup smoke kullanıcı/manager kanıtıyla PASS;
 ajan rerun değildir. [Kabul kaydı](reports/M2-WP01-ACCEPTANCE-INTEGRATION.md).

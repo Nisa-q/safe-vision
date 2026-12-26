@@ -1,5 +1,14 @@
 # Changelog
 
+## M1 CigDet private inspection preparation
+
+- Gated remote-only CPU Colab notebook, automatic private Drive layout, image/YOLO
+  quality/dedup triage and private annotation viewer/review events; no real data run.
+- Preserve35 pilot tests; add notebook contracts and explicit source-only inventory.
+- Pillow13 decoder dev lock/3.13 CI; owner authority/license/institution applicability
+  separated, scope policy proposal pending; no actual rights/ethics grant.
+
+
 ## M1-WP03 synthetic preparation
 
 - Version1 synthetic canonical YOLO bbox conversion, coverage/negative rules, exact

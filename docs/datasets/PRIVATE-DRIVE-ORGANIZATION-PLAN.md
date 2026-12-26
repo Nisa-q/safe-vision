@@ -7,6 +7,7 @@ All real Drive/ingestion work remains NOT RUN. [WP02 manual gates](M1-WP02-INGES
 ```text
 SafeVision/
   datasets/raw/
+  datasets/interim/
   datasets/processed/
   datasets/annotations/
   datasets/masks/
@@ -39,3 +40,8 @@ review → approved small remote CPU staging → checksum/safe extraction/audit 
 private Drive location/access test → verified copy plus manifest. No wholesale local
 archive download. DVC remains deferred: deterministic stdlib manifests suffice now;
 remote access evidence and actual scale must justify any later dependency.
+
+Pilot implementation: initialize_drive creates all listed folders after user Colab
+mount consent, without overwriting files/sharing changes. Raw archives use dataset/
+version/hash; interim manifests and private reports use unique run IDs. This is
+implemented preparation only; actual creation/mount still NOT RUN. [User steps](CIGDET-COLAB-INSPECTION.md).

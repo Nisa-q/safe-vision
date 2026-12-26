@@ -1,0 +1,88 @@
+# CigDet özel Colab inceleme kılavuzu
+
+M1-WP02/03 devamı; gerçek çalışma henüz **NOT RUN**. [Politika önerisi](CIGDET-INSPECTION-POLICY-PROPOSAL.md)
+manager kararı bekliyor. `training_ready=false`; SAM/model/weight/eğitim yok.
+
+## Notebook'u açma ve güvenli kopya
+
+[Colab'da pilot branch notebook'unu aç](https://colab.research.google.com/github/Nisa-q/safe-vision/blob/codex/m1-cigdet-inspection-pilot/ml/notebooks/02_cigdet_inspection_pilot.ipynb).
+[GitHub kaynak notebook](https://github.com/Nisa-q/safe-vision/blob/codex/m1-cigdet-inspection-pilot/ml/notebooks/02_cigdet_inspection_pilot.ipynb).
+Branch push edilmeden bağlantı çalışmaz; teslimde aynı draft PR üzerinden yayımlanır.
+
+1. Google hesabınızla Colab'a giriş yapın, yalnız **size özel** kopyada çalışın.
+   Runtime → Change runtime type → Python3 ve CPU/None seçin; ücretli runtime almayın.
+2. Colab notebook ayarlarında kaydederken hücre çıktılarını çıkarma seçeneğini kullanın.
+   Görüntüleri veya çalıştırılmış notebook'u GitHub'a yüklemeyin; paylaşım ayarı değiştirmeyin.
+3. Hücre1 ve altındaki kaynak import hücresini sırayla çalıştırın. Python3.13/3.14,
+   Pillow13.0.0 ve Colab'ın ipywidgets8 ortamı doğrulanır. Gerekirse yalnız küçük Pillow
+   decoder paketi kurulur; SafeVision runtime paketi/ML stack kurulmaz. Eski Pillow modülü
+   bellekteyse notebook açık hata verir; runtime session yeniden başlatılıp hücre1 ile
+   devam edilir, decoder sürümü varmış gibi raporlanmaz. Kod
+   cbeb0fa893f31d363e9a6dbef85af2d55a29f4d5 commit'inden alınır; main'e fallback yok.
+
+## Hücre2–4: Drive ve mevcut proje kapısı
+
+4. Hücre2'yi siz başlatın ve Google Drive izin ekranını siz tamamlayın. Şifre/token
+   yapıştırmayın. Agent sizin yerinize OAuth/mount çalıştırmadı. `force_remount=False`.
+5. Hücre3 mevcut `SafeVision/` altında klasörleri otomatik oluşturur; tek tek klasör
+   açmanız gerekmez. Var olan dosyaları overwrite etmez, paylaşım ayarına dokunmaz.
+6. Hücre4 mevcut scoped registry preflight'ını çalıştırır. Şu an **PROJECT_POLICY_PENDING**
+   beklenir. Bu bir dış etik kurul zorunluluğu tespiti değil, henüz değiştirilmemiş iç
+   ADR008 politikasıdır. **Burada durun**; approval boolean/registry/example izin üretmeyin.
+   Manager öneriyi değerlendirince gerçek, izlenebilir metadata kararıyla devam edilir.
+   Gözden geçirilmiş metadata export'u private `reports/dataset_audits/reviewed-registry.json`
+   yolundan okunabilir; mevcut kaynak/karar geçmişiyle transition doğrulanır.
+
+## Gate PASS sonrası hücre5–10
+
+7. Hücre5 yalnız resmi CigDet v1 metadata ve dosya URL'sini kullanır. Bu ajanın normal
+   urllib istemcisinde resmi metadata API403 döndü; web aracında tanıtım sayfası okunabildi.
+   Colab ağı için sonuç **NOT RUN**, tüm servis globally unavailable değildir.
+8. API403/bilinmeyen biçimde otomatik retry/mirror/proxy/cookie/token/UA spoof yok.
+   Normal resmî web arayüzünden tek ZIP dosyasının linki, **tam byte boyutu** ve varsa
+   SHA256 doğrulanabiliyorsa, yalnız özel kopyadaki `OFFICIAL_FILE_RECORD` alanı kullanılabilir.
+   Şekil: source_page=standart resmî v1 sayfası, id=6hyrr8typ7, version=1,
+   files=[{filename,content_details:{download_url,size,opsiyonel sha256_hash}}]. Bu veri
+   normal kullanıcı erişimiyle resmî sayfadan edinilmelidir; erişim engelini aşmak veya
+   token taşımak için kullanılmaz. Doğrulanamıyorsa durun. Dosyayı yerel PC'ye indirmeyin.
+9. Sadece ZIP desteklenir. RAR/TAR/çoklu dosya veya farklı host/şema çıkarsa durur;
+   yeniden adlandırma veya güvenlik limitini artırma yok. Gerçek arşiv türü/boyutu burada
+   ölçülmedi. Limitler önerilmiş pilot tavanlarıdır:256MiB arşiv,16MiB/file,512MiB expanded,
+   2500 üye,ratio100,20MP/image. Daha fazlası için ölçüm ve açık bütçe kararı gerekir.
+10. Hücre6 SHA256 kaydını doğrular. Publisher SHA256 yoksa kaydedilen hash transfer
+    tutarlılığıdır; bağımsız authenticity kanıtı diye sunulmaz. Hücre7 güvenli extraction,
+    CRC/manifest ve doğrulanmış raw arşivin private Drive kopyasını oluşturur.
+11. Hücre8 dosya yapısı/count, hücre9 YOLO annotation, hücre10 kalite/leakage özetini verir.
+    557 toplam/446 train/111 test yalnız yayıncı beyanıdır; gerçek gözlemle karşılaştırılır.
+    Eksik etiket unknown, boş etiket negatif adayıdır; verified negatives otomatik artmaz.
+
+## Hücre11: görüntü ve annotation inceleme
+
+12. İlk görünüm seed42 ile split/şüpheli/küçük/duplicate/pozitif-negatif-adayı strata'larından
+    en çok30 farklı kaydı seçer. Eksik strata veya30'dan az örnek varsa sahte denge üretmez.
+13. **Previous/Next** ile gezin; **Bounding boxes** aç/kapat, **Zoom** ile büyütün.
+    **Split** train/test/unknown seçer. **Filter** small, negative_candidate, suspect veya
+    duplicate örneklerini gösterir. Initial diverse30 seçeneği kapalıyken tüm kayıtlara geçilir.
+    Küçük/negatif strata yoksa boş görünüm doğru sonuçtur.
+14. Her örnekte correct / incorrect / suspicious seçip **Save separate review** kullanın.
+    Her işaret yeni private review JSON'udur; raw annotation değişmez. Oturum tekrarında
+    eski işaretler silinmez. Viewer önizlemesi2048px ile sınırlı; tam çözünürlük iddiası yok.
+    Görsel onay, bbox doğruluğu ve tüm instance'ların kapsanması ayrı kontrol edilmelidir.
+15. Otuz örneklik ilk audit tüm dataset kalite onayı değildir. Tüm görüntüler incelenmeden
+    etiketlerin tamamen doğrulandığını veya gerçek negatif sayısını kesinleştirmeyin.
+
+## Hücre12: rapor ve sonraki öneri
+
+16. Hücre12 private aggregate raporunu üretir; sadece aggregate istenirse ayrı olarak
+    `download_aggregate()` çağrılır. Ham payload indirilmez. Otomatik public yayın yok.
+    Dosya adları/row refs/private yollar/previews/manual notlar summary'ye konmaz.
+17. Private raporlar `reports/dataset_audits/cigdet-v1/<run-id>/` altında; raw arşiv
+    `datasets/raw/cigdet-v1/1/<sha>/`, manifest `datasets/interim/.../<run-id>/` altındadır.
+    Aynı private çıktı adı varsa overwrite yerine hata verir; yeni runtime/run-id kullanın.
+18. Gerçek sonuç ve manual audit geldikten sonra bbox düzeltmesi, negatif/hard-negative
+    bütçesi, offline SAM için bbox uygunluğu ve küçük nesne/çeşitlilik önerileri hazırlanır.
+    Şu anda bu sorular **NOT RUN / yetersiz kanıt**. CigDet, Smoker Detection Smoking
+    alt kümesinden türemiştir; parent kaynak gelecekte kullanılırsa çapraz dedup gerekir.
+
+Drive klasör organizasyonu [ayrı planda](PRIVATE-DRIVE-ORGANIZATION-PLAN.md).
+Notebook kaynağı üç onaylı notebook envanterine eklendi; eski M0/WP02 kanıtları korunur.

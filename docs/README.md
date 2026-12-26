@@ -68,3 +68,5 @@ records pending-date and squash-safe bootstrap regressions; prior reports remain
 [WP03 delivery](reports/M1-WP03.md), [ADR010](adr/ADR-010-SYNTHETIC-CANONICAL-DATA.md),
 [user directions/rights](datasets/M1-WP03-RIGHTS-AND-RESEARCH-DECISIONS.md),
 [private Drive plan](datasets/PRIVATE-DRIVE-ORGANIZATION-PLAN.md).
+
+[CigDet pilot](reports/M1-CIGDET-INSPECTION-PILOT.md), [Colab user steps](datasets/CIGDET-COLAB-INSPECTION.md), [manager policy proposal](datasets/CIGDET-INSPECTION-POLICY-PROPOSAL.md).
