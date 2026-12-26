@@ -1,5 +1,31 @@
 # CURRENT STATE
 
+## Current M1-WP03 synthetic delivery - 2026-12-26
+
+PR57 accepted head48486e94df365cd2eeb52bb9b1c448d7071431a3 and CI51927674102
+5/5 SUCCESS rechecked before protected squash merge. Main is
+d59c57c3493a1fa72a60b8a307733fc7868f7bce; actual main push
+[CI51928934831](https://github.com/Nisa-q/safe-vision/actions/runs/51928934831)
+5/5 SUCCESS. Squash-only/branch rules unchanged; issue5 and M1 OPEN.
+WP02 synthetic/CPU-Colab subset ACCEPTED/MERGED; whole WP02 PARTIAL.
+
+Separate codex/m1-wp03-canonical-data implements version1 synthetic canonical/YOLO,
+completeness, exact dedup/conflicts, connected source+duplicate split and leakage
+regressions. [WP03 report](reports/M1-WP03.md),
+[contract](adr/ADR-010-SYNTHETIC-CANONICAL-DATA.md),
+[user decisions/pending rights](datasets/M1-WP03-RIGHTS-AND-RESEARCH-DECISIONS.md),
+[preferred private Drive plan](datasets/PRIVATE-DRIVE-ORGANIZATION-PLAN.md).
+[Draft PR59](https://github.com/Nisa-q/safe-vision/pull/59): implementation6b1ede4,
+[CI51967193716](https://github.com/Nisa-q/safe-vision/actions/runs/51967193716)5/5 SUCCESS;
+actual Python3.13.18 report fully matches local evidence. Final documentation head
+is separately checked in PR59 CI; code/fixture fingerprints unchanged.
+Whole WP03 PARTIAL; synthetic subset awaits independent manager draft review.
+Rights/ethics/advisor PENDING; Drive/real ingestion/training NOT RUN;
+training_ready=false. M2 untouched; next package not started.
+
+## Historical progress below - superseded by current state above
+
+
 ## M1-WP02 real Colab evidence acceptance
 
 Actual user CPU-only Colab run: Python3.13.18, source45d8bb5fc122656cf5d8a6362baba501c469fa96, tracked_changes=false, source/syntax/synthetic_repeat PASS. [Original validated JSON](reports/evidence/M1-WP02-COLAB-SYNTHETIC.json) and [acceptance report](reports/M1-WP02-COLAB-EVIDENCE-ACCEPTANCE.md). All seven SHA256 values match pinned GitHub source bytes and local Git blobs. Synthetic/Colab technical subset COMPLETE; whole WP02 PARTIAL, independent delivery review pending, PR57 DRAFT/unmerged. Real data rights/ethics PENDING; Drive/real ingestion NOT RUN.

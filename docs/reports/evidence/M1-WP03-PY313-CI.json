@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "work_package": "M1-WP03",
+  "execution_environment": "github_actions",
+  "python": "3.13.18",
+  "source_commit": "6b1ede41cd2d01fa8d1e7da45e6e94dbbc2c4d54",
+  "run_id": 51967193716,
+  "docs_job_id": 160673576354,
+  "docs_job_conclusion": "success",
+  "canonical_smoke_exit_code": 0,
+  "matches_local_report": true,
+  "artifact_sha256": "f97b81c479e3f9f43b2a037046fbb5bbb50d333adb931ace0078574b327a268f",
+  "training_ready": false,
+  "real_data_access": false,
+  "drive_access": false,
+  "training_access": false
+}

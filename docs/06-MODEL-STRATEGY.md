@@ -1,5 +1,16 @@
 # 06 — Model stratejisi ve kabul
 
+## Latest user direction and PROPOSED candidates
+
+Age7-12; cigarette instance segmentation/inpainting and physical violence/fight
+skip research. Full active-smoking concealment not claimed. Open-source/commercial
+release undecided; modular adapters preferred with separate code/checkpoint/data
+rights. [Proposed table, stages and metrics](datasets/M1-WP03-RIGHTS-AND-RESEARCH-DECISIONS.md)
+supersedes older generic emphasis: SAM2.1 Tiny offline only, RTMDet-Ins-tiny priority,
+YOLO26n-seg/YOLO11n-seg alternatives, MobileNetV3+GRU/MoViNet,
+Telea/LaMa/ProPainter, ORT/OpenVINO. None installed/selected.
+
+
 Özgün katkı yeni model icadı değildir; pretraining + fine-tuning, modüler adapter, güvenli karar, doğal tamamlama ve video performansı. Model ve kategori seçimi M1–M4/M7 verilerine bağlı. Model code/license/weights/data rights ayrı. Public repo AGPL şartlarını kendiliğinden karşılamaz. Aşağıdakiler aday, kurulmuş model değil.
 
 | Görev | Adaylar | Karar yöntemi |

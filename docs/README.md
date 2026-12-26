@@ -64,3 +64,7 @@ records pending-date and squash-safe bootstrap regressions; prior reports remain
 
 
 [WP02 real CPU-Colab evidence acceptance](reports/M1-WP02-COLAB-EVIDENCE-ACCEPTANCE.md), [safe JSON](reports/evidence/M1-WP02-COLAB-SYNTHETIC.json), [WP03 synthetic technical plan — NOT STARTED](datasets/M1-WP03-SYNTHETIC-TECHNICAL-PLAN.md).
+
+[WP03 delivery](reports/M1-WP03.md), [ADR010](adr/ADR-010-SYNTHETIC-CANONICAL-DATA.md),
+[user directions/rights](datasets/M1-WP03-RIGHTS-AND-RESEARCH-DECISIONS.md),
+[private Drive plan](datasets/PRIVATE-DRIVE-ORGANIZATION-PLAN.md).

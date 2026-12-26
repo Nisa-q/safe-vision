@@ -1,5 +1,14 @@
 # Öncelikli doğrulama kuyruğu ve M1/M2 giriş hazırlığı
 
+## WP03 follow-up - no model implementation
+
+[Proposed matrix](../datasets/M1-WP03-RIGHTS-AND-RESEARCH-DECISIONS.md): M1 future permitted
+bbox-to-mask QA; M4/M5 segmentation baselines/shared backbone, incremental/joint
+fine-tuning/forgetting; M7 temporal baseline vs multi-task. Re-annotate old negatives
+for new classes. Metrics: mask IoU/Dice, small-object recall/AP, temporal coverage,
+latency P50/P95, FPS, CPU, RAM, training cost. No experiment started.
+
+
 Baseline2026-12-03; updated2026-12-11. Yalnız M1-WP01 metadata implementasyonu yetkili; M2 başlamadı.
 Haziran2027 yalnız planlama varsayımı, resmî akademik deadline doğrulanmadı.
 

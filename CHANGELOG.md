@@ -1,5 +1,14 @@
 # Changelog
 
+## M1-WP03 synthetic preparation
+
+- Version1 synthetic canonical YOLO bbox conversion, coverage/negative rules, exact
+  SHA256 dedup/conflict gate, transitive source+duplicate splits and repeatable smoke.
+- Python3.13 offline CI, leakage/negative regressions; no new dependencies.
+- PR57 protected squash/main CI success; user research/model proposals, Drive plan
+  and rights limits recorded. Real training_ready=false.
+
+
 Keep a Changelog ve SemVer esas alınır; anlamlı değişiklikler burada, her commit değil. Henüz yazılım release'i yoktur.
 
 ## [Unreleased]
