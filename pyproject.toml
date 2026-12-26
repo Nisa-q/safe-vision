@@ -18,6 +18,7 @@ dev = [
  "ruff>=0.11,<1",
  "pyright>=1.1.400,<2",
  "httpx2>=2.17.0",
+ "pillow==13.0.0",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -34,6 +35,10 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.ruff.per-file-target-version]
 "scripts/environment_check.py" = "py311"
 "scripts/check_notebooks.py" = "py311"
+"scripts/cigdet_pilot_smoke.py" = "py313"
+"scripts/cigdet_audit.py" = "py313"
+"scripts/cigdet_pilot.py" = "py313"
+"scripts/cigdet_review.py" = "py313"
 "scripts/canonical_data.py" = "py313"
 "scripts/prepare_synthetic_data.py" = "py313"
 "scripts/ingestion.py" = "py313"
