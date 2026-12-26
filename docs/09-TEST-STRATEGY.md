@@ -1,5 +1,14 @@
 # 09 — Test stratejisi ve kalite kapıları
 
+M2 targeted review:13 yeni mock probe regression ile33 extension test. CORS
+denial/no-decoded timeout/decoded-but-no-denial/unexpected-frame/error/cancel
+sonuçları ve bounded tek-source online probe test edilir. Native Chrome
+kontrollü/lifecycle/CORS ve bir izinli online dosya PASS kanıtı ayrıdır:
+[review](reports/M2-WP01-TARGETED-REVIEW.md),
+[JSON](reports/evidence/M2-WP01-NATIVE-REVIEW-2026-12-26.json).
+Bu browser koşuları public CI'da çalıştırılmaz; CI yeni unit/build ve main'den
+gelen176 backend regresyonunu korur. Loaded-MV3 smoke hâlâ NOT RUN.
+
 M2-WP01:18 mock capture unit testi +2 mevcut popup testi; gerçek browser kanıtı
 ayrıdır. In-app Chromium'da aynı üretilmiş video ile üçer rVFC/rAF ölçümü,
 pause/resume/seek/stop/kaldırma/kaynak değişimi ve ayrı hostname video için gerçek

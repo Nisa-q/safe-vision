@@ -1,5 +1,26 @@
 # CURRENT STATE — 2026-12-26
 
+## M2-WP01 targeted review — güncel teslim
+
+Genel WP01 **PARTIAL** kalır. Manager önceki head6e3a9fb kontrollü capture
+kanıtını bağımsız doğruladı. CORS probe artık beklenmeyen kareyi hemen FAIL yapar;
+decoded veri sonrası red eksikliği de FAIL, gerçekten decoded kare yoksa NOT RUN.
+13 yeni regresyon ile33 extension testi; main uzlaştırması sonrası176 backend
+testi PASS. Native Chrome'da kontrollü/lifecycle, gerçek CORS reddi ve yalnız
+yetkili CC0 Wikimedia Bumblebee dosyasından1920×1080/35 kare capture PASS.
+[Güncel review raporu](reports/M2-WP01-TARGETED-REVIEW.md),
+[native kanıt](reports/evidence/M2-WP01-NATIVE-REVIEW-2026-12-26.json).
+Tek online dosya sonucu diğer platformlara genellenmez. Yeni review manager kabulü
+PENDING; PR58 draft/unmerged, issue8/M2 milestone açık; WP02/03 başlamadı.
+Loaded-MV3 smoke kullanıcı adımı olarak NOT RUN, başka extension yüklemesi değiştirilmedi.
+
+PR57'nin main `d59c57c3493a1fa72a60b8a307733fc7868f7bce` squash merge'i
+doğrulandı; bu main yalnız M2 branch'ine normal `d74ec85` merge commit'iyle alındı.
+M1-WP02 teknik hazırlığı ACCEPTED/MERGED, gerçek kullanıcı CPU-Colab kanıtı PASS;
+genel paket PARTIAL, rights/ethics/advisor/Drive/gerçek ingestion gate'leri açık.
+Aşağıdaki eski draft/unmerged/M2 NOT RUN ifadeleri bu güncel kayıttan önceki
+snapshot'lardır. M1 worktree, M1-WP03 geliştirmesi ve898d değiştirilmedi.
+
 ## Güncel M2-WP01 teslimi — önceki M2 plan kayıtlarını supersede eder
 
 M0 CLOSED. Kullanıcı/proje sahibi/manager kararıyla M2, M1 veri/model işlerinden

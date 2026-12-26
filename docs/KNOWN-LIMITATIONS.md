@@ -1,5 +1,14 @@
 # Known limitations
 
+## Targeted M2 review sonrası güncel sınır
+
+Native Chrome kontrollü/CORS ve tek yetkili CC0 Wikimedia dosyasında1920×1080/35
+kare capture PASS; [review](reports/M2-WP01-TARGETED-REVIEW.md). Diğer online
+platformlar, DRM/iframe, A/V drift ve güvenli oynatım doğrulanmadı. Kısa online
+örnek sürdürülebilir performans kanıtı değildir. Loaded-MV3 smoke NOT RUN; M1'in
+mevcut Colab PASS/teknik kabul/PR57 merge ve açık hak/etik/veri gate'leri korunur.
+Aşağıdaki online NOT RUN ve PR57 unmerged ifadeleri tarihsel snapshot'lardır.
+
 ## Güncel M2-WP01 sınırı — 2026-12-26
 
 Kontrollü320×180 HTML5 capture/lifecycle ve gerçek CORS reddi ölçüldü;

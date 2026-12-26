@@ -1,5 +1,13 @@
 # 11 — Güvenlik, gizlilik ve tehdit modeli
 
+Targeted M2 review, yalnız kullanıcının açıkça yetkilendirdiği CC0 Bumblebee
+Wikimedia dosyasını sabit URL ile açık düğmeden normal HTML5 anonymous CORS
+oynatır. Uygulama frame upload/storage/telemetry eklemez; referrer göndermez,
+ses kapalıdır. Wikimedia'nın normal ağ/cache davranışı browser'a aittir. CORS
+denial probe'da bir kare çıkması FAIL'dir; timeout bu sonucu NOT RUN'a çeviremez.
+Kaynak lisansı/izin beyanı ve sanitize native ölçüm [review'da](reports/M2-WP01-TARGETED-REVIEW.md).
+Bu tek kaynak M1 veri/training izni veya genel platform desteği değildir.
+
 M2-WP01 araştırma modülü siteye otomatik eklenmez, manifest izni istemez ve piksel
 transport/storage/logging içermez. Yalnız açık araştırma sayfası yerel fixture
 üretir; gerçek CORS kontrolü açık düğmeyle diğer loopback hostname'den GET yapar.

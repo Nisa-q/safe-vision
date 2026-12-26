@@ -49,3 +49,27 @@ Teknik referanslar (2026-12-26 okundu):
 [rVFC](https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement/requestVideoFrameCallback),
 [tainted canvas](https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/CORS_enabled_image).
 API belgeleri uygulamanın platform desteği kanıtı değildir.
+
+## Targeted review eki — 2026-12-26
+
+Önceki controlled head6e3a9fb kanıtını manager bağımsız doğruladı. Genel WP01
+PARTIAL kalır; yeni teslimin kabulü PENDING. CORS probe `runCorsCheck` sınırına
+alındı: beklenmeyen ilk frame FAIL olarak kapanır; sonraki timeout veya red
+overwrite edemez. Decoded kaynak var ama beklenen red yoksa timeout FAIL;
+decoded veri hiç yoksa NOT RUN. Diğer capture hataları PASS sayılmaz.
+Listener/watchdog/capture temizliği ve cancellation probe testleriyle doğrulanır.
+
+Kullanıcı yalnız [Bumblebee on flowers](https://commons.wikimedia.org/wiki/File:Bumblebee_on_flowers.webm)
+dosyasını yetkilendirdi. Own-work/CC0 beyanı, kullanım koşulları ve HTTP200/CORS
+grant'i kontrol edildi. Yeni düğme yalnız bu sabit HTTPS dosya URL'sini
+`crossOrigin='anonymous'` ile yükler; URL input'u, proxy, alternate source veya
+izin yükseltme yok. Native Chrome'da35 kare1920×1080 RGBA okundu. Medya/kare
+uygulama tarafından kaydedilmez/gönderilmez; yalnız aggregate metrik tutulur,
+browser normal cache'i kapatılmaz. Ses daima muted olarak başlatılır.
+
+Tek kaynaklı kısa online fizibilite sonucu, YouTube/DRM/platform adaptörü,
+genel video stream transport'u, M1 grant'i veya güvenli oynatım değildir.
+MV3 manifest hâlâ sıfır izinli; ayrı araştırma sayfası ve TypeScript sınırı korunur.
+Main PR57 uzlaştırması yalnız M2 branch'inde normal merge ile yapıldı; M1 kaynak,
+gerçek Colab kanıtı ve rights durumları main ile aynı kaldı.
+[Güncel rapor](../reports/M2-WP01-TARGETED-REVIEW.md).

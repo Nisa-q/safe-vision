@@ -1,0 +1,37 @@
+{
+  "artifacts": [
+    {
+      "sha256": "ba3d627167b58875fad45fcd1aad8ae091c76abe25064e70121520fd5bb8dcfb",
+      "path": "apps/extension/src/capture.ts"
+    },
+    {
+      "sha256": "9e89f03dec06c68a5b9589f1a372a65f44c553d36f03c1d4fe9f3fd7be23abb7",
+      "path": "apps/extension/src/capture-browser-checks.ts"
+    },
+    {
+      "sha256": "df98350d5a6e36c2d66e2f652b186b9d72fdcc71aa81f2454fa4d745361f16ce",
+      "path": "apps/extension/src/capture-spike.ts"
+    },
+    {
+      "sha256": "84b7a8063e959548ece71ea925380f22f3aed56a2def680f6b8cfab0d9e163ff",
+      "path": "apps/extension/src/capture-cors-check.ts"
+    },
+    {
+      "sha256": "a5d90813e8f5d645e5ef94c046898dce6f2ac87a9ba8b5bbaf7add8af7b51ef4",
+      "path": "apps/extension/src/capture-online-check.ts"
+    },
+    {
+      "sha256": "6f7165fdc53c6c0ab4a7b68526b6a3e13ffe63aae0539e04fb3c8337f9b61a73",
+      "path": "apps/extension/dist/capture.js"
+    },
+    {
+      "sha256": "f13f58288b8785181a35933ab38a5190958673e38f3032d454c012e3fa1c189b",
+      "path": "apps/extension/dist/capture-spike.js"
+    }
+  ],
+  "note": "Actual unchanged sources/build used by native Chrome review trials; final commit and exact-head CI in PR58 delivery.",
+  "schemaVersion": 1,
+  "reconciledMain": "d59c57c3493a1fa72a60b8a307733fc7868f7bce",
+  "mergeCommit": "d74ec854618013487e52d79ad59b9fb112c48d26",
+  "reviewedPreviousHead": "6e3a9fb7ddedd235cd2a029d3e1c9092d057db2a"
+}

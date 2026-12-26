@@ -33,6 +33,11 @@ Keep a Changelog ve SemVer esas alınır; anlamlı değişiklikler burada, her c
 - Project manager acceptance of M0-WP01/WP02 and privacy remediation recorded separately from pending foundation merge and M0 closure.
 
 ### Fixed
+- M2-WP01 targeted review: unexpected CORS frame delivery fails immediately;
+  timeout after decoded data without expected denial is FAIL, no decoded data is
+  NOT RUN. Added 13 mock probe regressions and native Chrome controlled/CORS/CC0
+  online-file evidence. Main PR57 reconciled without changing M1 source or rights.
+  General WP01 remains PARTIAL; loaded-MV3 smoke and manager review remain open.
 - M1-WP02 review: offline ingestion tools and registry imports pinned to Python3.13 syntax with real3.13 CI smoke; existing staging links/special files rejected before manifest reads. CPU-only pinned-source synthetic notebook and safe JSON report prepared; actual Colab/Drive execution and permissions still pending.
 - M1-WP01 final review: append-only human supersession of undated pending conditions; durable digest-pinned reviewed v1 metadata seed survives squash/deleted-branch clean clones, with fail-closed regression coverage. Future M1/M4/M7 model/annotation/fine-tuning comparisons documented as proposals only; no dataset permissions or execution granted.
 - M1-WP01 review: scope-specific rights/conditions/revocation instead of all-six blanket approval; durable approval fixtures and trusted-base source/decision-history CI. Focused provider follow-up and PENDING decision brief; no data access or approval granted.

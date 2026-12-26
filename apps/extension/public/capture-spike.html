@@ -2,16 +2,33 @@
 <html lang="en">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width" />
+  <meta name="referrer" content="no-referrer" />
   <title>SafeVision capture research</title>
   <h1>Capture research — protection unavailable</h1>
-  <p>Raw synthetic video. No AI filtering. Not safe protection for children.</p>
+  <p>Raw research video. No AI filtering. Not safe protection for children.</p>
   <button id="fixture">Create silent synthetic fixture</button>
   <button id="auto">Start rVFC capture</button>
   <button id="fallback">Start animation-frame comparison</button>
   <button id="stop">Stop capture</button>
   <button id="checks">Run controlled checks (about 30 seconds)</button>
   <button id="cors">Test local CORS fixture (see guide)</button>
-  <video id="video" controls muted playsinline width="320"></video>
+  <button id="online">Test authorized CC0 online video</button>
+  <p>
+    Online test only:
+    <a
+      href="https://commons.wikimedia.org/wiki/File:Bumblebee_on_flowers.webm"
+      rel="noreferrer"
+      >Bumblebee on flowers</a
+    >, Роман Рябенко, CC0-1.0. No endorsement. No frames saved or uploaded.
+  </p>
+  <video
+    id="video"
+    controls
+    muted
+    playsinline
+    preload="metadata"
+    width="320"
+  ></video>
   <textarea id="result" aria-live="polite" readonly rows="24" cols="100">
 No measurements yet.</textarea>
   <script type="module" src="capture-spike.js"></script>

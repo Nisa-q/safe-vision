@@ -114,3 +114,16 @@ research page, no automatic injection. Residual: this spike is never child prote
 R25: local Pyright launcher blocked by Windows Application Control. No policy
 change or test bypass; exact-head standard CI result required. Manager review and
 online authorization remain open. [Evidence](reports/M2-WP01.md).
+
+## M2-WP01 targeted review — 2026-12-26
+
+CORS probe timeout could classify unexpected readable frames as NOT RUN. Fixed:
+first delivered frame immediately FAIL, decoded source without expected denial at
+timeout FAIL; no decoded source may be NOT RUN. Nine mocked CORS lifecycle/result
+regressions and four bounded online-probe regressions pass. R01/R17 now have one
+expressly authorized CC0 Wikimedia file tested via normal HTML5 anonymous CORS in
+native Chrome. Other platforms/access/DRM remain unverified; no bypass or fallback.
+R03/R16 remain open: short1080p sample is not sustained throughput/A-V evidence.
+R24 raw view remains unprotected; loaded-MV3 smoke and independent review pending.
+M1 actual Colab/technical acceptance/PR57 merge and rights gates preserved after
+main d59c57c import. No M1-WP03 work performed. [Review](reports/M2-WP01-TARGETED-REVIEW.md).

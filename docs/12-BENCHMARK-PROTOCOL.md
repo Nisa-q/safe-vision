@@ -1,5 +1,11 @@
 # 12 — Benchmark ve performans protokolü
 
+Targeted M2 review ek kanıtı: [native Chrome](reports/evidence/M2-WP01-NATIVE-REVIEW-2026-12-26.json).
+Yeni kontrollü Blob ile üçer koşu ve tek CC0 online orijinal1920×1080 dosyada
+35 callback/30 metrik örneği. Online örnek penceresi898.7ms; sürdürülebilir
+throughput/speedup veya başka platformlara genelleme yapılmaz. Önceki in-app
+fixture hash'i farklıdır; iki koşu arasındaki fark optimizasyon kazancı sayılmaz.
+
 M2-WP01 controlled capture micro-measurements now exist; no AI/E2E benchmark.
 [Actual metrics and limits](reports/M2-WP01.md),
 [JSON evidence](reports/evidence/M2-WP01-BROWSER-2026-12-26.json).

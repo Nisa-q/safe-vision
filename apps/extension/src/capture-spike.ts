@@ -1,5 +1,7 @@
 import { VideoCapture, findVideos, type CapturedFrame } from './capture';
 import { runControlledChecks } from './capture-browser-checks';
+import { runCorsCheck } from './capture-cors-check';
+import { ONLINE_SOURCE, runOnlineCheck } from './capture-online-check';
 
 const video = findVideos()[0]!;
 const output = document.querySelector<HTMLTextAreaElement>('#result')!;
@@ -13,12 +15,14 @@ let last = 0;
 let fixtureSha256 = '';
 let busy = false;
 let fixtureSequence = 0;
-let cleanupCors: (() => void) | undefined;
+let checkAbort: AbortController | undefined;
+let sourceLabel = 'none';
 const buttons = ['auto', 'fallback', 'checks'].map(
   (id) => document.getElementById(id) as HTMLButtonElement,
 );
 const fixtureButton = document.querySelector<HTMLButtonElement>('#fixture')!;
 const corsButton = document.querySelector<HTMLButtonElement>('#cors')!;
+const onlineButton = document.querySelector<HTMLButtonElement>('#online')!;
 const stopButton = document.querySelector<HTMLButtonElement>('#stop')!;
 function ready(enabled: boolean): void {
   buttons.forEach((button) => {
@@ -29,7 +33,11 @@ ready(false);
 video.addEventListener('loadeddata', () => ready(true));
 function setBusy(value: boolean): void {
   busy = value;
-  fixtureButton.disabled = corsButton.disabled = stopButton.disabled = value;
+  fixtureButton.disabled =
+    corsButton.disabled =
+    onlineButton.disabled =
+    stopButton.disabled =
+      value;
   ready(video.readyState >= 2);
 }
 
@@ -42,7 +50,7 @@ function report(frame: CapturedFrame): void {
   const sorted = [...costs].sort((a, b) => a - b);
   output.value = JSON.stringify(
     {
-      fixture: 'silent-geometric-v1',
+      source: sourceLabel,
       userAgent: navigator.userAgent,
       frames,
       intervalMs: last - first,
@@ -99,9 +107,9 @@ document.querySelector('#checks')!.addEventListener('click', async () => {
   setBusy(false);
 });
 
-document.querySelector('#cors')!.addEventListener('click', async () => {
+corsButton.addEventListener('click', async () => {
   capture?.stop();
-  cleanupCors?.();
+  checkAbort?.abort();
   if (
     location.protocol !== 'http:' ||
     !['127.0.0.1', 'localhost'].includes(location.hostname)
@@ -109,63 +117,41 @@ document.querySelector('#cors')!.addEventListener('click', async () => {
     output.value = 'CORS check requires the documented loopback test server.';
     return;
   }
-  setBusy(true);
-  let delivered = 0;
+  sourceLabel = 'local-cors-fixture';
   const alternate = new URL('/cors-fixture.webm', location.href);
   alternate.hostname =
     location.hostname === '127.0.0.1' ? 'localhost' : '127.0.0.1';
-  const timeout = setTimeout(() => {
-    cleanupCors?.();
-    output.value =
-      'CORS check NOT RUN: local fixture unavailable or no decoded frame.';
-  }, 8000);
-  const loaded = async () => {
-    capture = new VideoCapture(
-      video,
-      () => {
-        delivered++;
-      },
-      (error) => {
-        cleanupCors?.();
-        output.value = JSON.stringify(
-          {
-            check: 'cross-origin-video-canvas',
-            status:
-              error === 'CANVAS_BLOCKED' && delivered === 0 ? 'PASS' : 'FAIL',
-            error,
-            deliveredFrames: delivered,
-            browser: navigator.userAgent,
-          },
-          null,
-          2,
-        );
-      },
-    );
-    capture.start();
-    try {
-      await video.play();
-    } catch {
-      cleanupCors?.();
-      output.value = 'CORS check NOT RUN: playback unavailable.';
-    }
-  };
-  cleanupCors = () => {
-    clearTimeout(timeout);
-    video.removeEventListener('loadeddata', loaded);
-    capture?.stop();
-    video.pause();
-    setBusy(false);
-    cleanupCors = undefined;
-  };
-  video.addEventListener('loadeddata', loaded, { once: true });
-  video.removeAttribute('crossorigin');
-  video.src = alternate.href;
-  video.load();
+  checkAbort = new AbortController();
+  setBusy(true);
+  output.value = 'Checking expected local CORS denial…';
+  const result = await runCorsCheck(video, alternate.href, checkAbort.signal);
+  output.value = JSON.stringify(
+    { ...result, browser: navigator.userAgent },
+    null,
+    2,
+  );
+  setBusy(false);
+});
+
+onlineButton.addEventListener('click', async () => {
+  capture?.stop();
+  checkAbort?.abort();
+  cleanupFixture?.();
+  fixtureSequence++;
+  sourceLabel = ONLINE_SOURCE.id;
+  checkAbort = new AbortController();
+  setBusy(true);
+  output.value =
+    'Loading only the authorized CC0 Bumblebee video using normal HTML5 CORS…';
+  const result = await runOnlineCheck(video, checkAbort.signal);
+  output.value = JSON.stringify(result, null, 2);
+  setBusy(false);
 });
 
 fixtureButton.addEventListener('click', () => {
+  sourceLabel = 'silent-geometric-v1';
   const sequence = ++fixtureSequence;
-  cleanupCors?.();
+  checkAbort?.abort();
   ready(false);
   capture?.stop();
   cleanupFixture?.();
@@ -224,7 +210,7 @@ fixtureButton.addEventListener('click', () => {
 
 window.addEventListener('pagehide', () => {
   fixtureSequence++;
-  cleanupCors?.();
+  checkAbort?.abort();
   capture?.stop();
   cleanupFixture?.();
   video.removeAttribute('src');

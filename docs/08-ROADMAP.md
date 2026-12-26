@@ -1,5 +1,15 @@
 # 08 — Master roadmap
 
+## Targeted M2 review — 2026-12-26
+
+M2-WP01 PARTIAL: CORS sonuç düzeltmesi ve native Chrome kontrollü/CORS/tek izinli
+Wikimedia online testleri PASS; [review](reports/M2-WP01-TARGETED-REVIEW.md).
+Genel paket/bağımsız kabul ve M2 exit gate'leri açık; WP02/03 başlamadı.
+Main d59c57c (PR57 merged, M1-WP02 teknik ACCEPTED/MERGED, actual CPU-Colab PASS)
+M2 branch'ine uzlaştırıldı. M1'in tüm hak/etik/gerçek veri gate'leri korunur;
+aşağıdaki eski no-merge/online NOT RUN kayıtları tarihsel ilerleme kaydıdır.
+M1-WP03 bu iş kapsamında başlatılmaz veya yeniden değerlendirilmez.
+
 ## Güncel M2 kararı — 2026-12-25
 
 M0 CLOSED; M1 paralel devam eder. Kullanıcı/manager M2-WP01'i M1 kapanışından

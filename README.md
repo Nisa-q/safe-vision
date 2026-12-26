@@ -19,8 +19,10 @@ viewer to upload a video file.
 
 M2-WP01 adds opt-in rVFC/Canvas capture on a separate research page, without extension
 permissions or automatic site injection. Controlled real Chromium capture/lifecycle and
-CORS rejection were measured; permitted third-party online capture remains **NOT RUN**.
-Raw video is visible and unfiltered. See the [report](docs/reports/M2-WP01.md) and
+CORS rejection were measured. Targeted review also verified native Chrome capture
+from one specifically authorized CC0 Wikimedia video using normal HTML5/CORS.
+This single-file result does not establish support for YouTube or other platforms.
+Raw video is visible and unfiltered. See the [current report](docs/reports/M2-WP01-TARGETED-REVIEW.md) and
 [Turkish Chrome/manual guide](docs/testing/M2-WP01-MANUAL.md). M2 runs independently
 alongside M1; M1 closure is not a prerequisite. M2-WP02/03 have not started.
 
@@ -66,7 +68,7 @@ held-out evaluation and treatment of negative results.
 | Colab readiness and ML compatibility | Preflight CLI, sanitized notebook and source-based matrix implemented | Actual Colab Torch CPU/CUDA smoke PASS on T4 (2026-12-11); M0 accepted and formally closed |
 | Dataset candidate registry | Implemented metadata/rights/taxonomy validation | [M1-WP01 PARTIAL](docs/reports/M1-WP01.md); no dataset downloaded or rights approved |
 | Offline ingestion preparation | Synthetic technical preparation COMPLETE, including verified user CPU-Colab3.13.18 smoke | [M1-WP02 PARTIAL](docs/reports/M1-WP02-COLAB-EVIDENCE-ACCEPTANCE.md); real rights/ethics/Drive/ingestion still pending |
-| Controlled HTML5 capture | Implemented research spike; package PARTIAL | [M2-WP01 evidence](docs/reports/M2-WP01.md); online source/acceptance pending |
+| HTML5 capture research | Controlled/native Chrome and one authorized online file PASS; package PARTIAL | [M2-WP01 review](docs/reports/M2-WP01-TARGETED-REVIEW.md); manager acceptance pending |
 | Protected playback and online integration | Planned feasibility work | M2 remaining gates, followed by M9 integration |
 | Detection, segmentation and tracking | Planned research | Data/rights audit and model evaluation first |
 | Inpainting and scene intervention | Planned/experimental | Quality, timing, safety and licensing gates |
@@ -245,7 +247,7 @@ npm run build
 npm run verify:build
 ```
 
-This branch has **176 backend tests and 20 extension tests**. The real-process
+This branch has **176 backend tests and 33 extension tests**. The real-process
 privacy regression checks a synthetic failure's response, stdout/stderr, recovery and child
 cleanup. These are software checks, not AI accuracy or safety-efficacy measurements.
 
