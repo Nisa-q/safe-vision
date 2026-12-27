@@ -1,5 +1,20 @@
 # Risk register
 
+## CigDet manual transfer risks — open
+
+- Publisher33.1MB is rounded; no exact publisher bytes or SHA256 available. A locally
+  computed hash proves transfer consistency only, not provenance/authenticity.
+- Browser origin is owner-attested; tool cannot independently prove where bytes came
+  from. Official normal browser access must succeed;403 never justifies bypass.
+- Temporary local/private Drive copies add privacy/retention exposure; keep outside
+  Git/Codex/shared folders, no public outputs, user-managed pilot-only retention.
+- Institution ethics UNDETERMINED; personal account and CC BY do not resolve identifiable
+  people's rights, university/2209-A applicability or cross-border requirements.
+  Concrete mandatory barrier stops affected operation. No training permission.
+- New Colab manual intake/CRC/extraction/viewer and real annotation mapping remain
+  unobserved. Own fixture tests are not actual dataset evidence. Full WP02/03 PARTIAL.
+
+
 ## Activated internal scope is not external clearance
 
 KBÜ capstone/2209-A prepared application and personal account facts recorded.

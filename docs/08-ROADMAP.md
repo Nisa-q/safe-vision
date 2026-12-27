@@ -1,5 +1,14 @@
 # 08 — Master roadmap
 
+## Current CigDet manual transport continuation
+
+Same issues5/6 and PR60: owner-authorized official browser temporary local transport
+to private Drive incoming, with bounded Colab-only copy and existing safe extraction.
+User reports Colab preflight PASS and official403; actual manual archive audit NOT RUN.
+[Report](reports/M1-CIGDET-MANUAL-INTAKE.md). WP02/03 PARTIAL, institutionUNDETERMINED,
+training_ready=false; no next package/training. Earlier NOT RUN snapshots retained.
+
+
 ## CigDet manager activation (same issues5/6)
 
 Internal limited risk-review policy accepted and recorded; only CigDet v1 private

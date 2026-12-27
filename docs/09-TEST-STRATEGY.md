@@ -1,5 +1,17 @@
 # 09 — Test stratejisi ve kalite kapıları
 
+## Manual CigDet archive regression scope
+
+Own tiny ZIP fixtures cover active manual authority versus old grant, no execution
+permission/local boundary, immutable repeated fresh copies, empty/HTML/truncated ZIP,
+size/quota, special files, source replacement, safe extraction/path traversal, CRC,
+fixed notebook incoming wiring, safe error categories and stale-error invalidation.
+POSIX FIFO/symlink checks execute on Linux CI; Windows skips those two specific tests.
+Required Python3.13 decoder smoke also exercises manual copy and active route metadata.
+Notebook controlled ipywidgets8 install/restart is source-contract tested; actual new
+Colab UI/manual archive run NOT RUN. Earlier real preflight is user-reported only.
+
+
 ## CigDet activation regression coverage
 
 Actual recorded owner/manager scope PASS is tested without real data I/O. General

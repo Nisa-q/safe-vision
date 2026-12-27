@@ -1,6 +1,6 @@
 # CigDet özel Colab inceleme kılavuzu
 
-M1-WP02/03 devamı; gerçek çalışma henüz **NOT RUN**. [Politika önerisi](CIGDET-INSPECTION-POLICY-PROPOSAL.md)
+M1-WP02/03 devamı; kullanıcı Colab preflight PASS bildirdi. Gerçek arşiv incelemesi **NOT RUN**. [Politika önerisi](CIGDET-INSPECTION-POLICY-PROPOSAL.md)
 manager tarafından dar CigDet kapsamı için kabul edildi; [gerçek kayıt](CIGDET-INSPECTION-AUTHORIZATION.md) ve [kurum/mahremiyet değerlendirmesi](CIGDET-INSTITUTION-PRIVACY-ASSESSMENT.md) ayrı tutuluyor. `training_ready=false`; SAM/model/weight/eğitim yok.
 
 ## Notebook'u açma ve güvenli kopya
@@ -15,10 +15,11 @@ Branch push edilmeden bağlantı çalışmaz; teslimde aynı draft PR üzerinden
    Görüntüleri veya çalıştırılmış notebook'u GitHub'a yüklemeyin; paylaşım ayarı değiştirmeyin.
 3. Hücre1 ve altındaki kaynak import hücresini sırayla çalıştırın. Python3.13/3.14,
    Pillow13.0.0 ve Colab'ın ipywidgets8 ortamı doğrulanır. Gerekirse yalnız küçük Pillow
-   decoder paketi kurulur; SafeVision runtime paketi/ML stack kurulmaz. Eski Pillow modülü
+   decoder paketi kurulur; ipywidgets8 yok/uyumsuzsa yalnız ipywidgets==8.1.9 kurulur ve
+   **RESTART_REQUIRED** ile durur. Runtime → Restart session seçip hücre1’den yeniden başlayın; SafeVision runtime paketi/ML stack kurulmaz. Eski Pillow modülü
    bellekteyse notebook açık hata verir; runtime session yeniden başlatılıp hücre1 ile
    devam edilir, decoder sürümü varmış gibi raporlanmaz. Kod
-   9e72505d6a3a8f027f2d056ceebcac8140f0bf19 commit'inden alınır; main'e fallback yok.
+   72979961e01507ebfa87ba18cdf86805e698c2cb commit'inden alınır; main'e fallback yok.
 
 ## Hücre2–4: Drive ve mevcut proje kapısı
 
@@ -40,16 +41,19 @@ Branch push edilmeden bağlantı çalışmaz; teslimde aynı draft PR üzerinden
 
 ## Gate PASS sonrası hücre5–10
 
-7. Hücre5 yalnız resmi CigDet v1 metadata ve dosya URL'sini kullanır. Bu ajanın normal
-   urllib istemcisinde resmi metadata API403 döndü; web aracında tanıtım sayfası okunabildi.
-   Colab ağı için sonuç **NOT RUN**, tüm servis globally unavailable değildir.
-8. API403/bilinmeyen biçimde otomatik retry/mirror/proxy/cookie/token/UA spoof yok.
-   Normal resmî web arayüzünden tek ZIP dosyasının linki, **tam byte boyutu** ve varsa
-   SHA256 doğrulanabiliyorsa, yalnız özel kopyadaki `OFFICIAL_FILE_RECORD` alanı kullanılabilir.
-   Şekil: source_page=standart resmî v1 sayfası, id=6hyrr8typ7, version=1,
-   files=[{filename,content_details:{download_url,size,opsiyonel sha256_hash}}]. Bu veri
-   normal kullanıcı erişimiyle resmî sayfadan edinilmelidir; erişim engelini aşmak veya
-   token taşımak için kullanılmaz. Doğrulanamıyorsa durun. Dosyayı yerel PC'ye indirmeyin.
+7. [Resmî CigDet v1 sayfasını](https://data.mendeley.com/datasets/6hyrr8typ7/1)
+   normal tarayıcınızda açın. **CigDet_dataset.zip** dosyasını geçici, Codex/Git/shared
+   klasörü dışında bir yere siz indirin. Normal erişim de reddedilirse durun; proxy,
+   token/cookie veya User-Agent taklidi kullanmayın. Bu yalnız CigDet v1 için açık
+   kullanıcı aktarım istisnasıdır; ajan bilgisayarınızdaki arşive erişmez.
+8. Drive web arayüzünde **özel MyDrive/SafeVision/incoming/** içine aynı dosya adıyla
+   siz yükleyin. incoming hücre3 ile otomatik oluşur; upload bitmeden hücre5'i çalıştırmayın.
+   Aynı isimde dosya varsa üzerine yazmayın/ikinci aynı isimli kopya oluşturmayın;
+   mevcut dosyanın doğru ve tamamlanmış olduğunu kontrol edin. Drive yolunda tek
+   CigDet_dataset.zip olmalı. Yayıncı33.1MB yuvarlanmış gösterir; kesin byte/hash bilinmiyor.
+   Hücre5 varsayılan **manual_incoming** ile dosyayı Colab geçici alanına yeni kopyalar;
+   kaynak dosya değişmez, ağdan arşiv talebi yoktur. Resmî API yolu yalnız açık seçimle
+   korunur;403 sonrasında otomatik fallback/erişim aşma yapılmaz.
 9. Sadece ZIP desteklenir. RAR/TAR/çoklu dosya veya farklı host/şema çıkarsa durur;
    yeniden adlandırma veya güvenlik limitini artırma yok. Gerçek arşiv türü/boyutu burada
    ölçülmedi. Limitler önerilmiş pilot tavanlarıdır:256MiB arşiv,16MiB/file,512MiB expanded,
@@ -106,3 +110,19 @@ var, aktif destek kesinleşmedi; kişisel Google hesabı. Kişisel/private hesap
 uyumluluk veya veri yerleşimi garantisi değildir. Tanımlanabilir/hassas içerik veya
 somut üniversite/TÜBİTAK/KVKK engeli ortaya çıkarsa ilgili işlemi durdurun; görselleri
 Colab AI/chat'e veya public notebook'a göndermeyin, kimliklendirme yapmayın.
+
+## STOP ve aktarım kanıtı
+
+Hücreler hata metni, özel yol, URL parametresi veya içerik basmaz; sabit kategori verir:
+INPUT_MISSING yüklemeyi tamamlayın; INPUT_TYPE link/özel dosya kabul edilmez;
+SIZE_LIMIT boş veya tavan dışı dosya; SOURCE_CHANGED aktarım sırasında değişmiş dosya;
+ARCHIVE_INVALID geçersiz ZIP/CRC; SCOPE_REVIEW güncel kayıt/izin gerekli;
+FILESYSTEM_IO kota/erişim; VALIDATION_FAILED güvenli yol/bütünlük/çıkarma reddi;
+PREREQUISITE_NOT_READY önceki PASS eksik. Hatalı/aşırı arşivi yeniden adlandırmayın,
+limitleri artırmayın; yalnız kategori ve aggregate sonuçla manager'a bildirin.
+
+Hücre7 özel receipt: kaynak sayfa/sürüm/ad, kullanıcı beyanına dayanan browser→Drive
+aktarım yöntemi, gerçek boyut ve yerel SHA256 içerir. Yayıncı doğrulaması değildir.
+Ham ZIP, manifestteki özel yollar veya görüntüleri GitHub/sohbete göndermeyin.
+Geçici yerel kopyanın saklama süresini pilot ihtiyacıyla sınırlayın; ajan silme yapmaz.
+KurumUNDETERMINED ve training_ready=false kalır. Model/SAM/eğitim başlatmayın.

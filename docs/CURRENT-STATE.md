@@ -1,5 +1,22 @@
 # CURRENT STATE — 2026-12-26
 
+## CigDet manual intake — current 2026-12-27
+
+Manager accepted PR60/head51ff15b/CI52018042456. User reports actual Colab
+preflight PASS/INTERNAL_REVIEW_PASS and ipywidgets8 restart success; official metadata
+failed and file HEAD403/text-html/no-length. These are user-reported observations,
+not an agent rerun or a supplied machine report. Actual archive inspection NOT RUN.
+
+Owner explicitly allows user-only official browser temporary local download → private
+Drive incoming for CigDet v1. [Authority](datasets/CIGDET-MANUAL-INTAKE-AUTHORITY.md),
+[manual intake report](reports/M1-CIGDET-MANUAL-INTAKE.md),
+[Turkish guide](datasets/CIGDET-COLAB-INSPECTION.md). Same scoped/historical gates;
+16 other candidates unchanged. Institution ethics UNDETERMINED, training_ready=false,
+WP02/03 PARTIAL. PR60 remains draft/unmerged; new delivery awaits manager review.
+Notebook implementation pin72979961e01507ebfa87ba18cdf86805e698c2cb.
+Earlier no-Colab-run statements below describe preparation snapshots.
+
+
 ## Current CigDet inspection activation
 
 Manager accepted PR60/09c4d57/CI52014427432 technical preparation and the narrow internal

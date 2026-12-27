@@ -40,6 +40,7 @@ def test_pinned_notebook_source_blobs_exist_and_match_current_tools() -> None:
     assert match
     for name in (
         "cigdet_pilot.py",
+        "cigdet_manual.py",
         "cigdet_audit.py",
         "cigdet_review.py",
         "cigdet_session.py",
@@ -53,12 +54,12 @@ def test_notebook_failed_gate_skips_later_calls_and_can_be_rerun() -> None:
     cell = next(c for c in notebook()["cells"] if c["id"] == "verified-imports")
     tree = ast.parse("".join(cell["source"]))
     function = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "run_step")
-    from scripts.cigdet_session import PARENTS, InspectionSession
+    from scripts.cigdet_session import ERROR_HELP, PARENTS, InspectionSession
 
     session = InspectionSession()
     for name in ("environment", "drive", "folders"):
         assert session.run(name, lambda: "own fixture only")
-    ns: dict[str, Any] = {"session": session, "PARENTS": PARENTS}
+    ns: dict[str, Any] = {"session": session, "PARENTS": PARENTS, "ERROR_HELP": ERROR_HELP}
     exec(compile(ast.Module(body=[function], type_ignores=[]), "<safe-step-contract>", "exec"), ns)
 
     def denied() -> None:

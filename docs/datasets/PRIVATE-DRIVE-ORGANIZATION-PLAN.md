@@ -45,3 +45,12 @@ Pilot implementation: initialize_drive creates all listed folders after user Col
 mount consent, without overwriting files/sharing changes. Raw archives use dataset/
 version/hash; interim manifests and private reports use unique run IDs. This is
 implemented preparation only; actual creation/mount still NOT RUN. [User steps](CIGDET-COLAB-INSPECTION.md).
+
+## CigDet manual incoming exception
+
+Owner uploads the official browser-downloaded CigDet_dataset.zip only to
+MyDrive/SafeVision/incoming. This untrusted incoming area is separate from verified
+content-addressed datasets/raw/cigdet-v1/1/<sha>. Colab validates and copies without
+modifying incoming; existing verified raw is hash/size/type checked, never overwritten.
+All existing dataset/version/category/manifest and model/experiment folders retained.
+User manages temporary transport copies under pilot-only retention; agent deletes none.

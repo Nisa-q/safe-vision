@@ -93,3 +93,11 @@ note retained. No real dataset audit/readiness promotion is implied.
 
 [Actual authority](../datasets/CIGDET-INSPECTION-AUTHORIZATION.md),
 [institution/privacy assessment](../datasets/CIGDET-INSTITUTION-PRIVACY-ASSESSMENT.md).
+
+## Manual acquisition route, same narrow scope
+
+The explicit owner CigDet v1 browser-to-private-Drive transport exception is recorded
+append-only, not inferred from CC BY or the four-operation grant. The manual helper
+requires its readable decision-record evidence in an active approved scope after
+ordinary full validation/history/preflight. No general gate or external ethics status
+changes. [Recorded authority](../datasets/CIGDET-MANUAL-INTAKE-AUTHORITY.md).

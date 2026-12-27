@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "work_package": "M1-WP02/03",
+  "scope": "manual_cigdet_intake_preparation",
+  "source_commit": "72979961e01507ebfa87ba18cdf86805e698c2cb",
+  "source_files_sha256": {
+    "cigdet_pilot.py": "6db27e2e7a54c2b8fa6cc0a6575bd62921d8fb10ae741018096e869473836d67",
+    "cigdet_manual.py": "5eb58e4c46f80a3c3020da4f53088989bf5d0a8426abed18e368e602287875f0",
+    "cigdet_audit.py": "383f3639a3e04ae6c51eb6be8891812ddf8f8759db35f87ad79b3040a3622945",
+    "cigdet_review.py": "c0e940d98546a7e0043fc22a0f013ac451a9227b3709c68fed6de133cc64c846",
+    "cigdet_session.py": "02817a8a377bb2893b84742fc2db0e967d0265946f95adeb89afb1dfff2cb639",
+    "ingestion.py": "9b02fb8637fe7e448abb8c934a42c3f159f897981165d4f2d4c651648543dc9d",
+    "check_dataset_registry.py": "ae9ee32ca5281606754342818c8f203249458d871294283b3846c86389ffb0cf",
+    "dataset_rights.py": "af8e57a6c374eacd70796215785b1e7e52b2f07aa300248cd1bae75855003fa9",
+    "registry_validation.py": "ddc15105cfcbd1c7dad4ef96f19bf1e0c417f571a06308cc8caed0b0d5addec4",
+    "canonical_data.py": "8074546f4d8435d9d3708e5b3b18de413e2acd2656f531e04c7fae00e8b863d1"
+  },
+  "local_python": "3.14.2",
+  "backend_tests": {
+    "passed": 339,
+    "skipped": 2,
+    "exit_code": 0
+  },
+  "extension_tests": {
+    "passed": 33,
+    "exit_code": 0
+  },
+  "user_reported_prior_colab": {
+    "preflight": "PASS",
+    "internal_review": "INTERNAL_REVIEW_PASS",
+    "official_file_head_status": 403,
+    "official_file_content_type": "text/html",
+    "official_file_content_length": null,
+    "independently_rerun": false
+  },
+  "actual_manual_archive_intake": "NOT RUN",
+  "actual_dataset_inspection": "NOT RUN",
+  "real_data_accessed_by_agent": false,
+  "drive_accessed_by_agent": false,
+  "training_ready": false,
+  "institution_ethics": "UNDETERMINED",
+  "publisher_exact_archive_bytes": null,
+  "publisher_archive_sha256": null,
+  "integrity_claim": "source_code_hashes_only_no_actual_dataset_hash_recorded",
+  "ci": "final_exact_head_recorded_in_PR60_delivery_after_publication"
+}

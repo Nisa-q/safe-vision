@@ -1,5 +1,17 @@
 # Changelog
 
+## CigDet manual archive intake — 2026-12-27
+
+- Same PR60: recorded actual user-only official browser/private Drive transport
+  authority, retaining scoped rights/history and all other candidate records.
+- Fixed incoming filename, bounded immutable Colab copy, actual size/local SHA256,
+  ZIP recognition and existing bounded CRC/extraction; source/transfer receipt.
+- Safe STOP categories, conditional ipywidgets8.1.9 installation/restart instructions,
+  repinned CPU notebook, own-fixture regressions and Turkish guide.
+- No real archive received/inspected by agent; institutionUNDETERMINED,
+  training_ready=false and full WP02/03 PARTIAL remain.
+
+
 ## CigDet manager review and inspection activation
 
 - Recorded real narrow owner/manager risk-review evidence for CigDet v1; general

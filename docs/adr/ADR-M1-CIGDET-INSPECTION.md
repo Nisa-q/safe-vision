@@ -43,3 +43,20 @@ CigDet review_basis. The earlier NOT APPLIED paragraph is a preparation snapshot
 Actual human evidence/conditions and mandatory-barrier/revocation controls remain;
 no general or institutional ethics clearance. Source mapping and DAG state safeguards
 are part of the same PR60, not a new package. [Activation](../reports/M1-CIGDET-ACTIVATION.md).
+
+## Owner-authorized manual archive intake
+
+Owner now permits their normal official browser download to temporary local storage
+and private Drive incoming for CigDet v1 only. This is an explicit transport exception
+to the earlier blanket local-copy statement, not agent payload authorization. Remote
+CPU processing, private output and current size/extraction limits stay unchanged.
+A small stdlib adapter reuses existing scoped preflight and extractor; no dependency
+or acquisition service. Exact incoming filename, regular-file/link checks before read,
+bounded immutable fresh copy, change detection, ZIP recognition, hash/size receipt;
+CRC is checked only in bounded extraction, never an unbounded pre-scan. No overwrite.
+
+ipywidgets8 is an inspection-only Colab host dependency: conditional pinned8.1.9 wheel
+install then explicit restart if missing/wrong major. Existing8.x is accepted; not a
+backend runtime dependency. Upstream [PyPI](https://pypi.org/project/ipywidgets/8.1.9/)
+metadata declares BSD3-Clause; no project dependency/lockfile change required.
+Source/contracts cannot certify real Colab frontend behavior; user run remains pending.
