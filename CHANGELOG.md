@@ -1,5 +1,14 @@
 # Changelog
 
+## M2-WP02 targeted review — 0.0.3 (unreleased)
+
+- Manager accepted technical subset e69a913/CI52015691955; whole WP02 PARTIAL.
+- Idempotent playing-event callback retry, bounded16-event state/visibility trace,
+  callback counters and frozen pre-cleanup failure metadata. No URL/pixel logging.
+- Four new regression tests; watchdog remains2000ms with no raw fallback. Original
+  93-frame timeout remains FAIL with UNKNOWN historical cause; new native evidence
+  is recorded separately. No permission/dependency/transport/model expansion.
+
 ## M2-WP02 controlled player research (unreleased)
 
 - Accepted WP01 PR58 merged after main reconciliation, ADR011 renumber and successful

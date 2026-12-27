@@ -1,6 +1,23 @@
 # CURRENT STATE — 2026-12-27
 
-## Güncel M2-WP02 teslimi
+## M2-WP02 targeted manager review
+
+Manager e69a913/CI52015691955 ve247 backend/57 extension PASS sonuçlarını bağımsız
+doğruladı: teknik geliştirme alt kapsamı ACCEPTED; genel WP02 PARTIAL.
+0.0.3 / implementation56b5859 yeni playing retry ve bounded tanılama ekler;
+watchdog2000ms değişmedi.61 extension/247 backend yerel PASS. Özgün93-kare olayının
+kök nedeni UNKNOWN; yeni mock ordering reproducer bu olaya nedensellik kanıtı değildir.
+[Hedefli rapor](reports/M2-WP02-TARGETED-REVIEW.md) yeni native120s/sayısal gate'leri
+ayrı kaydeder: ajan native VOD152.413s/2659 kare/17.4394FPS ve live-like144.847s/
+2806 kare/19.3653FPS PASS. Seek/generation, resize,100→110→100 zoom/DPR restore,
+Restart öncesi SOURCE_CHANGED/BLOCKED ve nötr output PASS. Yeni hidden negatif
+kontrolde pending callback/2421.9ms starvation → FRAME_TIMEOUT/BLOCKED; ham fallback
+yok, background continuity FAIL/unsupported. Bu eski93-kare nedenini kanıtlamaz.
+Yeni review bağımsız manager değerlendirmesi bekler. PR61 draft,
+M2/issue9 OPEN; WP03/transport/model yok. M1 kaynak/kabul/hak/Colab/veri gate'leri
+korunur. Önceki aşağıdaki snapshot manager kabulünden önceki tarihsel kayıttır.
+
+## M2-WP02 e69a913 teslim snapshot'ı
 
 M2-WP01 COMPLETE/ACCEPTED/MERGED: PR58 protected squash main
 `23edae0fd9a7e5ecfb6402aa84cd2a1653088867`;

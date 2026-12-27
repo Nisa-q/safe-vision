@@ -79,3 +79,9 @@ WP02 issue9 / [draft PR61](https://github.com/Nisa-q/safe-vision/pull/61) PARTIA
 
 Bu katkılar tam REQ/milestone kapanışı değildir. Bağımsız manager kabulü ve kalan
 native gate'ler açık; M2 OPEN, WP03 başlamadı. M1 durumları değiştirilmez.
+
+Targeted manager review: e69a913 teknik subset ACCEPTED, genel WP02 PARTIAL.
+0.0.3 [hedefli rapor](reports/M2-WP02-TARGETED-REVIEW.md) REQ-07/08/11 için
+foreground VOD152.4s/live-like144.8s, seek/resize/DPR; REQ-09 için source-change ve
+hidden failure'da nötr pause/mute; REQ-16/17 için aynı modül/izin ve bounded tanılama
+kanıtı ekler. Gerçek platform/audio/clock eşlemesi ve genel safety gate'leri kapanmaz.

@@ -1,5 +1,17 @@
 # Known limitations
 
+0.0.3 targeted review özgün93-kare FRAME_TIMEOUT nedenini geriye dönük kanıtlamaz;
+eski JSON'da visibility/callback/event sırası yoktur. Playing-gated ordering mock
+reproducer bağımsız bir lifecycle bulgusudur.16-event trace/sayaçlar yeni koşular
+içindir; hardware-controlled baseline, audio/A-V, hostile concealment ve gerçek
+platform gate'leri açık kalır. [Hedefli rapor](reports/M2-WP02-TARGETED-REVIEW.md).
+Manager teknik e69a913 subset ACCEPTED, genel WP02 PARTIAL; eski pending kayıtları
+bu kabulden önceki snapshot'tır. M2 açık; WP03/model/transport yok.
+Yeni native foreground152.4s VOD/144.8s live-like ve sayısal lifecycle kontrolleri
+PASS; hidden negatif kontrolde callback pending kalıp2421.9ms sonra BLOCKED olur.
+Background playback desteği yoktur; 2000ms watchdog değişmedi. Live metadata.mediaTime
+ve HTML currentTime farkı gözlendi; clock eşlemesi/A-V sync doğrulanmadı.
+
 ## M2-WP02 güncel sınır — 2026-12-27
 
 Yalnız kendi sessiz loopback VOD/live-like fixture'ında loaded-MV3 araştırması.

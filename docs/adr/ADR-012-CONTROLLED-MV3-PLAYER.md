@@ -1,5 +1,22 @@
 # ADR-012 — Kontrollü MV3 HTML5 görüntü çıkışı
 
+## Targeted amendment — 0.0.3
+
+Manager e69a913 teknik subset'i ACCEPTED değerlendirdi, genel WP02 PARTIAL.
+Yeni hedefli yetkiyle capture `playing` olayında idempotent schedule retry yapar;
+play sırasında ended/seeking gate'iyle reddedilen deneme daha sonra yeniden denenir.
+Bu ordering gap mock ile red/green gösterildi; eski native93-kare timeout'un nedeni
+olarak kabul edilmez. Watchdog2000ms/250ms kontrolü ve reset semantiği değişmedi.
+Capture sayaçları ve16-event bounded visibility/focus/media trace; hata öncesi
+frozen state ile cleanup sonrası pause/mute/neutral state ayrılır. URL/piksel yok.
+Snapshot10000 karakter altı unit kontrol edilir. Transport/API izin/dependency yok.
+[Review](../reports/M2-WP02-TARGETED-REVIEW.md) yeni native120s ve sayısal sonuçların
+kaynağıdır. Audio/A-V ve izinli gerçek platform gate'leri açık kalır.
+Native foreground VOD152.4s/live-like144.8s ve sayısal lifecycle PASS; deliberate
+tab-hide sonrası pending rVFC callback starvation/FRAME_TIMEOUT ve nötr failure
+görüldü. Bu desteklenen modu foreground own-fixture ile sınırlar; background
+istisnası eklenmez ve eski93-kare nedeni kesinleştirilmez.
+
 Date: 2026-12-27. Status: implemented research decision; independent manager
 acceptance pending. Issue9, M2-WP02, REQ-07/08/09/11/16/17.
 

@@ -1,5 +1,16 @@
 # 08 — Master roadmap
 
+## M2-WP02 targeted review — 2026-12-27
+
+Manager teknik alt kapsam e69a913/CI52015691955 ACCEPTED; genel WP02 PARTIAL.
+0.0.3 tanılama/playing retry ve hedefli regresyonlar; watchdog gevşetilmedi.
+Yeni120s native ve sayısal gate'ler [review'da](reports/M2-WP02-TARGETED-REVIEW.md)
+ayrılır: VOD152.4s/live-like144.8s ve seek/resize/DPR/source-change nötr hata çıkışı
+PASS; hidden callback starvation kontrollü BLOCKED verir, tarihsel neden UNKNOWN.
+Gerçek izinli platform fizibilitesi M2 kalan planında OPEN; fixture online
+platform desteği değildir. WP03/transport/model başlamadı, PR61 merge edilmez.
+M1'in kabul edilmiş/açık gate'leri korunur; aşağıdaki kayıtlar önceki snapshot'lardır.
+
 ## Güncel WP02 — 2026-12-27
 
 PR58 accepted WP01 main23edae0'a protected squash MERGED; PR CI51970435198 ve

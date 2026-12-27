@@ -1,5 +1,13 @@
 # 03 — Modül sözleşmeleri ve protokol
 
+WP02 targeted0.0.3 additive DOM snapshot: buildTag, outputState ve RUNNING'de
+diagnostics, BLOCKED'de failureState (cleanup öncesi frozen). Son16 sabit event,
+sayısal media/currentTime, visibility/focus, actualFrameAge/watchdogAge ayrımı ve
+capture instance-lifetime counters içerir. Root pause/mute/neutral cleanup sonrasıdır;
+frozen active/pending değeri halen çalışan capture anlamına gelmez. Session frames
+Restart'ta sıfırlanır, callback sayaçları aynı instance ömrünü korur. Transport/wire
+protokolü değildir. [Hedefli rapor](reports/M2-WP02-TARGETED-REVIEW.md).
+
 WP02 yalnız yerel DOM araştırma sözleşmesi ekler: popup'ın top-frame ISOLATED script
 injection'ı exact loopback allowlist ile sınırlıdır. Runtime kontrolü yalnız kendi
 extension popup sender'ından SV_DEMO_STATUS/SV_DEMO_STOP kabul eder; tab sender ve

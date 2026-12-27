@@ -1,5 +1,36 @@
 # M2-WP02 — Chrome kontrollü test rehberi
 
+## Targeted review —0.0.3
+
+Manager e69a913 teknik subset ACCEPTED, genel WP02 PARTIAL. Yeni tanılama için
+0.0.3 reload ve popup Start gereklidir; agent mümkün olan sayfa adımlarını yürütür.
+Yalnız popup/izin-yenileme otomasyonca yapılamazsa kullanıcıya bırakılır.
+
+1. Aynı backend/dist extension0.0.3 yüklemesini yenileyin. Fixture hazırlandıktan
+   sonra popup Start, popup dışına click; Escape tool'u durdurabilir. JSON'da
+   buildTag `wp02-targeted-review-v1` olmalı. Başka worktree extension'ını değiştirmeyin.
+2. VOD Restart → Chrome foreground120s → Pause. `intervalMs >=120000`, görünürlük/
+   focus değişimleri, seeked/playing sayıları, callback pending ve maxFrameGap
+   birlikte kaydedilir. Kısa snapshot veya mock timer120s sonucu sayılmaz.
+3. Pause halinde Seek0.5s → JSON: diagnostics.sourceTimeSeconds ve callback.generation
+   karşılaştırılır; outputState neutral olmalı. Resume ile yeni generation kareleri
+   gelmeli. Resize sonrası Resume/Pause ile CSS boyutu değişirken native320×180 sabit
+   kalmalı. Zoom'u bir kademe değiştirip aynı kademe geri alın; DPR önce/sonra/restore
+   JSON'u alın. Yeni zoom değeri test sonunda kalıcı bırakılmaz.
+4. Aktif VOD → Create live-like → **Restart öncesi** BLOCKED JSON/screenshot
+   gözlemi: pause/mute, blackened/cover, outputState neutral; otomatik raw fallback
+   olmamalı. Sonra Restart →120s foreground live-like → Pause ve aynı kontroller.
+5. FRAME_TIMEOUT olursa failureState pre-cleanup durumdur; root paused/muted ve
+   outputState cleanup sonrasıdır. pending=true starvation ile pending=false chain
+   durumunu ayırmaya yardımcı olur; tek başına tarihsel93-kare nedenini kanıtlamaz.
+   diagnostics.actualFrameAgeMs ve watchdogAgeMs ayrı clock'lardır; event reset'i
+   yeni kare teslimi değildir.16-event trace bounded, sayısal counters instance
+   ömrü/session ayrımı hedefli raporda açıklanır. URL/piksel paylaşılmaz.
+
+Native yapılamayan adımlar NOT RUN/BLOCKED bırakılır. Eski geçerli494/195 karelik
+kanıt yeniden koşulmak zorunda değildir; aşağıdaki ilk teslim prosedürü tarihseldir.
+Ses fixture'ı sessizdir; audio routing/A-V drift veya gerçek platform testi değildir.
+
 Bu araştırma demo'su AI filtreleme veya çocuklar için güvenli oynatma sağlamaz.
 Nihai hedef normal çevrimiçi videoda eklentidir; bu sayfa yalnız kendi sentetik
 geometrik videosuyla mekanizmayı test eder. Dosya yüklemeyin, üçüncü taraf medya

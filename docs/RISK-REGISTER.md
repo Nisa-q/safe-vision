@@ -1,5 +1,12 @@
 # Risk register
 
+Targeted WP02: timeout cause attribution remains OPEN; original93-frame trace has
+no visibility/callback history. New16-event bounded diagnostics and playing retry
+mitigate an independently reproduced ordering gap, not prove historical cause.
+Two-second watchdog unchanged. Developer owns120s/native event evidence, manager
+owns supported-mode acceptance; audio/A-V and lawful real-platform gates OPEN.
+[Targeted review](reports/M2-WP02-TARGETED-REVIEW.md).
+
 ## M2-WP02 controlled player residual risks
 
 Owned-loopback concealment is not a security boundary against hostile page DOM/CSS,

@@ -1,5 +1,16 @@
 # 09 — Test stratejisi ve kalite kapıları
 
+Targeted WP02 review: teknik baseline57 extension/247 backend manager ACCEPTED.
+0.0.3 yeni4 mock regression ile61 extension PASS: playing rearm/no duplicate,
+40 loop/seek ve stale callbacks, hidden durumda aktif watchdog, bounded frozen
+trace/neutral output. Reproducer playing listener olmadan exit1, düzeltmeyle suite
+exit0. Eski93-kare native timeout'un kök nedeni bu mock'tan çıkarılmaz.
+Yeni120s native ve sayısal kanıtlar [hedefli raporda](reports/M2-WP02-TARGETED-REVIEW.md).
+Gerçek ajan native VOD152.4s ve live-like144.8s, sayısal seek/resize/DPR restore ve
+source-change nötr failure PASS. Hidden negatif kontrolde pending callback ile
+FRAME_TIMEOUT/BLOCKED; background continuity FAIL/unsupported. Unit/mock sonuçları
+bu native kanıtın yerine geçmez; eski93-kare olayının nedeni hâlâ UNKNOWN.
+
 M2-WP02:57 extension unit testi (önceki33 dahil) ve247 backend regresyonu yerelde
 PASS. Yeni mock testler loopback izin sınırı, sender/message reddi, injection
 cleanup, geometry/DPR, deterministik transform, concealment kaybı, mute, seek,
