@@ -4,14 +4,14 @@
   "scope": "manual_cigdet_intake_preparation",
   "source_commit": "72979961e01507ebfa87ba18cdf86805e698c2cb",
   "source_files_sha256": {
-    "cigdet_pilot.py": "6db27e2e7a54c2b8fa6cc0a6575bd62921d8fb10ae741018096e869473836d67",
-    "cigdet_manual.py": "5eb58e4c46f80a3c3020da4f53088989bf5d0a8426abed18e368e602287875f0",
-    "cigdet_audit.py": "383f3639a3e04ae6c51eb6be8891812ddf8f8759db35f87ad79b3040a3622945",
-    "cigdet_review.py": "c0e940d98546a7e0043fc22a0f013ac451a9227b3709c68fed6de133cc64c846",
-    "cigdet_session.py": "02817a8a377bb2893b84742fc2db0e967d0265946f95adeb89afb1dfff2cb639",
+    "cigdet_pilot.py": "9d69f57c03ad3eda00401e52d930674bccaa2aa129149fda0ba9987006f5854b",
+    "cigdet_manual.py": "eb2d1c4e4393bbed5503f4bbbf8f5745d9f4af53d6f3422ce172ad2c6f493582",
+    "cigdet_audit.py": "27934ebb27984b25ebfbf61ad12f581ebd5c65d342cca106943945508c2ec90a",
+    "cigdet_review.py": "15df96d0b94322ddd08cb3955becb2ecf2e10698d0240ff9cd57a0a835599f49",
+    "cigdet_session.py": "5f29241d1eba8a3f4f9f334a6a3ddb247755a3a572e24bbdc3f7442a1b3df2fa",
     "ingestion.py": "9b02fb8637fe7e448abb8c934a42c3f159f897981165d4f2d4c651648543dc9d",
     "check_dataset_registry.py": "ae9ee32ca5281606754342818c8f203249458d871294283b3846c86389ffb0cf",
-    "dataset_rights.py": "af8e57a6c374eacd70796215785b1e7e52b2f07aa300248cd1bae75855003fa9",
+    "dataset_rights.py": "49da003029f24c46fe1279d9499da3ee69874f3f5cf636406269a05266385c2f",
     "registry_validation.py": "ddc15105cfcbd1c7dad4ef96f19bf1e0c417f571a06308cc8caed0b0d5addec4",
     "canonical_data.py": "8074546f4d8435d9d3708e5b3b18de413e2acd2656f531e04c7fae00e8b863d1"
   },
@@ -42,5 +42,6 @@
   "publisher_exact_archive_bytes": null,
   "publisher_archive_sha256": null,
   "integrity_claim": "source_code_hashes_only_no_actual_dataset_hash_recorded",
-  "ci": "final_exact_head_recorded_in_PR60_delivery_after_publication"
+  "ci": "final_exact_head_recorded_in_PR60_delivery_after_publication",
+  "source_hash_basis": "exact_pinned_git_blob_bytes_LF_not_Windows_working_tree_CRLF"
 }

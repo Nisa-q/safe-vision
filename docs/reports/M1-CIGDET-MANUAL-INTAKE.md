@@ -50,7 +50,9 @@
 - **Data/model/benchmark versions and artifact paths:** CigDet v1 source metadata only;
   official displayed33.1MB rounded, exact publisher bytes/hash unknown. No actual archive
   hash or counts invented. [Safe readiness metadata](evidence/M1-CIGDET-MANUAL-INTAKE-READINESS.json)
-  contains source-code hashes and local own-fixture outcomes, not a real dataset report.
+  contains exact pinned Git-blob source hashes and local own-fixture outcomes, not a real dataset report.
+  Windows CRLF working-copy hashes differ from Git LF bytes; a regression verifies the
+  evidence against the pinned blobs actually fetched by Colab.
   Private incoming → content-addressed raw/extraction/receipt paths documented in
   [Turkish guide](../datasets/CIGDET-COLAB-INSPECTION.md). No model/benchmark.
 - **Documentation updates:** CURRENT-STATE,roadmap,M01,test strategy,risk register,

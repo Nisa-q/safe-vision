@@ -1,6 +1,7 @@
 """Source-only notebook contracts; never runs Colab, OAuth or a dataset request."""
 
 import ast
+import hashlib
 import json
 import re
 import subprocess
@@ -48,6 +49,14 @@ def test_pinned_notebook_source_blobs_exist_and_match_current_tools() -> None:
     ):
         pinned = subprocess.check_output(["git", "show", match[1] + ":scripts/" + name], cwd=ROOT)
         assert pinned == (ROOT / "scripts" / name).read_text(encoding="utf-8").encode()
+
+    evidence = json.loads(
+        (ROOT / "docs/reports/evidence/M1-CIGDET-MANUAL-INTAKE-READINESS.json").read_bytes()
+    )
+    assert evidence["source_commit"] == match[1]
+    for name, expected in evidence["source_files_sha256"].items():
+        blob = subprocess.check_output(["git", "show", match[1] + ":scripts/" + name], cwd=ROOT)
+        assert hashlib.sha256(blob).hexdigest() == expected
 
 
 def test_notebook_failed_gate_skips_later_calls_and_can_be_rerun() -> None:
