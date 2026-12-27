@@ -19,6 +19,7 @@ vi.mock('../src/capture', () => ({
   VideoCapture: class {
     stop = captured.stop;
     start = captured.start;
+    diagnostics = () => ({ active: true, pendingCallback: true });
     constructor(
       video: HTMLVideoElement,
       frame: (f: CapturedFrame) => void,
@@ -261,5 +262,50 @@ describe('controlled player lifecycle (mock APIs, not loaded-MV3 evidence)', () 
       reason: 'AUDIO_UNMUTED',
     });
     expect(video.muted).toBe(true);
+  });
+  it('freezes pre-cleanup timeout state with neutral output and a bounded safe trace', async () => {
+    player.start();
+    deliver();
+    for (let i = 0; i < 50; i++) video.dispatchEvent(new Event('waiting'));
+    await vi.advanceTimersByTimeAsync(2250);
+    const snapshot = player.snapshot();
+    expect(snapshot).toMatchObject({
+      phase: 'BLOCKED',
+      reason: 'FRAME_TIMEOUT',
+      outputState: 'neutral',
+      muted: true,
+      sourceBlackened: true,
+      coverConnected: true,
+      failureState: {
+        watchdogLimitMs: 2000,
+        paused: false,
+        callback: { pendingCallback: true },
+        eventCounts: { waiting: 50 },
+      },
+    });
+    expect(snapshot.failureState!.events).toHaveLength(16);
+    expect(JSON.stringify(snapshot, null, 2).length).toBeLessThan(10000);
+    expect(snapshot.failureState!.watchdogAgeMs).toBeGreaterThan(2000);
+    expect(JSON.stringify(snapshot)).not.toMatch(/blob:|https?:|pixels/);
+  });
+  it('keeps watchdog active while hidden and neutralizes immediately on seek', async () => {
+    player.start();
+    deliver();
+    expect(player.snapshot().outputState).toBe('transformed');
+    video.dispatchEvent(new Event('seeking'));
+    expect(player.snapshot().outputState).toBe('neutral');
+    Object.defineProperty(document, 'visibilityState', {
+      configurable: true,
+      value: 'hidden',
+    });
+    document.dispatchEvent(new Event('visibilitychange'));
+    await vi.advanceTimersByTimeAsync(2250);
+    expect(player.snapshot()).toMatchObject({
+      phase: 'BLOCKED',
+      reason: 'FRAME_TIMEOUT',
+      failureState: { visibility: 'hidden' },
+    });
+    delete (document as unknown as { visibilityState?: string })
+      .visibilityState;
   });
 });

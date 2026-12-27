@@ -42,6 +42,10 @@ export class VideoCapture {
   private readonly useVideoCallback: boolean;
   private readonly listeners: [string, EventListener][] = [];
   private observer: MutationObserver | undefined;
+  private scheduled = 0;
+  private received = 0;
+  private stale = 0;
+  private delivered = 0;
 
   constructor(
     private readonly video: HTMLVideoElement,
@@ -70,6 +74,8 @@ export class VideoCapture {
       this.listeners.push([name, callback]);
     };
     listen('play', () => this.schedule());
+    // play can precede readiness/seek completion; playing is an idempotent retry.
+    listen('playing', () => this.schedule());
     listen('pause', () => this.cancel());
     listen('ended', () => this.cancel());
     listen('seeking', () => {
@@ -112,6 +118,22 @@ export class VideoCapture {
     this.canvas.width = this.canvas.height = 0;
   }
 
+  diagnostics() {
+    return {
+      active: this.active,
+      pendingCallback: this.pending !== undefined,
+      method: this.useVideoCallback
+        ? 'requestVideoFrameCallback'
+        : 'requestAnimationFrame',
+      generation: this.generation,
+      callbackEpoch: this.callbackEpoch,
+      scheduled: this.scheduled,
+      received: this.received,
+      stale: this.stale,
+      delivered: this.delivered,
+    };
+  }
+
   private fail(error: CaptureError): void {
     this.stop();
     this.onError(error); // Never include source URLs or browser exception text.
@@ -137,25 +159,32 @@ export class VideoCapture {
       return;
     const generation = this.generation;
     const epoch = this.callbackEpoch;
+    this.scheduled++;
     if (this.useVideoCallback) {
       this.pending = this.video.requestVideoFrameCallback((_, metadata) => {
+        this.received++;
         if (
           !this.active ||
           generation !== this.generation ||
           epoch !== this.callbackEpoch
-        )
+        ) {
+          this.stale++;
           return;
+        }
         this.pending = undefined;
         this.capture(metadata.mediaTime, 'mediaTime');
       });
     } else {
       this.pending = requestAnimationFrame(() => {
+        this.received++;
         if (
           !this.active ||
           generation !== this.generation ||
           epoch !== this.callbackEpoch
-        )
+        ) {
+          this.stale++;
           return;
+        }
         this.pending = undefined;
         this.capture(this.video.currentTime, 'currentTime');
       });
@@ -203,6 +232,7 @@ export class VideoCapture {
       );
     }
     this.lastTime = time;
+    this.delivered++;
     try {
       this.onFrame({
         generation: this.generation,

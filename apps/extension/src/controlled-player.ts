@@ -88,6 +88,22 @@ export class ControlledPlayer {
   private originalControls = false;
   private originalPip = false;
   private originalRemote = false;
+  private startedAt = 0;
+  private lastActualFrameAt: number | undefined;
+  private maxFrameGapMs = 0;
+  private readonly eventCounts: Record<string, number> = {};
+  private events: {
+    event: string;
+    elapsedMs: number;
+    paused: boolean;
+    seeking: boolean;
+    ended: boolean;
+    readyState: number;
+    visibility: string;
+    focused: boolean;
+  }[] = [];
+  private failureState: ReturnType<ControlledPlayer['diagnostics']> | undefined;
+  private outputState: 'neutral' | 'transformed' | 'released' = 'released';
 
   constructor(
     private readonly video: HTMLVideoElement,
@@ -117,6 +133,13 @@ export class ControlledPlayer {
     this.originalRemote = this.video.disableRemotePlayback;
     this.phase = 'RUNNING';
     this.reason = 'RESEARCH_ONLY';
+    this.startedAt = performance.now();
+    this.lastActualFrameAt = undefined;
+    this.maxFrameGapMs = 0;
+    this.events = [];
+    for (const key of Object.keys(this.eventCounts))
+      delete this.eventCounts[key];
+    this.failureState = undefined;
     this.frames = 0;
     this.firstMs = this.lastMs = 0;
     this.costs = [];
@@ -143,6 +166,23 @@ export class ControlledPlayer {
       target.addEventListener(name, handler);
       this.listeners.push([target, name, handler]);
     };
+    for (const event of [
+      'play',
+      'playing',
+      'pause',
+      'seeking',
+      'seeked',
+      'ended',
+      'waiting',
+      'stalled',
+      'loadeddata',
+      'emptied',
+    ])
+      listen(this.video, event, () => this.record(event));
+    listen(document, 'visibilitychange', () => this.record('visibilitychange'));
+    listen(window, 'focus', () => this.record('focus'));
+    listen(window, 'blur', () => this.record('blur'));
+    this.record('start');
     listen(this.video, 'seeking', () => this.neutral());
     for (const event of ['playing', 'seeked'])
       listen(this.video, event, () => {
@@ -225,6 +265,14 @@ export class ControlledPlayer {
     }
     transformFixture(frame.pixels);
     this.context!.putImageData(frame.pixels, 0, 0);
+    this.outputState = 'transformed';
+    const now = performance.now();
+    if (this.lastActualFrameAt !== undefined)
+      this.maxFrameGapMs = Math.max(
+        this.maxFrameGapMs,
+        now - this.lastActualFrameAt,
+      );
+    this.lastActualFrameAt = now;
     this.frames++;
     if (this.frames === 1) this.firstMs = frame.captureTimeMs;
     this.lastMs = frame.captureTimeMs;
@@ -237,6 +285,7 @@ export class ControlledPlayer {
   }
 
   private neutral(): void {
+    this.outputState = 'neutral';
     this.canvas.width = 320;
     this.canvas.height = 180;
     if (!this.context) return;
@@ -248,6 +297,8 @@ export class ControlledPlayer {
 
   block(reason: string): void {
     if (this.phase !== 'RUNNING') return;
+    this.record('block');
+    this.failureState = this.diagnostics();
     this.phase = 'BLOCKED';
     this.reason = reason;
     this.capture.stop();
@@ -277,6 +328,7 @@ export class ControlledPlayer {
     this.video.disablePictureInPicture = this.originalPip;
     this.video.disableRemotePlayback = this.originalRemote;
     this.canvas.width = this.canvas.height = 0;
+    this.outputState = 'released';
     this.phase = 'STOPPED';
     this.reason = 'EXPLICIT_EXIT_UNPROTECTED';
     this.publish();
@@ -305,10 +357,56 @@ export class ControlledPlayer {
     this.listeners.length = 0;
   }
 
+  private record(event: string): void {
+    this.eventCounts[event] = (this.eventCounts[event] ?? 0) + 1;
+    this.events.push({
+      event,
+      elapsedMs: performance.now() - this.startedAt,
+      paused: this.video.paused,
+      seeking: this.video.seeking,
+      ended: this.video.ended,
+      readyState: this.video.readyState,
+      visibility: document.visibilityState,
+      focused: document.hasFocus(),
+    });
+    if (this.events.length > 16) this.events.shift();
+  }
+
+  private diagnostics() {
+    const now = performance.now();
+    return {
+      elapsedMs: now - this.startedAt,
+      visibility: document.visibilityState,
+      focused: document.hasFocus(),
+      paused: this.video.paused,
+      seeking: this.video.seeking,
+      ended: this.video.ended,
+      readyState: this.video.readyState,
+      networkState: this.video.networkState,
+      sourceTimeSeconds: this.video.currentTime,
+      durationSeconds: Number.isFinite(this.video.duration)
+        ? this.video.duration
+        : null,
+      loop: this.video.loop,
+      playbackRate: this.video.playbackRate,
+      actualFrameAgeMs:
+        this.lastActualFrameAt === undefined
+          ? null
+          : now - this.lastActualFrameAt,
+      watchdogAgeMs: now - this.lastFrameAt,
+      watchdogLimitMs: 2000,
+      maxFrameGapMs: this.maxFrameGapMs,
+      callback: this.capture.diagnostics(),
+      eventCounts: { ...this.eventCounts },
+      events: this.events.map((e) => ({ ...e })),
+    };
+  }
+
   snapshot() {
     const sorted = [...this.costs].sort((a, b) => a - b);
     return {
       version: 1,
+      buildTag: 'wp02-targeted-review-v1',
       phase: this.phase,
       reason: this.reason,
       protectionAvailable: false,
@@ -342,6 +440,9 @@ export class ControlledPlayer {
       coverConnected: this.cover.isConnected,
       fullscreen: document.fullscreenElement === this.shell,
       processedOutputRecaptured: false,
+      outputState: this.outputState,
+      diagnostics: this.failureState ? undefined : this.diagnostics(),
+      failureState: this.failureState,
     };
   }
 
