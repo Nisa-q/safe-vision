@@ -15,6 +15,10 @@ backpressure, auth/Host/Origin ve nötr hata çıkışı; [rapor](reports/M2-WP0
 [ADR013](adr/ADR-013-LOCAL-BINARY-FRAME-TRANSPORT.md),
 [Türkçe Chrome rehberi](testing/M2-WP03-MANUAL.md).
 WP03 PARTIAL; manager kabulü/gerçek platform/audio-A/V ve M2 exit gate'leri OPEN.
+[Draft PR62](https://github.com/Nisa-q/safe-vision/pull/62); native Chrome motor
+entegrasyonu görünür pencere/reload/Start erişimi beklediği için NOT RUN/BLOCKED.
+265 backend/71 extension yerel PASS; gerçek süreç benchmark14 koşu ve kaynak
+SHA256 kanıtları raporda. Bunlar native veya platform kanıtı değildir.
 WP02 teknik kapsam ACCEPTED/MERGED, genel WP02 PARTIAL; tarihsel93-kare neden
 UNKNOWN, hidden unsupported/BLOCKED, watchdog2000ms aynı. Sonraki paket/model,
 v0.1 release veya M2 kapanışı yok. Aşağıdaki pending/no-WP03 ifadeleri tarihsel
