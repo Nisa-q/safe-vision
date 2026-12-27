@@ -10,6 +10,7 @@ export function renderStatus(root: ParentNode): void {
 if (typeof document !== 'undefined') renderStatus(document);
 import { allowedFixture } from './controlled-player';
 import type { ChromeApi } from './chrome-api';
+import { validEngineConfig } from './frame-transport';
 
 export function setupCaptureActions(root: ParentNode, api: ChromeApi): void {
   const result = root.querySelector<HTMLElement>('#capture-result');
@@ -59,6 +60,48 @@ export function setupCaptureActions(root: ParentNode, api: ChromeApi): void {
       );
     }
   });
+  for (const [button, method] of [
+    ['engine-http', 'http'],
+    ['engine-websocket', 'websocket'],
+  ] as const) {
+    root.querySelector('#' + button)?.addEventListener('click', async () => {
+      report('Starting local engine research. Protection unavailable.');
+      try {
+        const id = await active();
+        if (!api.runtime.getURL) throw new Error('ENGINE_SETUP_UNAVAILABLE');
+        const response = await fetch(
+          api.runtime.getURL('engine-bootstrap.json'),
+          { cache: 'no-store' },
+        );
+        if (!response.ok) throw new Error('ENGINE_SETUP_UNAVAILABLE');
+        const text = await response.text();
+        if (text.length > 4096) throw new Error('ENGINE_SETUP_UNAVAILABLE');
+        const config: unknown = { ...JSON.parse(text), method };
+        if (!validEngineConfig(config))
+          throw new Error('ENGINE_SETUP_UNAVAILABLE');
+        await api.scripting.executeScript({
+          target: { tabId: id, frameIds: [0] },
+          world: 'ISOLATED',
+          args: [config],
+          func: (config) => {
+            (
+              globalThis as typeof globalThis & { safeVisionEngine?: unknown }
+            ).safeVisionEngine = config;
+          },
+        });
+        await api.scripting.executeScript({
+          target: { tabId: id, frameIds: [0] },
+          files: ['controlled-entry.js'],
+          world: 'ISOLATED',
+        });
+        await status(id, 'SV_DEMO_STATUS');
+      } catch {
+        report(
+          'BLOCKED: local engine setup unavailable. Protection unavailable.',
+        );
+      }
+    });
+  }
   for (const [id, type] of [
     ['capture-status', 'SV_DEMO_STATUS'],
     ['capture-stop', 'SV_DEMO_STOP'],

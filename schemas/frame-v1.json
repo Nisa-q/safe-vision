@@ -1,0 +1,17 @@
+{
+  "header": {
+    "kind": 1,
+    "clock": 1,
+    "session": "11111111111111111111111111111111",
+    "generation": 7,
+    "frame": 9,
+    "width": 2,
+    "height": 2,
+    "media_ms": 123.5,
+    "source_ms": 120,
+    "capture_ms": 42,
+    "processing_ms": 0
+  },
+  "rgba_hex": "ff0000ff00ff00ff0000ffffffffffff",
+  "wire_hex": "535646310101010111111111111111111111111111111111000000070000000900020002405ee00000000000405e0000000000004045000000000000000000000000000000000010ff0000ff00ff00ff0000ffffffffffff"
+}

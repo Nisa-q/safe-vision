@@ -62,6 +62,7 @@ checkpoints/
 *.key
 credentials*.json
 token*.json
+engine-bootstrap.json
 .ipynb_checkpoints/
 *.ipynb
 !/ml/notebooks/00_environment_check.ipynb

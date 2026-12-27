@@ -40,4 +40,8 @@ const html = await readFile(
 );
 assert.ok(html.includes('AI filtering is not implemented.'));
 assert.ok(!html.includes('http://') && !html.includes('https://'));
+await assert.rejects(
+  access(new URL('./dist/engine-bootstrap.json', import.meta.url)),
+  'Private bootstrap must not be part of a public build',
+);
 console.log('MV3 manifest, versions, permissions and popup assets verified.');
