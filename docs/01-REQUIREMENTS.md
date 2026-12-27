@@ -1,5 +1,19 @@
 # 01 — Gereksinimler ve izlenebilirlik
 
+## Güncel M2-WP03 izlenebilirliği — 2026-12-27
+
+Issue10 /0.0.4 → [WP03 raporu](reports/M2-WP03.md),
+[ADR013](adr/ADR-013-LOCAL-BINARY-FRAME-TRANSPORT.md).
+REQ-16: Python/TS version1 ortak binary golden + session/gen/replay/stale tests.
+REQ-08/11: clock ayrımı, gerçek loopback HTTP/WS gecikme/FPS/CPU/RAM/drop
+karşılaştırması; sessiz fixture audio/A-V kanıtı değildir.
+REQ-09/17: auth/Host/exact Origin/TTL/boyut/worker/queue sınırları, error→neutral
+pause/mute, özel runtime bootstrap; dış medya aktarımı/persistence yok.
+REQ-07: ürün hedefi browser extension, file upload değil; kontrollü fixture
+tamamlanmış genel çevrimiçi platform gereksinimi sayılmaz. Gerçek platform/audio/
+child-safe kapıları OPEN. WP02 targeted technical ACCEPTED/MERGED (PR61/main9ff725a),
+genel WP02 PARTIAL. Aşağıdaki eski draft/no-transport metinleri tarihsel snapshot.
+
 Durum: önerilen tasarım baseline'ı. Kaynak `T` = TÜBİTAK yöntem metni bölüm numarası, `U` = kullanıcının sonraki kararı, `E` = mühendislik önerisi. P0/P1 araştırma hedefleri; P2/P3 opsiyoneldir. Kabul kanıtı yoksa gereksinim tamamlanmadı.
 
 | ID | Gereksinim / kaynak | Öncelik | Doğrulama / milestone |

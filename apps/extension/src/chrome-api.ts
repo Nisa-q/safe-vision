@@ -1,7 +1,9 @@
+import type { EngineConfig } from './frame-transport';
 /** Deliberately only the MV3 methods used here; no new runtime/type dependency. */
 export interface ChromeApi {
   runtime: {
     id?: string;
+    getURL?(path: string): string;
     onMessage: {
       addListener(listener: MessageListener): void;
       removeListener(listener: MessageListener): void;
@@ -19,11 +21,20 @@ export interface ChromeApi {
     ): Promise<unknown>;
   };
   scripting: {
-    executeScript(options: {
-      target: { tabId: number; frameIds: [0] };
-      files: ['controlled-entry.js'];
-      world: 'ISOLATED';
-    }): Promise<unknown>;
+    executeScript(
+      options:
+        | {
+            target: { tabId: number; frameIds: [0] };
+            files: ['controlled-entry.js'];
+            world: 'ISOLATED';
+          }
+        | {
+            target: { tabId: number; frameIds: [0] };
+            world: 'ISOLATED';
+            func: (config: EngineConfig | null) => void;
+            args: [EngineConfig | null];
+          },
+    ): Promise<unknown>;
   };
 }
 export type MessageListener = (

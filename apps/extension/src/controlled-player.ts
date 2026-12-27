@@ -1,4 +1,5 @@
 import { VideoCapture, type CapturedFrame } from './capture';
+import { FrameTransport, type EngineConfig } from './frame-transport';
 
 export function allowedFixture(url: string): boolean {
   try {
@@ -104,15 +105,18 @@ export class ControlledPlayer {
   }[] = [];
   private failureState: ReturnType<ControlledPlayer['diagnostics']> | undefined;
   private outputState: 'neutral' | 'transformed' | 'released' = 'released';
+  private transport: FrameTransport | undefined;
+  private transportGeneration = 0;
 
   constructor(
     private readonly video: HTMLVideoElement,
     private readonly shell: HTMLElement,
     private readonly output: HTMLTextAreaElement,
+    private readonly engine?: EngineConfig,
   ) {
     this.capture = new VideoCapture(
       video,
-      (frame) => this.render(frame),
+      (frame) => this.consume(frame),
       (error) => this.block(error),
     );
   }
@@ -184,6 +188,8 @@ export class ControlledPlayer {
     listen(window, 'blur', () => this.record('blur'));
     this.record('start');
     listen(this.video, 'seeking', () => this.neutral());
+    listen(this.video, 'seeking', () => this.transport?.invalidate());
+    listen(this.video, 'pause', () => this.transport?.invalidate());
     for (const event of ['playing', 'seeked'])
       listen(this.video, event, () => {
         this.lastFrameAt = performance.now();
@@ -223,6 +229,22 @@ export class ControlledPlayer {
       attributes: true,
       attributeFilter: ['style', 'controls', 'src'],
     });
+    this.transportGeneration = 0;
+    this.transport = this.engine
+      ? new FrameTransport(
+          this.engine,
+          (frame) => {
+            if (
+              this.phase === 'RUNNING' &&
+              !this.video.paused &&
+              !this.video.seeking &&
+              frame.generation === this.capture.diagnostics().generation
+            )
+              this.render(frame, true);
+          },
+          () => this.block('ENGINE_UNAVAILABLE'),
+        )
+      : undefined;
     this.capture.start();
     this.publish();
   }
@@ -246,7 +268,22 @@ export class ControlledPlayer {
     return true;
   }
 
-  private render(frame: CapturedFrame): void {
+  private consume(frame: CapturedFrame): void {
+    if (!this.transport) return this.render(frame);
+    if (this.phase !== 'RUNNING' || !this.guard()) return;
+    if (this.transportGeneration !== frame.generation) {
+      this.transport.invalidate();
+      this.neutral();
+      this.transportGeneration = frame.generation;
+    }
+    this.transport.offer(
+      frame,
+      this.video.currentTime * 1000,
+      this.video.srcObject ? 2 : 1,
+    );
+  }
+
+  private render(frame: CapturedFrame, processed = false): void {
     if (this.phase !== 'RUNNING' || !this.guard()) return;
     this.video.muted = true;
     const rect = this.video.getBoundingClientRect();
@@ -263,7 +300,7 @@ export class ControlledPlayer {
       this.canvas.width = frame.width;
       this.canvas.height = frame.height;
     }
-    transformFixture(frame.pixels);
+    if (!processed) transformFixture(frame.pixels);
     this.context!.putImageData(frame.pixels, 0, 0);
     this.outputState = 'transformed';
     const now = performance.now();
@@ -299,6 +336,7 @@ export class ControlledPlayer {
     if (this.phase !== 'RUNNING') return;
     this.record('block');
     this.failureState = this.diagnostics();
+    this.transport?.close();
     this.phase = 'BLOCKED';
     this.reason = reason;
     this.capture.stop();
@@ -314,6 +352,7 @@ export class ControlledPlayer {
 
   stop(): void {
     if (this.phase === 'STOPPED') return;
+    this.transport?.close();
     this.capture.stop();
     this.releaseWatchers();
     this.video.pause();
@@ -406,13 +445,14 @@ export class ControlledPlayer {
     const sorted = [...this.costs].sort((a, b) => a - b);
     return {
       version: 1,
-      buildTag: 'wp02-targeted-review-v1',
+      buildTag: 'wp03-transport-v1',
       phase: this.phase,
       reason: this.reason,
       protectionAvailable: false,
       captureInput: 'HTMLVideoElement',
       output: 'HTMLCanvasElement',
-      transform: 'monochrome-invert-v1',
+      transform: this.engine ? 'opencv-gray-invert-v1' : 'monochrome-invert-v1',
+      transport: this.transport?.snapshot(),
       frames: this.frames,
       intervalMs: this.lastMs - this.firstMs,
       callbackFps:

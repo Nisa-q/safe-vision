@@ -1,5 +1,15 @@
 # 09 — Test stratejisi ve kalite kapıları
 
+WP03: ortak golden binary Python/TS contract; malformed/version/size/non-finite,
+Origin/Host/auth/session/expiry/replay/gen/reset, bounded worker/backpressure,
+geç eski generation/deadline/stop sonucu, backend failure ve WS disconnect
+regresyonları. Gerçek ayrı Python süreci HTTP+WS OpenCV pixel doğrulaması ve
+process cleanup içerir. Performance eşikleri shared CI'da iddia edilmez.
+Başlatıcı PID'si Windows'ta gerçek motor değildir; benchmark actual child seçer.
+İlk launcher-only CPU/RSS sonucu geçersiz sayıldı; nihai ölçüm ayrı artifact'tır.
+[Rapor](reports/M2-WP03.md), [manuel native guide](testing/M2-WP03-MANUAL.md).
+Unit/process ölçümü native loaded-extension veya audio/platform kanıtı değildir.
+
 Targeted WP02 review: teknik baseline57 extension/247 backend manager ACCEPTED.
 0.0.3 yeni4 mock regression ile61 extension PASS: playing rearm/no duplicate,
 40 loop/seek ve stale callbacks, hidden durumda aktif watchdog, bounded frozen

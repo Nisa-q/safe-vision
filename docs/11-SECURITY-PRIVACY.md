@@ -1,5 +1,16 @@
 # 11 — Güvenlik, gizlilik ve tehdit modeli
 
+WP03 explicit research mode yalnız127.0.0.1 motoruna RAM frame roundtrip ekler.
+Exact Host/fixture Origin, random kısa ömürlü header/subprotocol token, session/gen,
+message/worker/queue/deadline sınırları ve no-store; body/frame/URL/secret log yok.
+Private bootstrap public build/Git/statik fixture server'da yok; runtime local
+dosyadır. Windows chmod aynı kullanıcıya karşı secret vault/ACL garantisi değildir.
+Origin auth yerine geçmez; local malware/hostile fixture güven sınırı açık.
+İzinler activeTab/scripting; no wildcard CORS/LAN/DRM bypass. Normal servis
+health-only kalır. [ADR013](adr/ADR-013-LOCAL-BINARY-FRAME-TRANSPORT.md),
+[testler ve açık gate'ler](reports/M2-WP03.md). Aşağıdaki no-network ifadeleri
+WP02'nin tarihsel yerel transform sürümüdür. Dış ağ ve frame persistence eklenmedi.
+
 M2-WP02 /0.0.3 yalnız açık popup eylemiyle activeTab+scripting kullanır. Geniş host,
 otomatik content script, tabCapture/offscreen, captured-input storage/upload veya ağ
 çağrısı yok. Kendi VOD fixture'ı yalnız RAM'de MediaRecorder ile üretilir.

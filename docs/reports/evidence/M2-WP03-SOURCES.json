@@ -1,0 +1,12 @@
+{
+  "scope": "WP03 source provenance; no media or secrets",
+  "sha256": {
+    "src/safevision/frame_protocol.py": "344e7cb8a6b4aade774a9e26346bc4b33e356562d11823ec8da7947c71393a38",
+    "src/safevision/frame_transport.py": "4de10005e43afc73e5c7c9bc6d1e7bd0fe9758b288f38ebfa0c1d95bc147ae78",
+    "apps/extension/src/frame-protocol.ts": "ecb4f55b653971cbdad7974fb3ca317b9f93b0e6819a4d7387fd8c4cfdacd71a",
+    "apps/extension/src/frame-transport.ts": "bb0c1f8832dcfb85e2d678ad2dfd35ad9af87e4dd812a3bb4388c6097e79c27e",
+    "apps/extension/src/controlled-entry.ts": "cddc693cafa0221f18b63c66705f6736e87744498dd0f1a578600ba85a6b68e8",
+    "scripts/transport_benchmark.py": "6bd43445b4b80668cde4f81f37e2d80361f9e5c5fda13105325903c4bed80793",
+    "uv.lock": "d0e426d8ffa2f8d42c9b078c0d8418e2f87f2220da9149285edb3939e8fe6424"
+  }
+}

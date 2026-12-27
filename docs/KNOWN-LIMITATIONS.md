@@ -1,5 +1,19 @@
 # Known limitations
 
+## M2-WP03 research transport
+
+Only owned-loopback fixture Origin is accepted. HTTP/WS/OpenCV roundtrip is not
+YouTube/real live-platform/AI/child-safe proof. No broad extension host permission.
+Private900s bootstrap and300s sessions require explicit setup/restart, not product
+pairing. Native OpenCV timeout cannot terminate a running C operation; one worker
+slot stays occupied until completion, with no queued jobs or raw fallback.
+Wire cap640×360; higher resolution fails closed, no hidden downscale claim.
+Logical pending/inflight bounds do not imply a fixed total process RSS limit.
+Process benchmark excludes browser capture/display/audio. Historical93-frame
+timeout cause UNKNOWN; hidden capture unsupported, watchdog2000ms unchanged.
+Live timestamps have distinct origins; audio routing and A/V sync NOT RUN.
+[WP03 report](reports/M2-WP03.md), [ADR013](adr/ADR-013-LOCAL-BINARY-FRAME-TRANSPORT.md).
+
 0.0.3 targeted review özgün93-kare FRAME_TIMEOUT nedenini geriye dönük kanıtlamaz;
 eski JSON'da visibility/callback/event sırası yoktur. Playing-gated ordering mock
 reproducer bağımsız bir lifecycle bulgusudur.16-event trace/sayaçlar yeni koşular

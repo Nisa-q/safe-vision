@@ -136,6 +136,7 @@ describe('controlled player lifecycle (mock APIs, not loaded-MV3 evidence)', () 
     vi.clearAllTimers();
     vi.useRealTimers();
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
   });
   it('conceals before capture, mutes, reads only video and renders separate transformed canvas', () => {
     player.start();
@@ -153,6 +154,38 @@ describe('controlled player lifecycle (mock APIs, not loaded-MV3 evidence)', () 
       processedOutputRecaptured: false,
     });
   });
+  it.each(['http', 'websocket'] as const)(
+    'blocks unavailable %s engine with neutral output and pause/mute',
+    async (method) => {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn().mockRejectedValue(new Error('private backend details')),
+      );
+      player = new ControlledPlayer(video, shell, output, {
+        origin: 'http://127.0.0.1:8765',
+        token: 't'.repeat(43),
+        expiresAt: Date.now() + 900000,
+        method,
+      });
+      player.start();
+      deliver();
+      await vi.advanceTimersByTimeAsync(0);
+      expect(player.snapshot()).toMatchObject({
+        phase: 'BLOCKED',
+        reason: 'ENGINE_UNAVAILABLE',
+        outputState: 'neutral',
+        muted: true,
+        sourceBlackened: true,
+        coverConnected: true,
+        frames: 0,
+      });
+      expect(video.pause).toHaveBeenCalled();
+      expect(put).not.toHaveBeenCalled();
+      expect(JSON.stringify(player.snapshot())).not.toContain(
+        'private backend',
+      );
+    },
+  );
   it('blocks removed cover and leaves input paused/muted/blackened', async () => {
     player.start();
     player.cover.remove();
