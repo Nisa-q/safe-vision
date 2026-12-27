@@ -53,6 +53,8 @@ def running_engine() -> Generator[tuple[str, str, psutil.Process]]:
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         )
+        owner = psutil.Process(child.pid)
+        descendants: list[psutil.Process] = []
         origin = f"http://127.0.0.1:{port}"
         try:
             with httpx.Client(timeout=1, trust_env=False) as http:
@@ -67,8 +69,24 @@ def running_engine() -> Generator[tuple[str, str, psutil.Process]]:
                         raise RuntimeError("ENGINE_START_FAILED")
                     time.sleep(0.05)
             config = json.loads(config_path.read_text())
-            yield origin, config["token"], psutil.Process(child.pid)
+            # Windows venv python.exe is a redirector, not the process running Uvicorn.
+            descendants = owner.children(recursive=True)
+            engines = [
+                p for p in descendants if "safevision" in p.cmdline() and str(port) in p.cmdline()
+            ]
+            if len(engines) > 1:
+                raise RuntimeError("AMBIGUOUS_ENGINE_PROCESS")
+            engine = engines[0] if engines else owner
+            yield origin, config["token"], engine
         finally:
+            if owner.is_running():
+                descendants = owner.children(recursive=True)
+            for process in reversed(descendants):
+                try:
+                    process.terminate()
+                    process.wait(timeout=5)
+                except psutil.NoSuchProcess:
+                    pass
             child.terminate()
             try:
                 child.wait(timeout=5)
@@ -277,7 +295,8 @@ def main() -> None:
         for method in ["http", "websocket"]:
             runs.append(run_case(origin, token, process, method, 320, 180, 0.1, 20, burst=True))
     result = {
-        "benchmark_version": 1,
+        "benchmark_version": 2,
+        "engine_process_selection": "actual Uvicorn child if Windows venv redirector; otherwise direct child",
         "kind": "real loopback processes; synthetic frames, not native browser proof",
         "opencv_threads": 1,
         "platform": platform.system(),

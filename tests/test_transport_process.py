@@ -10,3 +10,4 @@ def test_real_process_http_and_websocket_roundtrip() -> None:
             assert result["completed"] == 2
             assert result["max_pending"] <= 1 and result["max_inflight"] == 1
             assert result["media_persistence"] is False
+    assert not process.is_running()
