@@ -38,6 +38,7 @@ select = ["E", "F", "I", "UP", "B"]
 "scripts/cigdet_pilot_smoke.py" = "py313"
 "scripts/cigdet_audit.py" = "py313"
 "scripts/cigdet_pilot.py" = "py313"
+"scripts/cigdet_manual.py" = "py313"
 "scripts/cigdet_session.py" = "py313"
 "scripts/cigdet_review.py" = "py313"
 "scripts/canonical_data.py" = "py313"

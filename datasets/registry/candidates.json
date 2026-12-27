@@ -452,6 +452,16 @@
       "checked_at": "2026-12-27",
       "result": "read",
       "supersedes": null
+    },
+    {
+      "id": "cigdet-manual-intake-owner-authority",
+      "url": "https://github.com/Nisa-q/safe-vision/blob/main/docs/datasets/CIGDET-MANUAL-INTAKE-AUTHORITY.md",
+      "title": "Actual owner instruction: CigDet v1 official browser temporary local transport to private Drive only",
+      "kind": "decision_record",
+      "published_at": null,
+      "checked_at": "2026-12-27",
+      "result": "read",
+      "supersedes": null
     }
   ],
   "records": [
@@ -602,6 +612,45 @@
             ],
             "supersedes": null,
             "limitations": "Only CigDet v1 private object-label inspection on remote CPU/personal private Drive. No training/publication/model rights. External institution requirements UNDETERMINED; concrete barriers stop the relevant operation.",
+            "conditions_reviewed": true,
+            "review_basis": "cigdet-private-inspection-v1",
+            "project_review": {
+              "institution_status": "UNDETERMINED",
+              "owner_authority": "cigdet-owner-inspection-authority",
+              "manager_authority": "cigdet-manager-inspection-review",
+              "assessment": "cigdet-institution-privacy-review",
+              "controls": [
+                "minimize_identifiable_content",
+                "no_publication",
+                "no_reidentification",
+                "no_shared_outputs",
+                "no_training",
+                "pilot_only_retention",
+                "private_personal_drive",
+                "remote_cpu_only",
+                "stop_concrete_external_barrier"
+              ],
+              "mandatory_blocks": []
+            }
+          },
+          {
+            "id": "cigdet-private-inspection-manual-transport",
+            "status": "approved",
+            "purpose": "academic_research",
+            "scopes": [
+              "private_cloud_pilot"
+            ],
+            "reviewer": "Project manager (owner-supplied instruction)",
+            "date": "2026-12-27",
+            "evidence": [
+              "cigdet-owner-inspection-authority",
+              "cigdet-manager-inspection-review",
+              "cigdet-institution-privacy-review",
+              "cigdet-license-inspection-observation",
+              "cigdet-manual-intake-owner-authority"
+            ],
+            "supersedes": "cigdet-private-inspection-manager-review",
+            "limitations": "Only CigDet v1 private object-label inspection on remote CPU/personal private Drive. No training/publication/model rights. External institution requirements UNDETERMINED; concrete barriers stop the relevant operation. Owner additionally authorizes user-only normal official browser download to temporary local storage and private Drive incoming, CigDet v1 only. Agent/workspace/GitHub payload forbidden. Local SHA256 is not publisher authentication.",
             "conditions_reviewed": true,
             "review_basis": "cigdet-private-inspection-v1",
             "project_review": {
@@ -3097,6 +3146,16 @@
         "cigdet-manager-inspection-review",
         "cigdet-institution-privacy-review",
         "cigdet-license-inspection-observation"
+      ]
+    },
+    {
+      "id": "cigdet-manual-transfer-owner-decision",
+      "previous_digest": "d59aa7b0109b01ed54c128f066ef07b37da78eaba9d59c41dc1c3818d825d0f0",
+      "reviewer": "Implementation agent recording actual owner instruction; not institutional approval",
+      "date": "2026-12-27",
+      "reason": "Explicit user exception for temporary local browser transport only; remote CPU processing and all scope/ethics controls unchanged.",
+      "evidence": [
+        "cigdet-manual-intake-owner-authority"
       ]
     }
   ]

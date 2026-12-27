@@ -31,6 +31,7 @@ PILOT_LIMITS = Limits(
     compression_ratio=100,
 )
 FOLDERS = (
+    "incoming",
     "datasets/raw",
     "datasets/interim",
     "datasets/processed",
@@ -286,6 +287,7 @@ def source_check(checkout: Path, revision: str) -> dict[str, Any]:
     require(actual == revision and not changed, "Pinned source revision/cleanliness mismatch.")
     names = (
         "cigdet_pilot.py",
+        "cigdet_manual.py",
         "cigdet_audit.py",
         "cigdet_review.py",
         "cigdet_session.py",
