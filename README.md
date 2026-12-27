@@ -21,12 +21,25 @@ viewer to upload a video file.
 M2-WP01 is accepted and merged; native HTML5/CORS capture from one explicitly
 authorized CC0 Wikimedia source passed. M2-WP02 adds an opt-in loaded-MV3 controlled
 HTML5 player experiment with separate monochrome canvas output on an owned loopback
-fixture. Version0.0.3 uses only `activeTab` and `scripting`, no broad host permission
+fixture. Versions0.0.3/0.0.4 use only `activeTab` and `scripting`, no broad host permission
 or automatic injection. Source concealment and mute are controlled research features;
 protection remains unavailable. This does not establish YouTube or other platform
 support. See the [WP02 report](docs/reports/M2-WP02.md) and
 [Turkish Chrome guide](docs/testing/M2-WP02-MANUAL.md). M2 runs independently alongside
-M1; M1 closure is not a prerequisite. WP03 has not started; M2 remains OPEN.
+M1; M1 closure is not a prerequisite. M2 remains OPEN.
+
+WP02 targeted technical scope at3353eba is ACCEPTED/MERGED (PR61, main9ff725a,
+main CI52093276589 SUCCESS); its whole platform/audio scope remains PARTIAL.
+M2-WP03 version0.0.4 now adds explicit owned-fixture binary HTTP/WebSocket
+roundtrip to a local CPU OpenCV dummy transform, bounded frame queues and
+session/generation/error checks. The default service remains health-only;
+research transport requires a private short-lived loopback bootstrap. No broader
+Chrome permissions, video-upload workflow, AI or protection capability is added.
+[WP03 report](docs/reports/M2-WP03.md),
+[ADR013](docs/adr/ADR-013-LOCAL-BINARY-FRAME-TRANSPORT.md) and
+[Turkish test steps](docs/testing/M2-WP03-MANUAL.md) separate unit/process/native
+evidence and remaining gates. Real platform feasibility, audio routing/A-V sync,
+hostile-page concealment and child safety remain unverified.
 
 WP02's technical subset at e69a913 is manager ACCEPTED; the whole package remains
 PARTIAL. [Targeted review](docs/reports/M2-WP02-TARGETED-REVIEW.md) adds bounded

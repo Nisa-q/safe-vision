@@ -1,5 +1,24 @@
 # Üçüncü taraf bileşenleri
 
+## M2-WP03 ekleri — 2026-12-27
+
+Tek Python runtime'a dummy OpenCV roundtrip için aşağıdaki CPU bileşenleri eklendi;
+training/weights/GPU yok. Sürümler uv.lock ve kurulu metadata ile doğrulandı.
+Bu liste release lisans/NOTICE/SBOM kapısını kapatmaz; dağıtımda wheel içindeki
+upstream ve bundled third-party metinler de korunmalıdır.
+
+| Bileşen | Sürüm / metadata lisansı | Gerekçe |
+|---|---|---|
+| [numpy](https://pypi.org/project/numpy/2.5.5/) | 2.5.5 / BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | RGBA byte view; bundled wheel lisansları dahil |
+| [opencv-python-headless](https://pypi.org/project/opencv-python-headless/5.1.0.95/) | 5.1.0.95 / Apache 2.0 | CPU gray/invert; GUI/Qt dependency yok, bundled notices ayrı |
+| [websockets](https://pypi.org/project/websockets/17.4/) | 17.4 / BSD-3-Clause | Uvicorn SansIO WS ve gerçek süreç karşılaştırması |
+| [psutil](https://pypi.org/project/psutil/7.2.2/) | 7.2.2 / BSD-3-Clause | Yalnız dev, kendi motor sürecinde CPU/RSS ölçümü |
+
+OpenCV paketinden yalnız cvtColor/bitwise_not kullanılır; model/veri retrieval yok.
+Native wheel codec lisansları uygulamada kullanılmasa da dağıtım incelemesinde
+atlanmamalıdır. Root LICENSE kararı değiştirilmedi. Aşağıdaki eski sürüm envanteri
+tarihsel foundation kaydıdır; güncel çözüm uv.lock/package-lock.json'dadır.
+
 2026-12-03 — Aşağıdaki sürümler kurulu paket metadata’sından okundu. Kaynak kodu,
 model ağırlığı ve veri lisansları birbirinden ayrıdır; model/veri kurulmadı.
 Uygulama lisansı henüz seçilmedi. Bu kayıt upstream lisans metinlerinin yerine geçmez;

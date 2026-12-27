@@ -1,5 +1,18 @@
 # Risk register
 
+## M2-WP03 residual transport risks
+
+Engine is an opt-in loopback research process, not an authenticated multiuser
+service. Host/exact fixture Origin + random TTL token mitigate web/rebinding
+access; local user/malware and compromised fixture remain outside this boundary.
+Native processing cannot be forcibly interrupted by asyncio cancellation; busy
+slot remains held, bounded queues fail closed. Whole process heap/OS socket buffers
+are not a fixed two-frame bound. HTTP/WS process metrics exclude Chrome renderer.
+Native integration is an independent gate, not replaced by Python RPC testing.
+Real platform/first-frame/PiP/hostile DOM/audio/A-V/child-safe remain OPEN.
+Manager owns supported-mode acceptance and milestone closure; developer supplies
+[WP03 evidence](reports/M2-WP03.md). No WP04/model work is authorized by this record.
+
 Targeted WP02: timeout cause attribution remains OPEN; original93-frame trace has
 no visibility/callback history. New16-event bounded diagnostics and playing retry
 mitigate an independently reproduced ordering gap, not prove historical cause.

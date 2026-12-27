@@ -1,5 +1,18 @@
 # 08 — Master roadmap
 
+## Güncel WP03 ve WP02 kabul/entegrasyon — 2026-12-27
+
+WP02 targeted technical ACCEPTED (3353eba/CI52089715956), PR61 MERGED protected
+squash main9ff725a; main pushCI52093276589 SUCCESS sonrası bağımsız WP03 yetkisi
+uygulandı. WP02 genel PARTIAL; platform/audio/A-V/child-safety açık.
+WP03 issue10: opt-in0.0.4 HTTP/WS binary local engine, OpenCV dummy roundtrip,
+bounded queue/session/generation/clock/auth, gerçek süreç karşılaştırması.
+[Teslim](reports/M2-WP03.md), [ADR013](adr/ADR-013-LOCAL-BINARY-FRAME-TRANSPORT.md).
+WP03 PARTIAL ve manager review bekler; PR draft, merge edilmez. M2 OPEN,
+WP04/model/release başlamadı. YouTube/izinli gerçek platform fizibilite kapısı
+fixture sonucu ile kapatılmaz. M1 kabul/hak/veri gate'leri korunur. Aşağıdaki
+eski no-merge/no-WP03 ifadeleri önceki snapshot'lardır.
+
 ## M2-WP02 targeted review — 2026-12-27
 
 Manager teknik alt kapsam e69a913/CI52015691955 ACCEPTED; genel WP02 PARTIAL.

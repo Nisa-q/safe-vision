@@ -1,5 +1,18 @@
 # Changelog
 
+## M2-WP03 local binary transport — 0.0.4 (unreleased)
+
+- PR61 accepted exact3353eba protected squash9ff725a; mainCI52093276589 SUCCESS.
+  WP02 technical ACCEPTED/MERGED, whole PARTIAL; independent WP03 authorization.
+- Version1 bounded RGBA HTTP/WebSocket roundtrip, real CPU OpenCV gray-invert,
+  shared Python/TS golden, session/generation/deadline/stale protection and neutral
+  errors. Explicit private loopback setup; activeTab/scripting privileges unchanged.
+- Actual-process benchmark compares identical payloads and tracks actual engine
+  behind Windows venv redirector. Initial launcher-only CPU/RSS rejected; no fake
+  performance result. New dependencies/lock/licenses recorded in third-party notice.
+- No AI/model/data/weights/audio routing/platform support or protection claim;
+  M2 stays OPEN. ADR013, WP03 report and Turkish native test guide added.
+
 ## M2-WP02 targeted review — 0.0.3 (unreleased)
 
 - Manager accepted technical subset e69a913/CI52015691955; whole WP02 PARTIAL.

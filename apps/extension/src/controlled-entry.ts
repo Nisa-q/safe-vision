@@ -1,6 +1,6 @@
 import { ControlledPlayer, allowedFixture } from './controlled-player';
 import type { MessageListener } from './chrome-api';
-import { validEngineConfig, type EngineConfig } from './frame-transport';
+import type { EngineConfig } from './frame-transport';
 
 const scope = globalThis as typeof globalThis & {
   safeVisionDemo?: { dispose: () => void };
@@ -18,9 +18,9 @@ if (
     document.querySelector<HTMLTextAreaElement>('#extension-result');
   const controls = document.querySelector<HTMLElement>('#extension-controls');
   if (video && shell && output && controls) {
-    const engine = validEngineConfig(scope.safeVisionEngine)
-      ? scope.safeVisionEngine
-      : undefined;
+    // Preserve an explicitly requested engine even if it expired after popup validation.
+    // FrameTransport validates during start; its failure must block, not use local fallback.
+    const engine = scope.safeVisionEngine ?? undefined;
     delete scope.safeVisionEngine;
     const player = new ControlledPlayer(video, shell, output, engine);
     let runtimeWatch: ReturnType<typeof setInterval> | undefined;

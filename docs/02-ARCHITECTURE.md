@@ -1,5 +1,12 @@
 # 02 — Sistem mimarisi
 
+Güncel WP03/0.0.4 araştırma yolu: açık popup → ISOLATED capture → tek inflight ve
+latest pending1 → binary HTTP veya WS → tek local OpenCV worker → doğrulanmış
+session/gen/timestamp sonucu → ayrı Canvas. Health-only varsayılanı korunur;
+engine explicit private bootstrap ile açılır. [ADR013](adr/ADR-013-LOCAL-BINARY-FRAME-TRANSPORT.md)
+wire/bounds/clock/güvenlik kararının kaynağıdır. Model/AI/audio routing yok.
+Aşağıdaki no-transport ifadeleri WP02 tarihsel uygulamasıdır; genel pipeline plan.
+
 2026-12-27 güncel uygulama: M2-WP02, kabul edilmiş VideoCapture modülünü değiştirmeden
 popup kullanıcı eylemi → activeTab/scripting → isolated controlled-entry → seçilmiş
 HTMLVideoElement → tek senkron deterministik transform → ayrı Canvas yolunu ekler.

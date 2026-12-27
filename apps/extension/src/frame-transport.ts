@@ -219,8 +219,7 @@ export class FrameTransport {
           resolve(event.data);
         else if (
           typeof event.data === 'string' &&
-          event.data.length < 100 &&
-          event.data.includes('"BUSY"')
+          event.data === '{"error":{"code":"BUSY"}}'
         )
           resolve(undefined);
         else reject(new Error('INVALID_RESPONSE'));

@@ -1,5 +1,25 @@
 # CURRENT STATE — 2026-12-27
 
+## Güncel M2-WP03 — bağımsız yetkiyle araştırma
+
+Manager PR61 exact3353eba/CI52089715956 teknik kapsamını ACCEPTED değerlendirdi.
+Koruma/head/CI değişmediği doğrulanarak protected squash main
+`9ff725a4a02a586bca79e1890742e953a24399b6` yapıldı; push
+[CI52093276589](https://github.com/Nisa-q/safe-vision/actions/runs/52093276589)
+SUCCESS. Sonra aynı backend worktree'de `codex/m2-wp03-frame-transport` açıldı.
+M1 worktree/PR60/veri/hak/kabul durumu değiştirilmedi.
+
+WP03 issue10/REQ-07/08/09/11/16/17:0.0.4 MV3 opt-in binary HTTP/WS→local
+OpenCV→ayrı Canvas araştırması. Session/gen/clock sözleşmesi, bounded latest-frame
+backpressure, auth/Host/Origin ve nötr hata çıkışı; [rapor](reports/M2-WP03.md),
+[ADR013](adr/ADR-013-LOCAL-BINARY-FRAME-TRANSPORT.md),
+[Türkçe Chrome rehberi](testing/M2-WP03-MANUAL.md).
+WP03 PARTIAL; manager kabulü/gerçek platform/audio-A/V ve M2 exit gate'leri OPEN.
+WP02 teknik kapsam ACCEPTED/MERGED, genel WP02 PARTIAL; tarihsel93-kare neden
+UNKNOWN, hidden unsupported/BLOCKED, watchdog2000ms aynı. Sonraki paket/model,
+v0.1 release veya M2 kapanışı yok. Aşağıdaki pending/no-WP03 ifadeleri tarihsel
+snapshot'tır; güncel yetki yukarıdaki kayıttır.
+
 ## M2-WP02 targeted manager review
 
 Manager e69a913/CI52015691955 ve247 backend/57 extension PASS sonuçlarını bağımsız

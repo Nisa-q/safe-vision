@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { MessageListener } from '../src/chrome-api';
 
 const player = vi.hoisted(() => ({
+  engines: [] as unknown[],
   start: vi.fn(),
   stop: vi.fn(),
   block: vi.fn(),
@@ -17,6 +18,14 @@ const player = vi.hoisted(() => ({
 vi.mock('../src/controlled-player', () => ({
   allowedFixture: () => true,
   ControlledPlayer: class {
+    constructor(
+      _video: unknown,
+      _shell: unknown,
+      _output: unknown,
+      engine: unknown,
+    ) {
+      player.engines.push(engine);
+    }
     start = player.start;
     stop = player.stop;
     block = player.block;
@@ -31,6 +40,7 @@ beforeEach(() => {
   vi.useFakeTimers();
   vi.resetModules();
   vi.clearAllMocks();
+  player.engines.length = 0;
   document.body.innerHTML =
     '<div id="video-shell"><video id="source"></video></div><textarea id="extension-result"></textarea><div id="extension-controls"></div>';
   vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
@@ -69,6 +79,24 @@ it('rejects foreign/tab/invalid messages and accepts only own popup status/stop'
   );
   listener({ type: 'SV_DEMO_STOP' }, { id: 'own-extension' }, respond);
   expect(player.stop).toHaveBeenCalledOnce();
+});
+it('does not silently replace an expired requested engine with local processing', async () => {
+  const expired = {
+    origin: 'http://127.0.0.1:8765',
+    token: 't'.repeat(43),
+    expiresAt: 0,
+    method: 'http',
+  };
+  (globalThis as { safeVisionEngine?: unknown }).safeVisionEngine = expired;
+  player.start.mockImplementationOnce(() => {
+    throw new Error('ENGINE_CONFIG_UNAVAILABLE');
+  });
+  await import('../src/controlled-entry');
+  expect(player.engines).toEqual([expired]);
+  expect(player.block).toHaveBeenCalledWith('STARTUP_UNAVAILABLE');
+  expect(
+    (globalThis as { safeVisionEngine?: unknown }).safeVisionEngine,
+  ).toBeUndefined();
 });
 it('repeated injection disposes prior listener and controls; navigation clears all timers', async () => {
   await import('../src/controlled-entry');
