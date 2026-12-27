@@ -1,5 +1,22 @@
 # 11 — Güvenlik, gizlilik ve tehdit modeli
 
+M2-WP02 /0.0.3 yalnız açık popup eylemiyle activeTab+scripting kullanır. Geniş host,
+otomatik content script, tabCapture/offscreen, captured-input storage/upload veya ağ
+çağrısı yok. Kendi VOD fixture'ı yalnız RAM'de MediaRecorder ile üretilir.
+Bundled isolated script yalnız belirlenmiş loopback fixture path'inde çalışır;
+runtime mesajları kendi popup sender'ıyla sınırlıdır. Tek HTMLVideoElement input,
+ayrı Canvas output, mute ve nötr hata çıkışı vardır; `protectionAvailable` her zaman
+false. Kontrollü DOM cover/brightness deneyi hostile-page/ilk-kare/PiP gizleme
+garantisi değildir. Stop ham videoyu yalnız paused/muted olarak geri verir ve açıkça
+korumasız çıkıştır. CORS/DRM reddi bypass edilmez; tabCapture fallback yoktur.
+Kendi fixture Blob/track/timer'ları RAM'de; pagehide cleanup, frame logging yok.
+[ADR012](adr/ADR-012-CONTROLLED-MV3-PLAYER.md), [sınırlar](reports/M2-WP02.md).
+Targeted tanılama yalnız kendi fixture'ında16 sabit event/state/clock kaydı ve
+callback sayaçlarıdır. URL, frame bytes, exception veya diğer site aktivitesi yok.
+Hata öncesi metadata frozen olur; root outputState neutral, pause/mute ve blackening
+korunur. Görünürlük bilgisi güvenlik garantisi veya otomatik root-cause etiketi değildir.
+Aşağıdaki sıfır izinli manifest ifadeleri önceki WP01 sürümünü anlatır.
+
 Targeted M2 review, yalnız kullanıcının açıkça yetkilendirdiği CC0 Bumblebee
 Wikimedia dosyasını sabit URL ile açık düğmeden normal HTML5 anonymous CORS
 oynatır. Uygulama frame upload/storage/telemetry eklemez; referrer göndermez,

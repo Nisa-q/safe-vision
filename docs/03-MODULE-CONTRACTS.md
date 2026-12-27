@@ -1,5 +1,22 @@
 # 03 — Modül sözleşmeleri ve protokol
 
+WP02 targeted0.0.3 additive DOM snapshot: buildTag, outputState ve RUNNING'de
+diagnostics, BLOCKED'de failureState (cleanup öncesi frozen). Son16 sabit event,
+sayısal media/currentTime, visibility/focus, actualFrameAge/watchdogAge ayrımı ve
+capture instance-lifetime counters içerir. Root pause/mute/neutral cleanup sonrasıdır;
+frozen active/pending değeri halen çalışan capture anlamına gelmez. Session frames
+Restart'ta sıfırlanır, callback sayaçları aynı instance ömrünü korur. Transport/wire
+protokolü değildir. [Hedefli rapor](reports/M2-WP02-TARGETED-REVIEW.md).
+
+WP02 yalnız yerel DOM araştırma sözleşmesi ekler: popup'ın top-frame ISOLATED script
+injection'ı exact loopback allowlist ile sınırlıdır. Runtime kontrolü yalnız kendi
+extension popup sender'ından SV_DEMO_STATUS/SV_DEMO_STOP kabul eder; tab sender ve
+diğer mesaj reddedilir. Version1 aggregate snapshot phase/reason, sabit false
+protectionAvailable, frame sayısı, native çözünürlük/CSS contain/DPR koordinatları
+ve sınırlı CPU maliyeti içerir; kaynak URL/piksel taşımaz. Bu FastAPI/wire protokolü
+değildir. Tek seçilmiş video → ayrı Canvas; source gizleme yalnız kontrollü fixture
+deneyidir. [ADR012](adr/ADR-012-CONTROLLED-MV3-PLAYER.md).
+
 M2-WP01 gerçek yerel capture sınırı: `VideoCapture` callback'i `CapturedFrame`
 verir: generation, mediaTimeSeconds, timestampSource (mediaTime/currentTime),
 width/height, paused, playbackRate, captureTimeMs, processingMs, RGBA ImageData.

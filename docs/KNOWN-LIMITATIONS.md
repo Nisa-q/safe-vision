@@ -1,5 +1,36 @@
 # Known limitations
 
+0.0.3 targeted review özgün93-kare FRAME_TIMEOUT nedenini geriye dönük kanıtlamaz;
+eski JSON'da visibility/callback/event sırası yoktur. Playing-gated ordering mock
+reproducer bağımsız bir lifecycle bulgusudur.16-event trace/sayaçlar yeni koşular
+içindir; hardware-controlled baseline, audio/A-V, hostile concealment ve gerçek
+platform gate'leri açık kalır. [Hedefli rapor](reports/M2-WP02-TARGETED-REVIEW.md).
+Manager teknik e69a913 subset ACCEPTED, genel WP02 PARTIAL; eski pending kayıtları
+bu kabulden önceki snapshot'tır. M2 açık; WP03/model/transport yok.
+Yeni native foreground152.4s VOD/144.8s live-like ve sayısal lifecycle kontrolleri
+PASS; hidden negatif kontrolde callback pending kalıp2421.9ms sonra BLOCKED olur.
+Background playback desteği yoktur; 2000ms watchdog değişmedi. Live metadata.mediaTime
+ve HTML currentTime farkı gözlendi; clock eşlemesi/A-V sync doğrulanmadı.
+
+## M2-WP02 güncel sınır — 2026-12-27
+
+Yalnız kendi sessiz loopback VOD/live-like fixture'ında loaded-MV3 araştırması.
+0.0.2 activeTab/scripting ister; önceki sıfır izin kaydı WP01 içindir. Raw gizleme
+kontrollü sayfada brightness+opaque cover deneyidir; düşmanca DOM, ilk-kare sızıntısı,
+DRM/PiP/iframe ve genel platform desteği garantisi yok. Minimize/background kare
+akışını kesip FRAME_TIMEOUT/BLOCKED yapabilir. Restart açık eylem gerektirir.
+Ses mute-only; duyulabilir audio routing ve A/V drift NOT RUN. VOD geleceğe seek
+edebilir, live-like stream edemez; bu gerçek ağ canlı yayın testi değildir.
+Capture-to-canvas süreleri ekran/ses uçtan uca gecikmesi veya AI throughput değildir.
+WP02 PARTIAL; [kanıt ve kalan gate'ler](reports/M2-WP02.md). M2 açık, WP03 başlamadı.
+Son entry/Restart revizyonunda ajan UI otomasyonu kullanıcı Escape sonrası BLOCKED.
+Kullanıcı-assisted494 kare/33.4s foreground Restart/Pause PASS; ilk93 kare koşusu
+FRAME_TIMEOUT/kesintisiz capture FAIL. Neden doğrulanmadı, diğer native gate'ler
+NOT RUN. Kullanıcı195 kare live-like, removal BLOCKED, reload cleanup ve gri output
+fullscreen smoke PASS sağladı; ilk-kare/hostile concealment sertifikası değildir.
+Önceki373 kare/timeout gözlemi son benchmark değildir.
+M1'in kabul/hak/veri durumları değişmedi; eski aşağıdaki WP01 durumları tarihseldir.
+
 Güncel kabul: M2-WP01 COMPLETE/ACCEPTED ve kullanıcı/manager loaded-MV3 popup smoke
 PASS; önceki NOT RUN kayıtları tarihseldir. Ajan yeni popup testi koşmadı.
 M1-WP03 synthetic subset ACCEPTED/MERGED; full PARTIAL ve gerçek gate'ler açık.

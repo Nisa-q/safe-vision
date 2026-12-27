@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
   "name": "SafeVision",
-  "version": "0.0.1",
+  "version": "0.0.3",
+  "permissions": ["activeTab", "scripting"],
   "description": "Research prototype foundation. AI video filtering is not implemented.",
   "action": {
     "default_title": "SafeVision status",

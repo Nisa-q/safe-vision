@@ -48,7 +48,7 @@ REQ-01/02/15 → issue4 → JSON registry/stdlib validator + synthetic tests;
 review matrix. Human approval, actual access/sample counts/sizes/freeze/training-ready
 NOT RUN/PENDING. Veri lifecycle’ın ileri kabulü bu metadata tesliminden çıkarılmaz.
 
-## M2-WP01 izlenebilirlik — 2026-12-26
+## M2-WP01 ilk teslim izlenebilirliği — 2026-12-26 (tarihsel)
 
 REQ-07/08/11/16/17 → issue8 → rVFC/Canvas seçilmiş light-DOM video modülü,
 18 mock capture regresyonu ve ayrı gerçek Chromium üçer koşu/lifecycle/CORS kanıtı.
@@ -57,3 +57,31 @@ REQ-07 gerçek izinli online kaynak NOT RUN; kontrollü localhost bunun yerine g
 REQ-09 korumalı oynatım/analiz uygulanmadı, ham görünüm açıkça unprotected.
 Transport/sürümlü wire protocol ve ileri milestone kabulü tamamlanmadı.
 [Rapor](reports/M2-WP01.md), [ADR-011](adr/ADR-011-HTML5-CAPTURE-SPIKE.md).
+
+## Güncel M2 izlenebilirliği — 2026-12-27
+
+WP01 COMPLETE/ACCEPTED/MERGED; tek açıkça yetkili CC0 Wikimedia kaynağında native
+online capture PASS ve kullanıcı/manager popup kabulü vardır. Yukarıdaki online
+NOT RUN ilk teslim snapshot'ıdır. [Kabul kaydı](reports/M2-WP01-ACCEPTANCE-INTEGRATION.md).
+Bu tek kaynak REQ-07'nin bütün platform/e2e kabulünü tamamlamaz.
+
+WP02 issue9 / [draft PR61](https://github.com/Nisa-q/safe-vision/pull/61) PARTIAL;
+[rapor](reports/M2-WP02.md), [ADR012](adr/ADR-012-CONTROLLED-MV3-PLAYER.md):
+
+| REQ | Bu pakette gerçek katkı / açık sınır |
+|---|---|
+| 07 | Kullanıcı gesture'ıyla yüklü MV3, kendi web fixture'ında capture; video upload yok. YouTube/diğer platformlar NOT RUN |
+| 08 | Native320×180 VOD/live-like, ayrı clock/geometry/DPR metadata, mute/pause; gerçek A/V drift/routing ve buffering açık |
+| 09 | Source removal/timeout için BLOCKED, pause/mute/neutral ve protection=false; child-safe/hostile-page/ilk-kare garantisi yok |
+| 11 | Kullanıcı-assisted VOD494 kare/14.7608FPS, live-like195 kare/19.5285FPS ve capture→Canvas CPU süreleri; ilk93 kare timeout FAIL korunur. GPU/bellek/uzun kontrollü baseline karşılaştırması yok |
+| 16 | Kabul edilmiş VideoCapture değişmeden yeniden kullanılır, output ayrı; transport/wire protocol/model adapter entegrasyonu başlamadı |
+| 17 | Yalnız activeTab/scripting, exact loopback allowlist, own-fixture aggregate JSON; captured-input upload/storage veya geniş host izni yok |
+
+Bu katkılar tam REQ/milestone kapanışı değildir. Bağımsız manager kabulü ve kalan
+native gate'ler açık; M2 OPEN, WP03 başlamadı. M1 durumları değiştirilmez.
+
+Targeted manager review: e69a913 teknik subset ACCEPTED, genel WP02 PARTIAL.
+0.0.3 [hedefli rapor](reports/M2-WP02-TARGETED-REVIEW.md) REQ-07/08/11 için
+foreground VOD152.4s/live-like144.8s, seek/resize/DPR; REQ-09 için source-change ve
+hidden failure'da nötr pause/mute; REQ-16/17 için aynı modül/izin ve bounded tanılama
+kanıtı ekler. Gerçek platform/audio/clock eşlemesi ve genel safety gate'leri kapanmaz.

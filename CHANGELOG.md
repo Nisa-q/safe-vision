@@ -1,5 +1,24 @@
 # Changelog
 
+## M2-WP02 targeted review — 0.0.3 (unreleased)
+
+- Manager accepted technical subset e69a913/CI52015691955; whole WP02 PARTIAL.
+- Idempotent playing-event callback retry, bounded16-event state/visibility trace,
+  callback counters and frozen pre-cleanup failure metadata. No URL/pixel logging.
+- Four new regression tests; watchdog remains2000ms with no raw fallback. Original
+  93-frame timeout remains FAIL with UNKNOWN historical cause; new native evidence
+  is recorded separately. No permission/dependency/transport/model expansion.
+
+## M2-WP02 controlled player research (unreleased)
+
+- Accepted WP01 PR58 merged after main reconciliation, ADR011 renumber and successful
+  exact-head/main CI. M1 accepted synthetic code/evidence preserved; M2 stays OPEN.
+- MV3 0.0.2 adds user-triggered activeTab/scripting for an owned loopback fixture,
+  separate deterministic monochrome Canvas, lifecycle/error/geometry/mute probes,
+  own RAM-only VOD/live-like fixture and minimal research controls. No new dependency.
+- ADR012 compares HTML5/tabCapture/offscreen; no tabCapture permission/implementation,
+  platform support, AI protection or transport added. WP02 PARTIAL, manager review pending.
+
 ## M1-WP03 synthetic preparation
 
 - Version1 synthetic canonical YOLO bbox conversion, coverage/negative rules, exact

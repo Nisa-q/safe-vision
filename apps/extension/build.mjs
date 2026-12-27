@@ -36,3 +36,14 @@ await build({
   target: 'chrome120',
   sourcemap: false,
 });
+for (const entry of ['controlled-entry', 'controlled-fixture']) {
+  await build({
+    entryPoints: [`src/${entry}.ts`],
+    outfile: `dist/${entry}.js`,
+    bundle: true,
+    format: 'iife',
+    platform: 'browser',
+    target: 'chrome120',
+    sourcemap: false,
+  });
+}

@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "work_package": "M2-WP02 targeted review",
+  "date_local": "2026-12-27",
+  "status": "PARTIAL",
+  "manager_accepted_technical_baseline": "e69a913ff7bbf30976747c95ce0b289bec04d4a5",
+  "implementation_commit": "56b5859b68d97b867d4dfb9cae592c1994f7de97",
+  "extension_version": "0.0.3",
+  "build_tag": "wp02-targeted-review-v1",
+  "source_git_blob_sha256": {
+    "src/capture.ts": "ed2df639a6cddff9fe09241fe337ccab7f206db5e42694f697fa985708e2ceb7",
+    "src/controlled-player.ts": "cba255a0a2f979e3ee88dc297966adce690b1b34121821fbb56cd974d8c2dfc9",
+    "src/controlled-entry.ts": "af95f3f1fc707fa353e76b598ce2cb2a88f09c565c32f20739c7698bae3bc942",
+    "src/controlled-fixture.ts": "70758c235428cd9ace52aa1c2f6437201a69821083a2bbf366265c85fe68d923",
+    "public/controlled-fixture.html": "ed2de9bfacc62fbd7683c6297c2229474e143f35aa4fa2103f68ec3ec9ebdc2f",
+    "public/manifest.json": "9cd1cdb51e9a94eae32f1e0d5e512432fe64a890e5c6aaa280181b3e3cf420d3",
+    "package-lock.json": "9ef265ce3e7f361e61d2182f3e964a0c3ac61627c3e75b638c5456b0d9036548"
+  },
+  "build_sha256": {
+    "controlled-entry.js": "cc6cbdf79330862529eff3d2679fff4f256d372301817d2ecd8e359b6e97266b",
+    "controlled-fixture.js": "25f980d82450a0aa2e0783284c81f9f0fd6b94b6aba7302fffee52a51401f89b",
+    "manifest.json": "9cd1cdb51e9a94eae32f1e0d5e512432fe64a890e5c6aaa280181b3e3cf420d3"
+  },
+  "provenance": "Agent read actual native Chrome AX JSON and observed own-fixture neutral screenshot; user performed mandatory extension reload/popup Start. Sanitized selected fields, not raw media or full browser tree.",
+  "historical_93_frame_cause": "UNKNOWN: prior snapshot lacks visibility/events/pending state; original FAIL retained",
+  "watchdog": {
+    "limit_ms": 2000,
+    "poll_ms": 250,
+    "changed": false,
+    "background_exemption": false,
+    "raw_fallback": false
+  },
+  "local_checks": {
+    "extension": {
+      "exit_code": 0,
+      "tests_passed": 61,
+      "duration_seconds": 4.3
+    },
+    "backend": {
+      "exit_code": 0,
+      "tests_passed": 247,
+      "duration_seconds": 10.34
+    },
+    "controlled_red_phase": {
+      "exit_code": 1,
+      "condition": "playing retry listener temporarily omitted",
+      "failed_assertion": "pending callback expected true, got false",
+      "native_root_cause_proof": false
+    }
+  },
+  "vod_foreground": {
+    "status": "PASS",
+    "phase": "RUNNING",
+    "frames": 2659,
+    "intervalMs": 152413.30000001192,
+    "callbackFps": 17.439422937498186,
+    "captureToCanvasMeanMs": 1.0200000004967054,
+    "captureToCanvasP95Ms": 1.7000000178813934,
+    "cost_samples": 300,
+    "resolution": {
+      "width": 320,
+      "height": 180
+    },
+    "dpr": 1.6458333730697632,
+    "elapsedMs": 152505,
+    "visibility": "visible",
+    "focused": true,
+    "paused_at_end": true,
+    "maxFrameGapMs": 118.59999999403954,
+    "generation": 47,
+    "eventCounts": {
+      "start": 1,
+      "pause": 2,
+      "play": 1,
+      "playing": 39,
+      "seeking": 38,
+      "waiting": 38,
+      "seeked": 38
+    },
+    "focus_or_visibility_change_events_since_start": 0,
+    "last_loop_event_elapsed_ms": {
+      "seeking": 150430.79999998212,
+      "waiting": 150431,
+      "seeked": 150436.09999999404,
+      "playing": 150436.19999998808,
+      "pause": 152504.89999997616
+    },
+    "callback_at_pause": {
+      "active": true,
+      "pendingCallback": false,
+      "generation": 47,
+      "callbackEpoch": 47,
+      "scheduled": 3163,
+      "received": 3117,
+      "stale": 0,
+      "delivered": 3117
+    },
+    "callback_counter_scope": "controller lifetime, including capture before the measured Restart; frames are current session",
+    "outputState": "transformed",
+    "muted": true,
+    "sourceBlackened": true,
+    "coverConnected": true,
+    "protectionAvailable": false
+  },
+  "seek": {
+    "status": "PASS",
+    "paused": true,
+    "sourceTimeSeconds": 0.5,
+    "last_output_generation": 47,
+    "callback_generation_before": 47,
+    "callback_generation_after": 48,
+    "outputState": "neutral",
+    "frames_before_after": 2659,
+    "resumed_snapshot_frames": 2750,
+    "resumed_generation": 49
+  },
+  "resize": {
+    "status": "PASS",
+    "native_width": 320,
+    "native_height": 180,
+    "css_width_before": 599.1898328993055,
+    "css_height_before": 337.0442810058594,
+    "css_width_after": 479.9999694824219,
+    "css_height_after": 269.9999828338623,
+    "physical_width_after": 791,
+    "physical_height_after": 446
+  },
+  "zoom": {
+    "status": "PASS",
+    "ui_percent_before": 100,
+    "ui_percent_test": 110,
+    "ui_percent_restored": 100,
+    "dpr_before": 1.6458333730697632,
+    "dpr_test": 1.8104166984558105,
+    "dpr_restored": 1.6458333730697632,
+    "test_css_width_height": [
+      480,
+      270
+    ],
+    "test_physical_width_height": [
+      870,
+      490
+    ],
+    "native_width_height": [
+      320,
+      180
+    ]
+  },
+  "source_change_before_restart": {
+    "status": "PASS",
+    "phase": "BLOCKED",
+    "reason": "SOURCE_CHANGED",
+    "frames": 3129,
+    "paused": true,
+    "muted": true,
+    "sourceBlackened": true,
+    "coverConnected": true,
+    "outputState": "neutral",
+    "protectionAvailable": false,
+    "agent_visual_observation": "Black neutral canvas with Research output unavailable; no automatic raw fallback observed in this controlled fault",
+    "failureState": {
+      "elapsedMs": 206496.29999998212,
+      "visibility": "visible",
+      "focused": true,
+      "paused": false,
+      "readyState": 0,
+      "networkState": 3,
+      "sourceTimeSeconds": 0,
+      "actualFrameAgeMs": 43.29999998211861,
+      "watchdogAgeMs": 43.29999998211861,
+      "watchdogLimitMs": 2000,
+      "maxFrameGapMs": 27166.40000000596,
+      "max_gap_note": "includes deliberate pause/seek after the continuous VOD sample, not frame starvation",
+      "callback": {
+        "active": false,
+        "pendingCallback": false,
+        "generation": 55,
+        "callbackEpoch": 55,
+        "scheduled": 3640,
+        "received": 3587,
+        "stale": 0,
+        "delivered": 3587
+      },
+      "eventCounts": {
+        "start": 1,
+        "pause": 2,
+        "play": 2,
+        "playing": 46,
+        "seeking": 45,
+        "waiting": 44,
+        "seeked": 45,
+        "block": 1
+      }
+    }
+  },
+  "live_foreground": {
+    "status": "PASS",
+    "phase": "RUNNING",
+    "frames": 2806,
+    "intervalMs": 144846.69999998808,
+    "callbackFps": 19.365301384154634,
+    "captureToCanvasMeanMs": 0.8073333330949147,
+    "captureToCanvasP95Ms": 1.300000011920929,
+    "cost_samples": 300,
+    "resolution": {
+      "width": 320,
+      "height": 180
+    },
+    "dpr": 1.6458333730697632,
+    "elapsedMs": 145007.70000001788,
+    "visibility": "visible",
+    "focused": true,
+    "paused_at_end": true,
+    "maxFrameGapMs": 107.40000000596046,
+    "generation": 58,
+    "eventCounts": {
+      "start": 1,
+      "play": 1,
+      "playing": 1,
+      "pause": 1
+    },
+    "focus_or_visibility_change_events_since_start": 0,
+    "event_elapsed_ms": {
+      "start": 1.5999999940395355,
+      "play": 10,
+      "playing": 10.200000017881393,
+      "pause": 144918.09999999404
+    },
+    "callback_at_pause": {
+      "active": true,
+      "pendingCallback": false,
+      "generation": 58,
+      "callbackEpoch": 58,
+      "scheduled": 6447,
+      "received": 6393,
+      "stale": 0,
+      "delivered": 6393
+    },
+    "callback_delivered_at_measured_start": 3587,
+    "outputState": "transformed",
+    "muted": true,
+    "sourceBlackened": true,
+    "coverConnected": true,
+    "protectionAvailable": false,
+    "mediaTimeSeconds": 159.496528,
+    "sourceTimeSeconds": 144.905801,
+    "clock_note": "Observed distinct values; clock equivalence/origin and A/V sync are not verified"
+  },
+  "hidden_negative_control": {
+    "capture_continuity": "FAIL/unsupported while hidden in this deliberate test",
+    "controlled_failure": "PASS",
+    "phase": "BLOCKED",
+    "reason": "FRAME_TIMEOUT",
+    "frames": 2896,
+    "paused": true,
+    "muted": true,
+    "sourceBlackened": true,
+    "coverConnected": true,
+    "outputState": "neutral",
+    "protectionAvailable": false,
+    "failureState": {
+      "elapsedMs": 177655.5,
+      "visibility": "hidden",
+      "focused": false,
+      "paused": false,
+      "seeking": false,
+      "ended": false,
+      "readyState": 4,
+      "networkState": 2,
+      "sourceTimeSeconds": 151.802408,
+      "actualFrameAgeMs": 2421.9000000059605,
+      "watchdogAgeMs": 2421.9000000059605,
+      "watchdogLimitMs": 2000,
+      "maxFrameGapMs": 25900.100000023842,
+      "max_gap_note": "includes intentional pause after the continuous live sample",
+      "callback": {
+        "active": true,
+        "pendingCallback": true,
+        "generation": 58,
+        "callbackEpoch": 58,
+        "scheduled": 6538,
+        "received": 6483,
+        "stale": 0,
+        "delivered": 6483
+      },
+      "eventCounts": {
+        "start": 1,
+        "play": 2,
+        "playing": 2,
+        "pause": 1,
+        "blur": 1,
+        "visibilitychange": 1,
+        "block": 1
+      },
+      "event_elapsed_ms": {
+        "pause": 144918.09999999404,
+        "resume_play": 170773.59999999404,
+        "resume_playing": 170773.80000001192,
+        "blur": 175264.59999999404,
+        "hidden": 175266.20000001788,
+        "block": 177655.40000000596
+      }
+    },
+    "agent_visual_observation": "Neutral Research output unavailable canvas after returning to fixture; no automatic raw fallback observed",
+    "inference_limit": "Pending callback delivery starvation observed after deliberate hide; does not establish original 93-frame cause or internal browser cause"
+  },
+  "cleanup_after_review": {
+    "status": "PASS",
+    "action": "Agent reloaded owned fixture to release stream/tracks/session",
+    "observed_text": "No loaded-extension capture yet.",
+    "zoom_restored_percent": 100
+  },
+  "limits": [
+    "Silent fixture is not audio routing/A-V sync evidence",
+    "No lawful real-platform e2e closure or YouTube support claim",
+    "No first-frame/hostile DOM/PiP guarantee",
+    "No same-condition hardware baseline or speedup claim; CPU costs are first300 samples, not display latency"
+  ]
+}

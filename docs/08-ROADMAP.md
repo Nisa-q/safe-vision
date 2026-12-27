@@ -1,5 +1,31 @@
 # 08 — Master roadmap
 
+## M2-WP02 targeted review — 2026-12-27
+
+Manager teknik alt kapsam e69a913/CI52015691955 ACCEPTED; genel WP02 PARTIAL.
+0.0.3 tanılama/playing retry ve hedefli regresyonlar; watchdog gevşetilmedi.
+Yeni120s native ve sayısal gate'ler [review'da](reports/M2-WP02-TARGETED-REVIEW.md)
+ayrılır: VOD152.4s/live-like144.8s ve seek/resize/DPR/source-change nötr hata çıkışı
+PASS; hidden callback starvation kontrollü BLOCKED verir, tarihsel neden UNKNOWN.
+Gerçek izinli platform fizibilitesi M2 kalan planında OPEN; fixture online
+platform desteği değildir. WP03/transport/model başlamadı, PR61 merge edilmez.
+M1'in kabul edilmiş/açık gate'leri korunur; aşağıdaki kayıtlar önceki snapshot'lardır.
+
+## Güncel WP02 — 2026-12-27
+
+PR58 accepted WP01 main23edae0'a protected squash MERGED; PR CI51970435198 ve
+main CI51970714897 5/5 SUCCESS. WP01 COMPLETE/ACCEPTED; M2 OPEN. Bundan sonra
+ayrı backend branch'inde WP02 PARTIAL kontrollü loaded-MV3 HTML5 oyuncu deneyi
+uygulandı. [Teslim](reports/M2-WP02.md), [ADR012](adr/ADR-012-CONTROLLED-MV3-PLAYER.md).
+Yalnız kendi fixture'ı; platform desteği/AI/child-safe iddiası yok. WP02 draft review
+bekler; ajan native otomasyonu Escape sonrası BLOCKED, kullanıcı-assisted foreground
+Restart/Pause494 kare kısa koşusu PASS. İlk93 kare koşusunda timeout/kesintisiz capture
+FAIL korunur; diğer native gate'ler raporda NOT RUN.
+Kullanıcı-assisted live-like195 kare, removal BLOCKED, reload cleanup ve gri output
+fullscreen smoke PASS eklendi; gerçek platform/child-safe kabulü değildir.
+Merge edilmez. WP03 başlamadı. M1 PR59 synthetic subset kabul/merge ve tüm
+açık gerçek veri gate'leri korunur; önceki aşağıdaki plan ifadeleri tarihseldir.
+
 ## Kabul/entegrasyon — 2026-12-26
 
 M2-WP01 COMPLETE/ACCEPTED; native capture ve kullanıcı/manager loaded-MV3 smoke PASS.

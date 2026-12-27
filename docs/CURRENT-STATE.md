@@ -1,4 +1,52 @@
-# CURRENT STATE — 2026-12-26
+# CURRENT STATE — 2026-12-27
+
+## M2-WP02 targeted manager review
+
+Manager e69a913/CI52015691955 ve247 backend/57 extension PASS sonuçlarını bağımsız
+doğruladı: teknik geliştirme alt kapsamı ACCEPTED; genel WP02 PARTIAL.
+0.0.3 / implementation56b5859 yeni playing retry ve bounded tanılama ekler;
+watchdog2000ms değişmedi.61 extension/247 backend yerel PASS. Özgün93-kare olayının
+kök nedeni UNKNOWN; yeni mock ordering reproducer bu olaya nedensellik kanıtı değildir.
+[Hedefli rapor](reports/M2-WP02-TARGETED-REVIEW.md) yeni native120s/sayısal gate'leri
+ayrı kaydeder: ajan native VOD152.413s/2659 kare/17.4394FPS ve live-like144.847s/
+2806 kare/19.3653FPS PASS. Seek/generation, resize,100→110→100 zoom/DPR restore,
+Restart öncesi SOURCE_CHANGED/BLOCKED ve nötr output PASS. Yeni hidden negatif
+kontrolde pending callback/2421.9ms starvation → FRAME_TIMEOUT/BLOCKED; ham fallback
+yok, background continuity FAIL/unsupported. Bu eski93-kare nedenini kanıtlamaz.
+Yeni review bağımsız manager değerlendirmesi bekler. PR61 draft,
+M2/issue9 OPEN; WP03/transport/model yok. M1 kaynak/kabul/hak/Colab/veri gate'leri
+korunur. Önceki aşağıdaki snapshot manager kabulünden önceki tarihsel kayıttır.
+
+## M2-WP02 e69a913 teslim snapshot'ı
+
+M2-WP01 COMPLETE/ACCEPTED/MERGED: PR58 protected squash main
+`23edae0fd9a7e5ecfb6402aa84cd2a1653088867`;
+[son PR CI51970435198](https://github.com/Nisa-q/safe-vision/actions/runs/51970435198)
+ve [main CI51970714897](https://github.com/Nisa-q/safe-vision/actions/runs/51970714897)
+5/5 SUCCESS doğrulandı. M1 PR59 kaynak/test/kanıtları aynen korunarak yalnız ortak
+belgeler uzlaştırıldı; M1 ADR010 korunur, M2 HTML5 ADR011 oldu.
+
+Bu başarılı A gate'inden sonra aynı backend worktree'de ayrı
+`codex/m2-wp02-controlled-capture` main23edae0'dan açıldı. WP02 **PARTIAL**,
+issue9 / REQ-07/08/09/11/16/17: opt-in loaded-MV3, kendi sessiz VOD/live-like
+fixture'ı, tek-video capture, ayrı deterministik Canvas ve araştırma concealment.
+0.0.2 yalnız activeTab/scripting; tabCapture/offscreen gerekmiyor ve uygulanmadı.
+[Rapor](reports/M2-WP02.md), [ADR012](adr/ADR-012-CONTROLLED-MV3-PLAYER.md),
+[Chrome rehberi](testing/M2-WP02-MANUAL.md). 57 extension/247 backend yerel test PASS;
+ajan native UI otomasyonu kullanıcı Escape sonrası BLOCKED. Kullanıcı-assisted
+son VOD JSON: ilk93 kare FRAME_TIMEOUT (kesintisiz capture FAIL), foreground
+Restart/Pause494 kare/33.399s/14.7608FPS/mean2.0413ms PASS kısa örnek.
+Live-like195 kare/9.934s/19.5285FPS, removal BLOCKED, reload cleanup ve fullscreende
+gri Canvas kullanıcı-assisted smoke PASS. Diğer native gate'ler raporda NOT RUN;
+timeout nedeni açık. Önceki373 kare gözlemi
+son artifact benchmark'ı değildir. Bağımsız manager kabulü beklenir; WP02 merge
+edilmez, issue9/M2 OPEN, WP03/transport/model başlamadı. Hedef çevrimiçi video
+eklentisi olarak tanımlanmaya devam eder; video upload akışı eklenmedi.
+YouTube/canlı platform desteği ve güvenli çocuk oynatımı doğrulanmadı.
+
+M1 synthetic teknik subset ACCEPTED/MERGED; full M1-WP03 PARTIAL,
+training_ready=false ve hak/etik/advisor/Drive/gerçek veri gate'leri açık.
+Aşağıdaki önceki tarihli pending/draft/planned kayıtlar tarihsel snapshot'tır.
 
 ## Güncel kabul ve entegrasyon
 

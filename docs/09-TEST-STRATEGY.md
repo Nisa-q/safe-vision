@@ -1,5 +1,30 @@
 # 09 — Test stratejisi ve kalite kapıları
 
+Targeted WP02 review: teknik baseline57 extension/247 backend manager ACCEPTED.
+0.0.3 yeni4 mock regression ile61 extension PASS: playing rearm/no duplicate,
+40 loop/seek ve stale callbacks, hidden durumda aktif watchdog, bounded frozen
+trace/neutral output. Reproducer playing listener olmadan exit1, düzeltmeyle suite
+exit0. Eski93-kare native timeout'un kök nedeni bu mock'tan çıkarılmaz.
+Yeni120s native ve sayısal kanıtlar [hedefli raporda](reports/M2-WP02-TARGETED-REVIEW.md).
+Gerçek ajan native VOD152.4s ve live-like144.8s, sayısal seek/resize/DPR restore ve
+source-change nötr failure PASS. Hidden negatif kontrolde pending callback ile
+FRAME_TIMEOUT/BLOCKED; background continuity FAIL/unsupported. Unit/mock sonuçları
+bu native kanıtın yerine geçmez; eski93-kare olayının nedeni hâlâ UNKNOWN.
+
+M2-WP02:57 extension unit testi (önceki33 dahil) ve247 backend regresyonu yerelde
+PASS. Yeni mock testler loopback izin sınırı, sender/message reddi, injection
+cleanup, geometry/DPR, deterministik transform, concealment kaybı, mute, seek,
+watchdog ve restart sayacı sıfırlamayı kapsar. Unit/mock sonuçları native MV3
+kanıtı değildir. [WP02 raporu](reports/M2-WP02.md), [Chrome rehberi](testing/M2-WP02-MANUAL.md).
+Son native ölçüm ve NOT RUN gate'leri raporda ayrıca belirtilir; sessiz fixture
+gerçek audio routing/A-V sync veya YouTube/canlı platform desteğini doğrulamaz.
+Ajan UI otomasyonu Escape sonrası BLOCKED; kullanıcı-assisted93 kare timeout ve
+494 kare foreground Restart/Pause JSON'ları ayrı provenance ile rapordadır.
+Kullanıcı195 kare live-like/pause, removal sonrası değişmeyen sayaç/BLOCKED JSON'u,
+reload cleanup ve gri Canvas fullscreen beyanını da verdi. Native resize/DPR-change,
+seek sayısal doğrulaması ve source-change geçişi NOT RUN kalır.
+Aşağıdaki WP01 test sayıları ve sıfır izin kayıtları tarihsel sürüme aittir.
+
 Güncel entegrasyon:247 backend/33 extension regression suite; runtime kaynakları
 accepted da62203 ile aynı. Loaded-MV3 popup smoke kullanıcı/manager kanıtıyla PASS;
 ajan rerun değildir. [Kabul kaydı](reports/M2-WP01-ACCEPTANCE-INTEGRATION.md).

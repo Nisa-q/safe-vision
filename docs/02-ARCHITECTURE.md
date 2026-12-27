@@ -1,5 +1,12 @@
 # 02 — Sistem mimarisi
 
+2026-12-27 güncel uygulama: M2-WP02, kabul edilmiş VideoCapture modülünü değiştirmeden
+popup kullanıcı eylemi → activeTab/scripting → isolated controlled-entry → seçilmiş
+HTMLVideoElement → tek senkron deterministik transform → ayrı Canvas yolunu ekler.
+Yalnız kendi loopback fixture'ı; background/offscreen/tabCapture/transport yok.
+0.0.2 manifest izinleri activeTab/scripting; aşağıdaki sıfır izin kaydı WP01 tarihidir.
+[ADR012](adr/ADR-012-CONTROLLED-MV3-PLAYER.md), [teslim](reports/M2-WP02.md).
+
 2026-12-26 uygulama farkı: [M2-WP01](reports/M2-WP01.md) bağımsız TS HTML5
 capture modülü ve ayrı araştırma sayfası ekler. Popup/manifest sıfır izinli kalır;
 content script, transport ve korumalı output yoktur. Yalnız kontrollü light-DOM

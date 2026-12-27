@@ -11,8 +11,8 @@ assert.equal(manifest.manifest_version, 3);
 assert.equal(manifest.name, 'SafeVision');
 assert.equal(manifest.version, pkg.version);
 assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
+assert.deepEqual(manifest.permissions, ['activeTab', 'scripting']);
 for (const field of [
-  'permissions',
   'host_permissions',
   'optional_permissions',
   'content_scripts',
@@ -28,6 +28,9 @@ for (const file of [
   'capture-spike.html',
   'capture-spike.js',
   'capture.js',
+  'controlled-entry.js',
+  'controlled-fixture.js',
+  'controlled-fixture.html',
 ]) {
   await access(new URL(`./dist/${file}`, import.meta.url));
 }

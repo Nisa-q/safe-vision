@@ -214,4 +214,48 @@ describe('local HTML5 capture lifecycle (mock browser APIs, not browser proof)',
     controller.stop();
     expect(cancelAnimationFrame).toHaveBeenCalled();
   });
+  it('retries on playing when play was gated by ended or seeking; no duplicate callbacks', () => {
+    property('ended', true);
+    controller.start();
+    video.dispatchEvent(new Event('play'));
+    expect(controller.diagnostics().pendingCallback).toBe(false);
+    property('ended', false);
+    video.dispatchEvent(new Event('playing'));
+    expect(controller.diagnostics().pendingCallback).toBe(true);
+    video.dispatchEvent(new Event('playing'));
+    expect(controller.diagnostics().scheduled).toBe(1);
+    frame(0);
+    property('paused', true);
+    video.dispatchEvent(new Event('pause'));
+    property('paused', false);
+    property('seeking', true);
+    video.dispatchEvent(new Event('play'));
+    expect(controller.diagnostics().pendingCallback).toBe(false);
+    property('seeking', false);
+    video.dispatchEvent(new Event('playing'));
+    frame(0.5);
+    expect(frames).toHaveLength(2);
+    expect(errors).toEqual([]);
+  });
+  it('maintains one callback through repeated VOD loops and discards old generations', () => {
+    controller.start();
+    for (let i = 0; i < 40; i++) {
+      frame(1);
+      const stale = callback;
+      property('seeking', true);
+      video.dispatchEvent(new Event('seeking'));
+      stale(0, { mediaTime: 3 } as VideoFrameCallbackMetadata);
+      property('seeking', false);
+      video.dispatchEvent(new Event('seeked'));
+      video.dispatchEvent(new Event('playing'));
+      frame(0);
+    }
+    expect(frames).toHaveLength(80);
+    expect(controller.diagnostics()).toMatchObject({
+      stale: 40,
+      delivered: 80,
+      pendingCallback: true,
+      generation: 41,
+    });
+  });
 });

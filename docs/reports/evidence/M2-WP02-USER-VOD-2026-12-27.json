@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "phase": "BLOCKED",
+  "reason": "FRAME_TIMEOUT",
+  "protectionAvailable": false,
+  "captureInput": "HTMLVideoElement",
+  "output": "HTMLCanvasElement",
+  "transform": "monochrome-invert-v1",
+  "frames": 93,
+  "intervalMs": 5371.600000023842,
+  "callbackFps": 17.12711296440384,
+  "captureToCanvasMeanMs": 2.387096772591273,
+  "captureToCanvasP95Ms": 3.7999999821186066,
+  "timing": "vod",
+  "mediaTimeSeconds": 1.365,
+  "generation": 2,
+  "resolution": { "width": 320, "height": 180 },
+  "geometry": {
+    "css": {
+      "x": 20.000010384453674,
+      "y": 194.32594299316406,
+      "width": 599.1898328993055,
+      "height": 337.0442810058594
+    },
+    "physical": { "x": 32, "y": 319, "width": 988, "height": 556 },
+    "dpr": 1.6458333730697632
+  },
+  "paused": true,
+  "muted": true,
+  "sourceBlackened": true,
+  "coverConnected": true,
+  "fullscreen": false,
+  "processedOutputRecaptured": false
+}
