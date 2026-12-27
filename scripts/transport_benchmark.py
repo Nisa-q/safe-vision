@@ -296,7 +296,7 @@ def main() -> None:
             runs.append(run_case(origin, token, process, method, 320, 180, 0.1, 20, burst=True))
     result = {
         "benchmark_version": 2,
-        "engine_process_selection": "actual Uvicorn child if Windows venv redirector; otherwise direct child",
+        "engine_process_selection": "Uvicorn child behind Windows redirector; else direct child",
         "kind": "real loopback processes; synthetic frames, not native browser proof",
         "opencv_threads": 1,
         "platform": platform.system(),
